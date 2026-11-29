@@ -26,6 +26,9 @@ permissions:
   desafio.admin:
     description: Comandos de administración
     default: op
+  desafio.entrar:
+    description: Puede entrar siempre, aunque el servidor esté cerrado
+    default: op
   desafio.staff:
     description: Ignora horario, tiempo de juego, vidas y baneos (no participa)
     default: false

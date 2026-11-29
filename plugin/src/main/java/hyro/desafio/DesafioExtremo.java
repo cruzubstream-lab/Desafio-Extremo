@@ -204,7 +204,8 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
             if (!cerradoAvisado) {
                 cerradoAvisado = true;
                 for (Player p : Bukkit.getOnlinePlayers()) {
-                    if (!bypass(p)) p.kickPlayer(Fx.c(getConfig().getString("mensajes.cerrado")));
+                    if (!bypass(p) && !(p.isOp() && getConfig().getBoolean("horario.op-entran-siempre", true)))
+                        p.kickPlayer(Fx.c(getConfig().getString("mensajes.cerrado")));
                 }
                 data.save();
             }
@@ -223,7 +224,7 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
         long max = getConfig().getLong("tiempo-juego.horas-por-dia", 6) * 3600L;
         boolean tiempoActivo = getConfig().getBoolean("tiempo-juego.activo", true);
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (bypass(p)) continue;
+            if (bypass(p) || (p.isOp() && getConfig().getBoolean("horario.op-entran-siempre", true))) continue;
             Data.PJ pj = data.get(p);
             if (pj.diaTiempo != d) { pj.diaTiempo = d; pj.segundosHoy = 0; }
             if (gulag.participa(p) || fin.enCurso()) continue;
@@ -256,6 +257,8 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
         if (e.getResult() != PlayerLoginEvent.Result.ALLOWED) return;
         Data.PJ pj = data.get(p);
         String deny = null;
+        boolean op = p.isOp() || p.hasPermission("desafio.entrar");
+        if (op && getConfig().getBoolean("horario.op-entran-siempre", true)) return;   // OP: siempre pueden entrar
         if (pj.estado == Data.Estado.ELIMINADO) {
             deny = getConfig().getString("mensajes.eliminado");
         } else if (pj.estado == Data.Estado.MUERTO) {

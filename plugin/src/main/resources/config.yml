@@ -20,6 +20,8 @@ mundo:
 horario:
   activo: true
   zona: "America/New_York"
+  # los OP pueden entrar siempre (fuera de horario, sin límite de tiempo, aunque estén eliminados)
+  op-entran-siempre: true
   abre: "14:00"
   cierra: "20:00"
   # Apaga el servidor unos minutos antes de abrir para que se reinicie limpio.
