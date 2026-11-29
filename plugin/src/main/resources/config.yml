@@ -143,6 +143,12 @@ modelos:
   # si en el juego los jefes miran hacia atrás, cambia esto a true y usa /desafio recargar
   girar-180: false
 
+# Spawn y protección de estructuras
+estructuras:
+  bloques-por-tick: 400       # baja este número si el servidor da lag al construir
+  radio-proteccion: 36        # nadie (salvo OP/staff) rompe ni construye en el spawn
+  radio-sin-pvp: 24           # zona segura sin PvP alrededor del spawn (0 = desactivado)
+
 dimensiones:
   nether-dia: 3
   end-activo: false

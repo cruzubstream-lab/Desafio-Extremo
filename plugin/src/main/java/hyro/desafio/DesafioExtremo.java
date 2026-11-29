@@ -38,6 +38,7 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
     public Modelos modelos;
     public Equipos equipos;
     public Desbloqueos desbloqueos;
+    public Estructuras estructuras;
 
     private long arranque;
     private int ultimoDia = -1;
@@ -80,6 +81,7 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
         fin = new Final(this);
         equipos = new Equipos(this);
         desbloqueos = new Desbloqueos(this);
+        estructuras = new Estructuras(this);
         for (String c : new String[]{"team", "tc"}) {
             if (getCommand(c) != null) { getCommand(c).setExecutor(equipos); getCommand(c).setTabCompleter(equipos); }
         }

@@ -34,8 +34,15 @@ public class Desbloqueos implements Listener {
             anunciar("&c&lEL NETHER", "&7El portal al inframundo se ha abierto", "&cEl &4&lNether &cse ha desbloqueado.");
         }
         for (String t : Mazmorras.TIPOS) {
-            if (dia >= diaMazmorra(t) && !pl.data.mazmorras.containsKey(t) && pl.data.anunciados.add("mz_" + t)) {
-                Location l = pl.mazmorras.generarTipo(t);
+            if (dia >= diaMazmorra(t) && pl.data.anunciados.add("mz_" + t)) {
+                Location l;
+                if (pl.data.mazmorras.containsKey(t)) {
+                    pl.estructuras.abrir(t);
+                    Location altar = pl.data.mazmorras.get(t);
+                    l = altar.clone().add(0, 0, 29);
+                } else {
+                    l = pl.mazmorras.generarTipo(t);
+                }
                 anunciar("&5&l" + pl.mazmorras.nombre(t).toUpperCase(), "&7Una nueva estructura emergió de la tierra",
                         "&5Nueva estructura: &d&l" + pl.mazmorras.nombre(t) + "&5. Se dice que está cerca de &eX:"
                                 + (l.getBlockX() / 50 * 50) + " Z:" + (l.getBlockZ() / 50 * 50) + "&5.");

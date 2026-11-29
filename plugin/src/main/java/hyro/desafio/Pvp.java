@@ -84,6 +84,7 @@ public class Pvp implements Listener {
 
     public boolean permitido(Player victima) {
         if (pl.gulag.participa(victima)) return pl.gulag.pvpPermitido();
+        if (pl.estructuras != null && pl.estructuras.spawnSinPvp(victima.getLocation()) && !pl.fin.enCurso()) return false;
         if (pl.fin.enCurso() && pl.fin.esParticipante(victima)) return pl.fin.pvpForzado();
         if (!pl.data.iniciado) return true;
         return activo;

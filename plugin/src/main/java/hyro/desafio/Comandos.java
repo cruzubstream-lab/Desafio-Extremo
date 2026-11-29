@@ -1,7 +1,9 @@
 package hyro.desafio;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
@@ -100,7 +102,9 @@ public class Comandos implements CommandExecutor, TabCompleter {
                 for (String l : List.of(
                         "&e/desafio iniciar &7— Activa TODO (días, horario, tiempo de juego, PvP, ruleta). Solo una vez.",
                         "&e/desafio estado &7— Resumen del evento",
-                        "&e/desafio preparar &7— Construye las arenas del gulag (hazlo antes de iniciar)",
+                        "&e/desafio preparar &7— Construye el SPAWN, las 3 mazmorras selladas y el gulag (antes de iniciar)",
+                        "&e/desafio spawn <construir|aqui|tp> &7— Construye el spawn (en el spawn o donde estás) o ve a él",
+                        "&e/desafio sello <abrir|cerrar> <oni|kitsune|arana> &7— Abre o sella una mazmorra",
                         "&e/desafio dia <n> &7— Fuerza el día actual del evento",
                         "&e/desafio pvp <on|off> &7— Cambia el PvP ahora",
                         "&e/desafio vidas <jugador> <n> &7| &erevivir <jugador> &7| &eeliminar <jugador>",
@@ -129,8 +133,28 @@ public class Comandos implements CommandExecutor, TabCompleter {
                 Fx.msg(s, pl.fin.resumen());
             }
             case "preparar" -> {
+                World w = Bukkit.getWorlds().get(0);
+                pl.estructuras.construirSpawn(w.getSpawnLocation(), s);
+                for (String t : Mazmorras.TIPOS) {
+                    if (pl.data.mazmorras.containsKey(t)) continue;
+                    Location l = pl.mazmorras.generarTipo(t);
+                    pl.estructuras.sellar(t);
+                    Fx.msg(s, "&aMazmorra sellada: &f" + pl.mazmorras.nombre(t) + " &7X:" + l.getBlockX() + " Y:" + l.getBlockY() + " Z:" + l.getBlockZ()
+                            + " &8(se abre el día " + pl.desbloqueos.diaMazmorra(t) + ")");
+                }
                 pl.gulag.construir();
-                Fx.msg(s, "&aArenas del gulag listas. &7Las mazmorras aparecen solas en su día (oni día 2, kitsune día 4, araña día 6).");
+                Fx.msg(s, "&aArenas del gulag listas.");
+            }
+            case "spawn" -> {
+                String op = a.length > 1 ? a[1].toLowerCase() : "tp";
+                if (op.equals("construir")) pl.estructuras.construirSpawn(Bukkit.getWorlds().get(0).getSpawnLocation(), s);
+                else if (op.equals("aqui") && s instanceof Player p) pl.estructuras.construirSpawn(p.getLocation(), s);
+                else if (s instanceof Player p) p.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());
+            }
+            case "sello" -> {
+                if (a.length < 3) return false;
+                if (a[1].equalsIgnoreCase("abrir")) pl.estructuras.abrir(a[2]); else pl.estructuras.sellar(a[2]);
+                Fx.msg(s, "&7Sello de &f" + a[2] + "&7: " + (pl.estructuras.sellada(a[2]) ? "&ccerrado" : "&aabierto"));
             }
             case "dia" -> {
                 if (a.length < 2) return false;
@@ -235,7 +259,7 @@ public class Comandos implements CommandExecutor, TabCompleter {
             else if (a.length == 2 && a[0].equalsIgnoreCase("evento")) op = List.of("lluvia", "luna", "kitsune", "amaterasu", "oni");
             else if (a.length == 2) op = List.of("on", "off");
         } else if (n.equals("desafio") && s.hasPermission("desafio.admin")) {
-            if (a.length == 1) op = List.of("ayuda", "iniciar", "estado", "preparar", "dia", "pvp", "vidas", "revivir", "eliminar", "tiempo",
+            if (a.length == 1) op = List.of("ayuda", "iniciar", "estado", "preparar", "spawn", "sello", "dia", "pvp", "vidas", "revivir", "eliminar", "tiempo",
                     "anuncio", "mazmorra", "jefe", "item", "items", "pergamino", "dificultad", "final", "recetas", "recargar", "guardar");
             else if (a.length == 2) {
                 switch (a[0].toLowerCase()) {
@@ -243,6 +267,8 @@ public class Comandos implements CommandExecutor, TabCompleter {
                     case "pergamino" -> op = new ArrayList<>(pl.encantos.lista.keySet());
                     case "jefe" -> op = List.of("shuten", "tamamo", "jorogumo", "orochi");
                     case "mazmorra" -> op = List.of("auto", "crear", "lista");
+                    case "spawn" -> op = List.of("construir", "aqui", "tp");
+                    case "sello" -> op = List.of("abrir", "cerrar");
                     case "dificultad" -> op = List.of("lista", "añadir", "quitar");
                     case "final" -> op = List.of("iniciar", "cancelar");
                     case "pvp" -> op = List.of("on", "off");

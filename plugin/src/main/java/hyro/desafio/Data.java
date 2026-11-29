@@ -49,6 +49,7 @@ public class Data {
     public int diaMisiones = 0;
     public List<String> misionesHoy = new ArrayList<>();
     public Set<String> anunciados = new HashSet<>();
+    public Location spawnCentro = null;
 
     public Data(File folder) {
         this.file = new File(folder, "data.yml");
@@ -67,6 +68,7 @@ public class Data {
         diaMisiones = y.getInt("evento.dia-misiones");
         misionesHoy = new ArrayList<>(y.getStringList("evento.misiones-hoy"));
         anunciados = new HashSet<>(y.getStringList("evento.anunciados"));
+        spawnCentro = readLoc(y.getConfigurationSection("spawn-centro"));
         ConfigurationSection mz = y.getConfigurationSection("mazmorras");
         if (mz != null) for (String k : mz.getKeys(false)) {
             Location l = readLoc(mz.getConfigurationSection(k));
@@ -103,6 +105,7 @@ public class Data {
         y.set("evento.dia-misiones", diaMisiones);
         y.set("evento.misiones-hoy", misionesHoy);
         y.set("evento.anunciados", new ArrayList<>(anunciados));
+        if (spawnCentro != null) writeLoc(y, "spawn-centro", spawnCentro);
         for (Map.Entry<String, Location> e : mazmorras.entrySet()) writeLoc(y, "mazmorras." + e.getKey(), e.getValue());
         for (PJ p : jugadores.values()) {
             String b = "jugadores." + p.id + ".";
