@@ -53,7 +53,9 @@ public class Items implements Listener {
         this.pl = pl;
         KEY = DesafioExtremo.key("item");
         registrar();
-        if (!ModPuente.presente()) recetas();
+        if (!ModPuente.presente()) {
+            try { recetas(); } catch (Throwable t) { pl.getLogger().warning("Recetas no registradas: " + t); }
+        }
         Bukkit.getPluginManager().registerEvents(this, pl);
         DesafioExtremo.timer(this::pasivas, 40L, 40L);
     }

@@ -59,8 +59,15 @@ public final class ModPuente {
     public static EntityType entidad(String id) { return entidades.get(id); }
 
     public static ItemStack item(String id, int cant) {
+        // el parser de ítems de Minecraft funciona con cualquier objeto registrado, también los del mod
+        try {
+            ItemStack it = Bukkit.getItemFactory().createItemStack(NS + ":" + id);
+            if (it != null && !it.getType().isAir()) { it.setAmount(cant); return it; }
+        } catch (Throwable ignored) {}
         Material m = materiales.get(id);
-        return m == null ? null : new ItemStack(m, cant);
+        if (m == null) return null;
+        ItemStack it = new ItemStack(m, cant);
+        return it.getType().isAir() ? null : it;
     }
 
     /** id del objeto del mod ("kusanagi") o null. */

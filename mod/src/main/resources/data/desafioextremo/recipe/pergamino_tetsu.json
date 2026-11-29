@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "desafioextremo:plato_kappa"
+  },
+  {
+   "item": "desafioextremo:plato_kappa"
+  },
+  {
+   "item": "minecraft:iron_block"
+  }
+ ],
+ "result": {
+  "id": "minecraft:paper",
+  "count": 1,
+  "components": {
+   "minecraft:custom_name": "{\"text\": \"Pergamino: Tetsu I\", \"color\": \"light_purple\", \"bold\": true, \"italic\": false}",
+   "minecraft:lore": [
+    "{\"text\": \"Reduce el daño recibido\", \"color\": \"gray\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"Sirve para: Cualquier pieza de armadura\", \"color\": \"gray\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"\", \"color\": \"gray\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"Arrástralo sobre un objeto en tu\", \"color\": \"yellow\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"inventario para encantarlo.\", \"color\": \"yellow\", \"bold\": false, \"italic\": false}"
+   ],
+   "minecraft:custom_model_data": 3005,
+   "minecraft:enchantment_glint_override": true,
+   "minecraft:custom_data": {
+    "PublicBukkitValues": {
+     "desafioextremo:pergamino": "tetsu",
+     "desafioextremo:pergamino_nivel": 1
+    }
+   }
+  }
+ }
+}

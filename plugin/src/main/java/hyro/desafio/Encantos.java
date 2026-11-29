@@ -54,7 +54,9 @@ public class Encantos implements Listener {
         e("kage", "Kage", Tipo.PECHO, 2, "Probabilidad de esquivar ataques");
         e("suijin", "Suijin", Tipo.CASCO, 1, "Respirar bajo el agua (incluso con la maldición)");
         Bukkit.getPluginManager().registerEvents(this, pl);
-        recetas();
+        if (!ModPuente.presente()) {
+            try { recetas(); } catch (Throwable t) { pl.getLogger().warning("Recetas de pergaminos no registradas: " + t); }
+        }
         DesafioExtremo.timer(this::pasivas, 40L, 40L);
     }
 
@@ -185,6 +187,7 @@ public class Encantos implements Listener {
     }
 
     public boolean esRecetaPergamino(Recipe r) {
+        if (r instanceof Keyed k && k.getKey().getKey().startsWith("pergamino_")) return true;   // recetas del mod
         return r instanceof Keyed && recetas.containsKey(((Keyed) r).getKey());
     }
 

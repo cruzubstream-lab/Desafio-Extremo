@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "desafioextremo:esencia_yurei"
+  },
+  {
+   "item": "desafioextremo:esencia_yurei"
+  },
+  {
+   "item": "desafioextremo:seda_maldita"
+  }
+ ],
+ "result": {
+  "id": "minecraft:paper",
+  "count": 1,
+  "components": {
+   "minecraft:custom_name": "{\"text\": \"Pergamino: Kage I\", \"color\": \"light_purple\", \"bold\": true, \"italic\": false}",
+   "minecraft:lore": [
+    "{\"text\": \"Probabilidad de esquivar ataques\", \"color\": \"gray\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"Sirve para: Pecheras\", \"color\": \"gray\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"\", \"color\": \"gray\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"Arrástralo sobre un objeto en tu\", \"color\": \"yellow\", \"bold\": false, \"italic\": false}",
+    "{\"text\": \"inventario para encantarlo.\", \"color\": \"yellow\", \"bold\": false, \"italic\": false}"
+   ],
+   "minecraft:custom_model_data": 3006,
+   "minecraft:enchantment_glint_override": true,
+   "minecraft:custom_data": {
+    "PublicBukkitValues": {
+     "desafioextremo:pergamino": "kage",
+     "desafioextremo:pergamino_nivel": 1
+    }
+   }
+  }
+ }
+}
