@@ -92,6 +92,7 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
             }
         }
 
+        later(this::aplicarBorde, 40L);
         timer(this::cadaSegundo, 20L, 20L);
         timer(data::save, 20L * 60, 20L * 60);
         getLogger().info("Desafío Extremo cargado. Día del evento: " + dia());
@@ -135,7 +136,31 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
         return p.hasPermission("desafio.staff");
     }
 
+    /** Borde del mundo: radio en bloques desde el spawn (Nether proporcional 1:8). End sin borde especial. */
+    public void aplicarBorde() {
+        int radio = getConfig().getInt("mundo.radio-borde", 3000);
+        if (radio <= 0) return;
+        for (org.bukkit.World w : Bukkit.getWorlds()) {
+            switch (w.getEnvironment()) {
+                case NORMAL -> {
+                    if (w.getName().startsWith("desafio_")) continue;
+                    w.getWorldBorder().setCenter(w.getSpawnLocation().getX(), w.getSpawnLocation().getZ());
+                    w.getWorldBorder().setSize(radio * 2.0);
+                }
+                case NETHER -> {
+                    org.bukkit.Location s = Bukkit.getWorlds().get(0).getSpawnLocation();
+                    w.getWorldBorder().setCenter(s.getX() / 8, s.getZ() / 8);
+                    w.getWorldBorder().setSize(radio * 2.0 / 8);
+                }
+                default -> {}
+            }
+            w.getWorldBorder().setWarningDistance(25);
+            w.getWorldBorder().setDamageAmount(1.0);
+        }
+    }
+
     public void iniciarEvento() {
+        aplicarBorde();
         data.iniciado = true;
         if (data.fechaInicio == null) data.fechaInicio = ahora().toLocalDate().toString();
         for (Player p : Bukkit.getOnlinePlayers()) if (!bypass(p)) data.get(p).participo = true;

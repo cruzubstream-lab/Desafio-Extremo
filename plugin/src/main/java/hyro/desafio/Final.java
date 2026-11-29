@@ -45,8 +45,8 @@ public class Final implements Listener {
         w = Construir.mundoVacio(pl.getConfig().getString("final.mundo", "desafio_final"));
         if (w == null) {
             w = Bukkit.getWorlds().get(0);
-            ox = pl.getConfig().getInt("final.respaldo.x", -50000);
-            oz = pl.getConfig().getInt("final.respaldo.z", -50000);
+            ox = pl.getConfig().getInt("final.respaldo.x", -2800);
+            oz = pl.getConfig().getInt("final.respaldo.z", -2800);
             baseY = 250;
         }
         int r = 32;

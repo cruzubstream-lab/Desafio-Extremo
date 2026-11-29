@@ -76,8 +76,8 @@ public class Gulag implements Listener {
         w = Construir.mundoVacio(pl.getConfig().getString("gulag.mundo", "desafio_gulag"));
         if (w == null) {
             w = Bukkit.getWorlds().get(0);
-            ox = pl.getConfig().getInt("gulag.respaldo.x", 50000);
-            oz = pl.getConfig().getInt("gulag.respaldo.z", 50000);
+            ox = pl.getConfig().getInt("gulag.respaldo.x", 2800);
+            oz = pl.getConfig().getInt("gulag.respaldo.z", 2800);
             baseY = 250;
         }
     }

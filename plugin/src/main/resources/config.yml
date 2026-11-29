@@ -7,6 +7,10 @@ prefijo: "&4&l☯ DESAFÍO EXTREMO &8» &r"
 evento:
   dias: 7
 
+mundo:
+  # límite del mundo: bloques en cada dirección desde el spawn (6000x6000). El Nether usa 1/8.
+  radio-borde: 3000
+
 # Horario (hora de Bridgeport, Connecticut = America/New_York)
 horario:
   activo: true
@@ -86,7 +90,7 @@ gulag:
     - "STONE_AXE:1"
     - "BREAD:16"
     - "OAK_LOG:16"
-  respaldo: {x: 50000, z: 50000}
+  respaldo: {x: 2800, z: 2800}
 
 final:
   automatico: true
@@ -100,7 +104,7 @@ final:
   segundos-antes-del-jefe: 30
   segundos-cierre-borde: 300
   ignorar-cierre: true
-  respaldo: {x: -50000, z: -50000}
+  respaldo: {x: -2800, z: -2800}
 
 yokai:
   activo: true

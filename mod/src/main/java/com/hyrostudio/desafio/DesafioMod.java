@@ -35,6 +35,7 @@ public class DesafioMod {
         Criaturas.ENTIDADES.register(modBus);
         TABS.register(modBus);
         modBus.addListener(Criaturas::atributos);
+        modBus.addListener(Criaturas::apariciones);
         NeoForge.EVENT_BUS.register(Combate.class);
     }
 
