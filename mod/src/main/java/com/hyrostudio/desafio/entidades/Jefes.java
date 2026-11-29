@@ -60,7 +60,7 @@ public final class Jefes {
 
         @Override public boolean removeWhenFarAway(double d) { return false; }
         @Override public boolean causeFallDamage(float d, float m, DamageSource s) { return false; }
-        @Override public boolean canBreatheUnderwater() { return true; }
+        @Override public void baseTick() { super.baseTick(); setAirSupply(getMaxAirSupply()); }
         @Override protected boolean canRide(Entity e) { return false; }
 
         @Override public void startSeenByPlayer(ServerPlayer p) { super.startSeenByPlayer(p); barra.addPlayer(p); }

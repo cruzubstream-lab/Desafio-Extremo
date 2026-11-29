@@ -91,7 +91,7 @@ public final class Yokai {
                     .add(Attributes.MOVEMENT_SPEED, 0.26).add(Attributes.ARMOR, 8);
         }
         @Override protected void alGolpear(LivingEntity o) { o.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1)); }
-        @Override public boolean canBreatheUnderwater() { return true; }
+        @Override public void baseTick() { super.baseTick(); setAirSupply(getMaxAirSupply()); }
         @Override protected SoundEvent getAmbientSound() { return SoundEvents.TURTLE_AMBIENT_LAND; }
     }
 
