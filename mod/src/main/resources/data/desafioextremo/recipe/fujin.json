@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "PPP",
+  "PFP",
+  " S "
+ ],
+ "key": {
+  "P": {
+   "item": "desafioextremo:pluma_tengu"
+  },
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:fujin",
+  "count": 1
+ }
+}

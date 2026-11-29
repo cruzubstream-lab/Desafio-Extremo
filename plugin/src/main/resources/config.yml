@@ -1,0 +1,157 @@
+# ==========================================================
+#   DESAFÍO EXTREMO — Leyenda japonesa apocalíptica
+#   HyroStudio · Youer 1.21.1
+# ==========================================================
+prefijo: "&4&l☯ DESAFÍO EXTREMO &8» &r"
+
+evento:
+  dias: 7
+
+# Horario (hora de Bridgeport, Connecticut = America/New_York)
+horario:
+  activo: true
+  zona: "America/New_York"
+  abre: "14:00"
+  cierra: "20:00"
+  # Apaga el servidor unos minutos antes de abrir para que se reinicie limpio.
+  # Necesita que tu hosting/script lo vuelva a encender solo (ver iniciar.sh).
+  reiniciar-antes-de-abrir: false
+  minutos-reinicio-antes: 5
+
+tiempo-juego:
+  activo: true
+  horas-por-dia: 6
+
+vidas:
+  iniciales: 2
+
+pvp:
+  automatico: true
+  activo-minutos: {min: 15, max: 25}
+  inactivo-minutos: {min: 1, max: 60}
+
+hud:
+  activo: true
+  icono-vida: "&6&l❤"
+  icono-vida-perdida: "&8&l❤"
+  limpiar-sidebar: true
+
+# Pon "activo: true" cuando el paquete de recursos esté instalado en el servidor o el launcher.
+paquete-recursos:
+  activo: false
+  sonidos-custom: true
+  # también suena el sonido vanilla de respaldo (útil si algún jugador no tiene el paquete)
+  sonidos-vanilla-extra: true
+
+ruleta:
+  intervalo-minutos: {min: 35, max: 70}
+  probabilidad:
+    naranja: 25
+    rojo: 15
+    celeste: 25
+    verde: 15
+    rosado: 20
+  # vacío = todos. Opciones: creepers_cargados, sin_aire, caida_doble, zombis_veloces,
+  # aranas_veneno, flechas_fuego, mobs_fuertes, hambre_voraz, noche_oscura
+  modificadores-permitidos: []
+  rojo:
+    capa: -15
+    segundos-aviso: 45
+    segundos-duracion: 30
+    mundos: [world]
+  celeste:
+    minutos: 15
+  anuncios-por-defecto:
+    - "&7Recuerda: el &4Gulag &7llega el &fdía 5&7. Solo hay un intento."
+    - "&7Los &cOni &7sueltan cuernos para forjar la &4Muramasa&7."
+    - "&7El día &f7 &7a las &f7 PM &7despertará &2Yamata-no-Orochi&7. Preparaos."
+    - "&7El &cNether &7se abre el &fdía 3&7. El End está sellado."
+    - "&7Usa &f/misiones &7para ver tus misiones del día."
+
+gulag:
+  activo: true
+  automatico: true
+  dia: 5
+  hora-lobby: "14:00"
+  hora-inicio: "14:30"
+  mundo: desafio_gulag
+  tamano-grupo: 4
+  segundos-por-ronda: 240
+  modos: [arena, suelo]
+  vidas-al-revivir: 1
+  radio-renacer: 500
+  kit-renacer:
+    - "STONE_SWORD:1"
+    - "STONE_PICKAXE:1"
+    - "STONE_AXE:1"
+    - "BREAD:16"
+    - "OAK_LOG:16"
+  respaldo: {x: 50000, z: 50000}
+
+final:
+  automatico: true
+  dia: 7
+  # una hora antes del cierre (8:00 PM)
+  hora: "19:00"
+  # la pelea contra Orochi dura ~1 hora (no se le puede bajar la vida más rápido)
+  minutos-jefe: 60
+  minutos-extra-antes-de-derrumbe: 10
+  mundo: desafio_final
+  segundos-antes-del-jefe: 30
+  segundos-cierre-borde: 300
+  ignorar-cierre: true
+  respaldo: {x: -50000, z: -50000}
+
+yokai:
+  activo: true
+  probabilidad: 0.25
+  probabilidad-spawner: 0.5
+  prob-drop: 0.6
+  prob-fragmento: 0.02
+  prob-pergamino: 0.01
+
+jefes:
+  fragmentos: 3
+  vida:
+    shuten: 450
+    tamamo: 380
+    jorogumo: 420
+    orochi: 1000
+
+# Cada día del evento los monstruos son más fuertes (multiplicador sobre el día 1)
+dificultad-diaria:
+  activa: true
+  vida-por-dia: 0.20       # día 7 = x2.2 de vida
+  daño-por-dia: 0.12       # día 7 = x1.72 de daño
+  velocidad-por-dia: 0.025
+  dia-regeneracion-reducida: 5
+
+# Jefes con modelos 3D (necesita el paquete de recursos)
+modelos:
+  activo: true
+  # si en el juego los jefes miran hacia atrás, cambia esto a true y usa /desafio recargar
+  girar-180: false
+
+dimensiones:
+  nether-dia: 3
+  end-activo: false
+
+equipos:
+  fuego-amigo: false
+  staff-espia: false
+
+mazmorras:
+  # día en que aparece cada estructura
+  desbloqueo:
+    oni: 2
+    kitsune: 4
+    arana: 6
+  distancia-min: 300
+  distancia-max: 900
+  reaparicion-jefe-minutos: 20
+
+mensajes:
+  cerrado: "&4&lDESAFÍO EXTREMO\n\n&cEl servidor está cerrado.\n&7Abre todos los días a las &f2:00 PM &7y cierra a las &f8:00 PM\n&7(hora de Connecticut)."
+  sin-tiempo: "&4&lDESAFÍO EXTREMO\n\n&cYa usaste tus 6 horas de juego de hoy.\n&7Vuelve mañana a las &f2:00 PM&7."
+  muerto: "&4&l☠ HAS PERDIDO TODAS TUS VIDAS ☠\n\n&7Estás fuera hasta el &4GULAG&7.\n&7Vuelve a entrar el &fdía %dia% &7para tu última oportunidad."
+  eliminado: "&4&l☠ ELIMINADO ☠\n\n&7Has sido eliminado permanentemente del\n&4&lDESAFÍO EXTREMO&7. Gracias por participar."

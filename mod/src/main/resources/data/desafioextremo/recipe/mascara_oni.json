@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "CCC",
+  "CHC",
+  " F "
+ ],
+ "key": {
+  "C": {
+   "item": "desafioextremo:cuerno_oni"
+  },
+  "H": {
+   "item": "minecraft:diamond_helmet"
+  },
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:mascara_oni",
+  "count": 1
+ }
+}

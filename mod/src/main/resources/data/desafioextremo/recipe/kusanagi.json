@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " F ",
+  "FSF",
+  " C "
+ ],
+ "key": {
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  },
+  "S": {
+   "item": "minecraft:diamond_sword"
+  },
+  "C": {
+   "item": "desafioextremo:corazon_shuten"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:kusanagi",
+  "count": 1
+ }
+}

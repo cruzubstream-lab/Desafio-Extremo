@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "GFG",
+  "GEG",
+  " K "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_block"
+  },
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  },
+  "E": {
+   "item": "minecraft:echo_shard"
+  },
+  "K": {
+   "item": "desafioextremo:plato_kappa"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:kagami",
+  "count": 1
+ }
+}

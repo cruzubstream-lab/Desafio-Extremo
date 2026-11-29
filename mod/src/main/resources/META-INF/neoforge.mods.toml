@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="Todos los derechos reservados - HyroStudio"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Desafío Extremo"
+authors="HyroStudio"
+description='''
+Leyenda japonesa apocalíptica: armas legendarias, yōkai y jefes para el evento Desafío Extremo.
+'''
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

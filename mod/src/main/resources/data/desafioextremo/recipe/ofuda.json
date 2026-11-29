@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "GPG",
+  " G "
+ ],
+ "key": {
+  "G": {
+   "item": "desafioextremo:hueso_gaki"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:ofuda",
+  "count": 2
+ }
+}

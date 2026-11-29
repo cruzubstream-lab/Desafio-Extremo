@@ -1,0 +1,22 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "desafio:font/vida.png",
+   "ascent": 8,
+   "height": 12,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "desafio:font/vida_perdida.png",
+   "ascent": 8,
+   "height": 12,
+   "chars": [
+    "\ue002"
+   ]
+  }
+ ]
+}

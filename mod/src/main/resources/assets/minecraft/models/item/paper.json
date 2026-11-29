@@ -1,0 +1,182 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/paper"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 2010
+   },
+   "model": "desafio:item/ofuda"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3000
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3001
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3002
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3003
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3004
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3005
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3006
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 3007
+   },
+   "model": "desafio:item/pergamino"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 5101
+   },
+   "model": "desafio:item/mob_oni"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 5102
+   },
+   "model": "desafio:item/mob_tengu"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 5103
+   },
+   "model": "desafio:item/mob_kappa"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 5104
+   },
+   "model": "desafio:item/mob_yurei"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 5105
+   },
+   "model": "desafio:item/mob_gaki"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6001
+   },
+   "model": "desafio:item/b_shuten_pierna"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6002
+   },
+   "model": "desafio:item/b_shuten_torso"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6003
+   },
+   "model": "desafio:item/b_shuten_cabeza"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6004
+   },
+   "model": "desafio:item/b_shuten_brazo_i"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6005
+   },
+   "model": "desafio:item/b_shuten_brazo_d"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6006
+   },
+   "model": "desafio:item/b_tamamo_cuerpo"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6007
+   },
+   "model": "desafio:item/b_tamamo_cabeza"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6008
+   },
+   "model": "desafio:item/b_tamamo_cola"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6009
+   },
+   "model": "desafio:item/b_joro_abdomen"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6010
+   },
+   "model": "desafio:item/b_joro_torso"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6011
+   },
+   "model": "desafio:item/b_joro_cabeza"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6012
+   },
+   "model": "desafio:item/b_joro_pata"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6013
+   },
+   "model": "desafio:item/b_orochi_cuerpo"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6014
+   },
+   "model": "desafio:item/b_orochi_segmento"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 6015
+   },
+   "model": "desafio:item/b_orochi_cabeza"
+  }
+ ]
+}

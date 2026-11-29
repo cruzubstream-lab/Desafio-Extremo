@@ -1,0 +1,31 @@
+name: DesafioExtremo
+version: 1.0.0
+main: hyro.desafio.DesafioExtremo
+api-version: '1.21'
+author: HyroStudio
+description: Evento Desafío Extremo - leyenda japonesa apocalíptica (gulag, vidas, ruleta, yokai, jefes)
+commands:
+  desafio:
+    description: Comandos del evento
+    aliases: [de, evento]
+  gulag:
+    description: Gulag (ver / salir / admin)
+  ruleta:
+    description: Ruleta del destino (staff)
+  misiones:
+    description: Ver tus misiones
+    aliases: [mision, quests]
+  vidas:
+    description: Ver tus vidas y tiempo restante
+  team:
+    description: Equipos (create, invite, aceptar, kick, disband, salir, menu, chat)
+    aliases: [equipo]
+  tc:
+    description: Chat privado del equipo
+permissions:
+  desafio.admin:
+    description: Comandos de administración
+    default: op
+  desafio.staff:
+    description: Ignora horario, tiempo de juego, vidas y baneos (no participa)
+    default: false

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "KEK",
+  "ECE",
+  "KEK"
+ ],
+ "key": {
+  "K": {
+   "item": "desafioextremo:plato_kappa"
+  },
+  "E": {
+   "item": "minecraft:emerald"
+  },
+  "C": {
+   "item": "desafioextremo:cola_kitsune"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:magatama",
+  "count": 1
+ }
+}

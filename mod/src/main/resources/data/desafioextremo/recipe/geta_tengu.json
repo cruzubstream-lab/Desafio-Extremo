@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "P P",
+  "PBP",
+  " F "
+ ],
+ "key": {
+  "P": {
+   "item": "desafioextremo:pluma_tengu"
+  },
+  "B": {
+   "item": "minecraft:diamond_boots"
+  },
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:geta_tengu",
+  "count": 1
+ }
+}

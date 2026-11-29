@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "KOK",
+  " A ",
+  " F "
+ ],
+ "key": {
+  "K": {
+   "item": "desafioextremo:plato_kappa"
+  },
+  "O": {
+   "item": "desafioextremo:ojo_jorogumo"
+  },
+  "A": {
+   "item": "minecraft:diamond_axe"
+  },
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:susanoo",
+  "count": 1
+ }
+}

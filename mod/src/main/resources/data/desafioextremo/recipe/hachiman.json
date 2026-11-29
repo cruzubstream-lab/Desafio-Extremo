@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SPF",
+  "S B",
+  "SP "
+ ],
+ "key": {
+  "S": {
+   "item": "desafioextremo:seda_maldita"
+  },
+  "P": {
+   "item": "desafioextremo:pluma_tengu"
+  },
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  },
+  "B": {
+   "item": "minecraft:bow"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:hachiman",
+  "count": 1
+ }
+}

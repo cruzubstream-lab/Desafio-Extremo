@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " Y ",
+  "CSC",
+  " F "
+ ],
+ "key": {
+  "Y": {
+   "item": "desafioextremo:esencia_yurei"
+  },
+  "C": {
+   "item": "desafioextremo:cuerno_oni"
+  },
+  "S": {
+   "item": "minecraft:diamond_sword"
+  },
+  "F": {
+   "item": "desafioextremo:fragmento_kami"
+  }
+ },
+ "result": {
+  "id": "desafioextremo:muramasa",
+  "count": 1
+ }
+}

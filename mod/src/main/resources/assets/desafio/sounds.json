@@ -1,0 +1,322 @@
+{
+ "muerte": {
+  "sounds": [
+   {
+    "name": "desafio:muerte"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: muerte"
+ },
+ "muerte_final": {
+  "sounds": [
+   {
+    "name": "desafio:muerte_final"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: muerte_final"
+ },
+ "inicio": {
+  "sounds": [
+   {
+    "name": "desafio:inicio"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: inicio"
+ },
+ "ruleta_tick": {
+  "sounds": [
+   {
+    "name": "desafio:ruleta_tick"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: ruleta_tick"
+ },
+ "ruleta_naranja": {
+  "sounds": [
+   {
+    "name": "desafio:ruleta_naranja"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: ruleta_naranja"
+ },
+ "ruleta_rojo": {
+  "sounds": [
+   {
+    "name": "desafio:ruleta_rojo"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: ruleta_rojo"
+ },
+ "ruleta_celeste": {
+  "sounds": [
+   {
+    "name": "desafio:ruleta_celeste"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: ruleta_celeste"
+ },
+ "ruleta_verde": {
+  "sounds": [
+   {
+    "name": "desafio:ruleta_verde"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: ruleta_verde"
+ },
+ "ruleta_rosado": {
+  "sounds": [
+   {
+    "name": "desafio:ruleta_rosado"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: ruleta_rosado"
+ },
+ "pvp_on": {
+  "sounds": [
+   {
+    "name": "desafio:pvp_on"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: pvp_on"
+ },
+ "pvp_off": {
+  "sounds": [
+   {
+    "name": "desafio:pvp_off"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: pvp_off"
+ },
+ "alarma": {
+  "sounds": [
+   {
+    "name": "desafio:alarma"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: alarma"
+ },
+ "infeccion": {
+  "sounds": [
+   {
+    "name": "desafio:infeccion"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: infeccion"
+ },
+ "infeccion_fin": {
+  "sounds": [
+   {
+    "name": "desafio:infeccion_fin"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: infeccion_fin"
+ },
+ "dificultad": {
+  "sounds": [
+   {
+    "name": "desafio:dificultad"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: dificultad"
+ },
+ "anuncio": {
+  "sounds": [
+   {
+    "name": "desafio:anuncio"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: anuncio"
+ },
+ "mini_evento": {
+  "sounds": [
+   {
+    "name": "desafio:mini_evento"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: mini_evento"
+ },
+ "mision": {
+  "sounds": [
+   {
+    "name": "desafio:mision"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: mision"
+ },
+ "mision_nueva": {
+  "sounds": [
+   {
+    "name": "desafio:mision_nueva"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: mision_nueva"
+ },
+ "legendario": {
+  "sounds": [
+   {
+    "name": "desafio:legendario"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: legendario"
+ },
+ "kusanagi": {
+  "sounds": [
+   {
+    "name": "desafio:kusanagi"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: kusanagi"
+ },
+ "raijin": {
+  "sounds": [
+   {
+    "name": "desafio:raijin"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: raijin"
+ },
+ "magatama": {
+  "sounds": [
+   {
+    "name": "desafio:magatama"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: magatama"
+ },
+ "gulag_abre": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_abre"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_abre"
+ },
+ "gulag_llegada": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_llegada"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_llegada"
+ },
+ "gulag_inicio": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_inicio"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_inicio"
+ },
+ "gulag_cuenta": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_cuenta"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_cuenta"
+ },
+ "gulag_lucha": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_lucha"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_lucha"
+ },
+ "gulag_caida": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_caida"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_caida"
+ },
+ "gulag_gana": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_gana"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_gana"
+ },
+ "gulag_cierra": {
+  "sounds": [
+   {
+    "name": "desafio:gulag_cierra"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: gulag_cierra"
+ },
+ "jefe_shuten": {
+  "sounds": [
+   {
+    "name": "desafio:jefe_shuten"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: jefe_shuten"
+ },
+ "jefe_tamamo": {
+  "sounds": [
+   {
+    "name": "desafio:jefe_tamamo"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: jefe_tamamo"
+ },
+ "jefe_jorogumo": {
+  "sounds": [
+   {
+    "name": "desafio:jefe_jorogumo"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: jefe_jorogumo"
+ },
+ "jefe_orochi": {
+  "sounds": [
+   {
+    "name": "desafio:jefe_orochi"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: jefe_orochi"
+ },
+ "jefe_derrotado": {
+  "sounds": [
+   {
+    "name": "desafio:jefe_derrotado"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: jefe_derrotado"
+ },
+ "mazmorra": {
+  "sounds": [
+   {
+    "name": "desafio:mazmorra"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: mazmorra"
+ },
+ "final_inicio": {
+  "sounds": [
+   {
+    "name": "desafio:final_inicio"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: final_inicio"
+ },
+ "final_pvp": {
+  "sounds": [
+   {
+    "name": "desafio:final_pvp"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: final_pvp"
+ },
+ "victoria": {
+  "sounds": [
+   {
+    "name": "desafio:victoria"
+   }
+  ],
+  "subtitle": "Desaf\u00edo Extremo: victoria"
+ }
+}

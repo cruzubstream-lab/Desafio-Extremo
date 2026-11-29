@@ -1,0 +1,14 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/turtle_scute"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 1003
+   },
+   "model": "desafio:item/plato_kappa"
+  }
+ ]
+}
