@@ -304,14 +304,13 @@ public final class Objetos {
         @Override public Holder<SoundEvent> getEquipSound() { return SoundEvents.ARMOR_EQUIP_NETHERITE; }
         @Override public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) { return swapWithEquipmentSlot(this, level, p, hand); }
         @Override public void appendHoverText(ItemStack s, Item.TooltipContext c, List<Component> t, TooltipFlag f) {
-            tip(t, "El rostro de un demonio. Se lleva en la cabeza.", "Pasiva: Furia Nocturna — Fuerza I y resistencia al fuego de noche o en el Nether."); }
+            tip(t, "El rostro de un demonio. Se lleva en la cabeza.", "Pasiva: Furia del Oni — resistencia al fuego y Fuerza I siempre; Fuerza II de noche o en el Nether."); }
         @Override
         public void inventoryTick(ItemStack st, Level level, Entity e, int slot, boolean sel) {
-            if (level.isClientSide || !(e instanceof Player p) || p.getItemBySlot(EquipmentSlot.HEAD) != st || level.getGameTime() % 40 != 0) return;
-            if (!level.isDay() || level.dimensionType().hasCeiling()) {
-                p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, true, false, true));
-                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
-            }
+            if (level.isClientSide || !(e instanceof Player p) || p.getItemBySlot(EquipmentSlot.HEAD) != st || level.getGameTime() % 20 != 0) return;
+            boolean noche = !level.isDay() || level.dimensionType().hasCeiling();
+            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 80, noche ? 1 : 0, true, false, true));
+            p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 80, 0, true, false, true));
         }
     }
 

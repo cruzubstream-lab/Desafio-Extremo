@@ -57,7 +57,7 @@ public class Items implements Listener {
             try { recetas(); } catch (Throwable t) { pl.getLogger().warning("Recetas no registradas: " + t); }
         }
         Bukkit.getPluginManager().registerEvents(this, pl);
-        DesafioExtremo.timer(this::pasivas, 40L, 40L);
+        DesafioExtremo.timer(this::pasivas, 20L, 20L);
     }
 
     private void d(String id, Material m, int modelo, String nombre, boolean leg, String... lore) {
@@ -107,7 +107,7 @@ public class Items implements Listener {
                 "&6Pasiva: &eLluvia de Flechas", "&7Dispara 3 flechas a la vez.", "&8Espera: 8s entre ráfagas");
         d("mascara_oni", Material.CARVED_PUMPKIN, 2008, "&c&lMáscara de Oni", true,
                 "&7El rostro de un demonio.", "",
-                "&6Pasiva: &eFuria Nocturna", "&7Fuerza I y resistencia al fuego de noche.");
+                "&6Pasiva: &eFuria del Oni", "&7Resistencia al fuego y Fuerza I siempre.", "&7De noche o en el Nether: Fuerza II.");
         d("geta_tengu", Material.NETHERITE_BOOTS, 2009, "&3&lGeta de Tengu", true,
                 "&7Sandalias de los espíritus de la montaña.", "",
                 "&6Pasiva: &eAlas de Tengu", "&7Salto II y sin daño por caída.");
@@ -182,7 +182,8 @@ public class Items implements Listener {
         return it.getItemMeta().getPersistentDataContainer().get(KEY, PersistentDataType.STRING);
     }
 
-    public boolean es(ItemStack it, String id) { return id.equals(id(it)); }
+    /** ¿Es este objeto del plugin (no del mod) con ese id? Las habilidades del mod las aplica el mod. */
+    public boolean es(ItemStack it, String id) { return id.equals(id(it)) && ModPuente.idDe(it) == null; }
 
     public ItemStack botinAleatorio() {
         ThreadLocalRandom r = ThreadLocalRandom.current();
@@ -341,11 +342,10 @@ public class Items implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEvent e) {
         if (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
-        if (ModPuente.presente()) return;   // con el mod, las habilidades las hace el mod
         Player p = e.getPlayer();
         ItemStack it = e.getItem();
         String id = id(it);
-        if (id == null) return;
+        if (id == null || ModPuente.idDe(it) != null) return;   // los objetos del mod usan sus propias habilidades
         switch (id) {
             case "kusanagi" -> {
                 if (!cd(p, id, 25)) return;
@@ -445,7 +445,6 @@ public class Items implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent e) {
-        if (ModPuente.presente()) return;
         // Muramasa: robo de vida y furia
         if (e.getDamager() instanceof Player p) {
             ItemStack mano = p.getInventory().getItemInMainHand();
@@ -471,7 +470,7 @@ public class Items implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onShoot(EntityShootBowEvent e) {
-        if (ModPuente.presente() || !(e.getEntity() instanceof Player p) || !es(e.getBow(), "hachiman")) return;
+        if (!(e.getEntity() instanceof Player p) || !es(e.getBow(), "hachiman")) return;
         if (!listo(p, "hachiman")) return;
         cds.put(p.getUniqueId() + "hachiman", System.currentTimeMillis() + 8000);
         if (!(e.getProjectile() instanceof Arrow base)) return;
@@ -486,20 +485,18 @@ public class Items implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onFall(EntityDamageEvent e) {
-        if (!ModPuente.presente() && e.getCause() == EntityDamageEvent.DamageCause.FALL && e.getEntity() instanceof Player p
+        if (e.getCause() == EntityDamageEvent.DamageCause.FALL && e.getEntity() instanceof Player p
                 && es(p.getInventory().getBoots(), "geta_tengu")) e.setCancelled(true);
     }
 
     private void pasivas() {
-        if (ModPuente.presente()) return;
         for (Player p : Bukkit.getOnlinePlayers()) {
             PlayerInventory inv = p.getInventory();
             if (es(inv.getHelmet(), "mascara_oni")) {
                 long t = p.getWorld().getTime();
-                if (t > 13000 && t < 23000 || p.getWorld().getEnvironment() != World.Environment.NORMAL) {
-                    p.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 60, 0, true, false, true));
-                    p.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 60, 0, true, false, true));
-                }
+                boolean noche = t > 13000 && t < 23000 || p.getWorld().getEnvironment() != World.Environment.NORMAL;
+                p.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 80, noche ? 1 : 0, true, false, true));
+                p.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 80, 0, true, false, true));
             }
             if (es(inv.getBoots(), "geta_tengu")) p.addPotionEffect(new PotionEffect(PotionEffectType.JUMP_BOOST, 60, 1, true, false, true));
         }
