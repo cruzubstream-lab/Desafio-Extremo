@@ -82,7 +82,14 @@ public class Hud {
             Location l = p.getLocation();
             String pvpTxt = pl.pvp.texto(p);
             set(b[2], Fx.c("&fX: " + l.getBlockX() + "  Y: " + l.getBlockY() + "  Z: " + l.getBlockZ()));
-            set(b[3], pvpTxt);
+            String tiempo;
+            if (pl.bypass(p) || (p.isOp() && pl.getConfig().getBoolean("horario.op-entran-siempre", true))) tiempo = "&e⏳ ∞";
+            else if (!pl.data.iniciado || !pl.getConfig().getBoolean("tiempo-juego.activo", true)) tiempo = "&e⏳ " + pl.getConfig().getLong("tiempo-juego.horas-por-dia", 6) + "h";
+            else {
+                long r = pl.segundosRestantes(p);
+                tiempo = (r < 600 ? "&c⏳ " : "&e⏳ ") + Fx.time(r);
+            }
+            set(b[3], pvpTxt + Fx.c("  &8|  " + tiempo));
         }
     }
 

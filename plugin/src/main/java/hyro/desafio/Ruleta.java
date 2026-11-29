@@ -57,7 +57,7 @@ public class Ruleta {
     }
 
     private void tick() {
-        if (!auto || !pl.data.iniciado || girando || infeccion) return;
+        if (!auto || girando || infeccion) return;
         if (!pl.abierto() || pl.gulag.enCurso() || pl.fin.enCurso()) return;
         if (Bukkit.getOnlinePlayers().isEmpty()) return;
         if (System.currentTimeMillis() >= siguiente) {

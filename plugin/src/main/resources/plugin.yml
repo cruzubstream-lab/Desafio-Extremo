@@ -5,6 +5,9 @@ api-version: '1.21'
 author: HyroStudio
 description: Evento Desafío Extremo - leyenda japonesa apocalíptica (gulag, vidas, ruleta, yokai, jefes)
 commands:
+  desafioextremo:
+    description: Menú del Desafío Extremo
+    aliases: [dx, menu]
   desafio:
     description: Comandos del evento
     aliases: [de, evento]

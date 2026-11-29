@@ -20,6 +20,8 @@ import java.util.concurrent.ThreadLocalRandom;
 public class Pvp implements Listener {
     private final DesafioExtremo pl;
     private boolean activo = false;
+    private boolean auto = false;     // PvP automático encendido
+    private boolean manual = false;   // el staff lo fijó a mano (pausa el automático)
     private long cambiaEn = 0; // epoch ms
 
     public Pvp(DesafioExtremo pl) {
@@ -31,6 +33,8 @@ public class Pvp implements Listener {
 
     public void iniciar() {
         activo = false;
+        auto = true;
+        manual = false;
         programar();
     }
 
@@ -44,8 +48,26 @@ public class Pvp implements Listener {
         cambiaEn = System.currentTimeMillis() + mins * 60_000L;
     }
 
+    public boolean auto() { return auto && !manual; }
+
+    public long segundosParaCambio() { return Math.max(0, (cambiaEn - System.currentTimeMillis()) / 1000); }
+
+    /** Fija el PvP a mano (pausa el automático hasta que se reanude). */
+    public void fijar(boolean on) {
+        manual = true;
+        if (activo != on) cambiar(on);
+    }
+
+    public void reanudarAuto() {
+        auto = true;
+        manual = false;
+        programar();
+    }
+
+    public void detenerAuto() { auto = false; }
+
     private void tick() {
-        if (!pl.data.iniciado || !pl.getConfig().getBoolean("pvp.automatico", true) || pl.fin.enCurso()) return;
+        if (!(pl.data.iniciado || auto) || manual || !auto || !pl.getConfig().getBoolean("pvp.automatico", true) || pl.fin.enCurso()) return;
         long left = cambiaEn - System.currentTimeMillis();
         if (activo && left <= 10_000 && left > 9_000) Fx.broadcast("&aEl PvP se desactiva en 10 segundos...");
         if (left <= 0) cambiar(!activo);

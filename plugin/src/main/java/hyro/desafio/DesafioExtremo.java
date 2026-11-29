@@ -82,6 +82,8 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
         equipos = new Equipos(this);
         desbloqueos = new Desbloqueos(this);
         estructuras = new Estructuras(this);
+        Menu menu = new Menu(this);
+        if (getCommand("desafioextremo") != null) getCommand("desafioextremo").setExecutor(menu);
         for (String c : new String[]{"team", "tc"}) {
             if (getCommand(c) != null) { getCommand(c).setExecutor(equipos); getCommand(c).setTabCompleter(equipos); }
         }
