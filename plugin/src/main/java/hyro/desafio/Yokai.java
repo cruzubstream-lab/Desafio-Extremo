@@ -39,14 +39,17 @@ public class Yokai implements Listener {
     }
 
     public String tipo(Entity e) {
-        return e.getPersistentDataContainer().get(KEY, PersistentDataType.STRING);
+        String t = e.getPersistentDataContainer().get(KEY, PersistentDataType.STRING);
+        if (t != null) return t;
+        String mod = ModPuente.tipo(e);
+        return "hija_jorogumo".equals(mod) ? "jorogumo_cria" : mod;
     }
 
     public boolean esYokai(Entity e) { return tipo(e) != null; }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent e) {
-        if (creando || !pl.getConfig().getBoolean("yokai.activo", true)) return;
+        if (creando || ModPuente.presente() || !pl.getConfig().getBoolean("yokai.activo", true)) return;
         CreatureSpawnEvent.SpawnReason r = e.getSpawnReason();
         if (r != CreatureSpawnEvent.SpawnReason.NATURAL && r != CreatureSpawnEvent.SpawnReason.SPAWNER
                 && r != CreatureSpawnEvent.SpawnReason.REINFORCEMENTS) return;
@@ -66,6 +69,7 @@ public class Yokai implements Listener {
     }
 
     public LivingEntity spawn(String t, Location l) {
+        if (ModPuente.presente()) return ModPuente.aparecer(t.equals("jorogumo_cria") ? "hija_jorogumo" : t, l);
         EntityType et = switch (t) {
             case "oni", "yurei" -> EntityType.ZOMBIE;
             case "gaki" -> EntityType.HUSK;
@@ -258,6 +262,7 @@ public class Yokai implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent e) {
+        if (ModPuente.tipo(e.getDamager()) != null) return;   // el mod ya aplica sus efectos
         String t = tipo(e.getDamager());
         if (t == null || !(e.getEntity() instanceof LivingEntity v)) return;
         switch (t) {
@@ -280,6 +285,10 @@ public class Yokai implements Listener {
         if (t == null) return;
         activos.remove(e.getEntity().getUniqueId());
         Player k = e.getEntity().getKiller();
+        if (ModPuente.tipo(e.getEntity()) != null) {   // criatura del mod: el botín lo da el mod
+            if (k != null) pl.misiones.progreso(k, "MATAR_YOKAI", t, 1);
+            return;
+        }
         ThreadLocalRandom r = ThreadLocalRandom.current();
         String drop = switch (t) {
             case "oni" -> "cuerno_oni";

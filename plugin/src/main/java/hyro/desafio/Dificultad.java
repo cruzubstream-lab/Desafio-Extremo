@@ -114,7 +114,7 @@ public class Dificultad implements Listener {
 
     private void escalar(LivingEntity en) {
         if (!en.isValid() || en.getPersistentDataContainer().has(DesafioExtremo.key("escalado"), org.bukkit.persistence.PersistentDataType.BYTE)) return;
-        if ("orochi".equals(pl.jefes.tipo(en))) return;
+        if ("orochi".equals(pl.jefes.tipo(en)) || "orochi".equals(ModPuente.tipo(en))) return;
         en.getPersistentDataContainer().set(DesafioExtremo.key("escalado"), org.bukkit.persistence.PersistentDataType.BYTE, (byte) 1);
         int d = Math.max(1, pl.dia());
         AttributeInstance hp = en.getAttribute(Attribute.GENERIC_MAX_HEALTH);

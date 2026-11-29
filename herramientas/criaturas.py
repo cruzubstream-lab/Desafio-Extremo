@@ -62,37 +62,108 @@ def empaquetar(c):
     raise Exception("textura demasiado grande")
 
 
-def pintar(c, tam, paleta, ruido=7, semilla=1):
+ESC = 4  # resolución de la textura: 4 píxeles por unidad del modelo
+
+
+def pintar(c, tam, paleta, ruido=7, semilla=1, estilos=None):
+    import math
+    estilos = estilos or {}
     rnd = random.Random(semilla)
-    im = Image.new("RGBA", (tam, tam), (0, 0, 0, 0))
+    T = tam * ESC
+    im = Image.new("RGBA", (T, T), (0, 0, 0, 0))
     px = im.load()
 
     def color(rol):
         h = paleta[rol]
         return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 
-    def rect(x, y, w, h, rgb, mult):
-        for i in range(x, x + w):
-            for j in range(y, y + h):
+    def put(x, y, rgb):
+        if 0 <= x < T and 0 <= y < T:
+            px[x, y] = tuple(max(0, min(255, int(v))) for v in rgb) + (255,)
+
+    def mezcla(a, b, t):
+        return tuple(a[i] * (1 - t) + b[i] * t for i in range(3))
+
+    ORO = (224, 176, 48)
+
+    def rect(x, y, w, h, rgb, mult, estilo):
+        X, Y, W, H = x * ESC, y * ESC, w * ESC, h * ESC
+        base = tuple(v * mult for v in rgb)
+        oscuro = tuple(v * 0.62 for v in base)
+        claro = tuple(min(255, v * 1.25 + 12) for v in base)
+        for i in range(W):
+            for j in range(H):
                 n = rnd.randint(-ruido, ruido)
-                px[i, j] = tuple(max(0, min(255, int(v * mult) + n)) for v in rgb) + (255,)
+                col = tuple(v + n for v in base)
+                u, v = i / max(1, W - 1), j / max(1, H - 1)
+                if estilo == "bordado":
+                    col = mezcla(col, oscuro, 0.15 * v)
+                    if j < 2 or j >= H - 2: col = ORO
+                    ci, cj = (i % 12) - 6, (j % 12) - 6
+                    if ((i // 12) + (j // 12)) % 2 == 0 and ci * ci + cj * cj <= 8:
+                        col = mezcla(ORO, (255, 230, 140), 0.3 if ci * ci + cj * cj <= 2 else 0)
+                elif estilo == "lacado":
+                    col = mezcla(col, claro, max(0, 0.35 - abs(u - 0.3)) )
+                    if i < 1 or j < 1 or i >= W - 1 or j >= H - 1: col = ORO
+                elif estilo == "saco":
+                    if (i % 3 == 0) or (j % 3 == 0): col = mezcla(col, oscuro, 0.35)
+                    if rnd.random() < 0.04: col = mezcla(col, claro, 0.4)
+                elif estilo == "pluma":
+                    fila = (i + j // 3) % 6
+                    col = mezcla(col, claro if fila == 0 else oscuro, 0.35 if fila in (0, 3) else 0.1)
+                    col = mezcla(col, (80, 60, 140), 0.12 * v)
+                elif estilo == "jade":
+                    m = ((i // 3) % 4, (j // 3) % 4)
+                    if m in ((0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2)) and (i % 3 == 0 or j % 3 == 0):
+                        col = mezcla(col, oscuro, 0.55)
+                    if j < 2 or j >= H - 2: col = ORO
+                    col = mezcla(col, claro, 0.15 * (1 - v))
+                elif estilo == "brillo":
+                    col = mezcla(col, claro, 0.25 * (1 - v))
+                    if abs((i - j * 0.6) - W * 0.25) < 1.5: col = mezcla(col, (255, 255, 255), 0.6)
+                elif estilo == "pelaje":
+                    if rnd.random() < 0.18: col = mezcla(col, oscuro if rnd.random() < 0.5 else claro, 0.35)
+                    if (i + rnd.randint(0, 1)) % 4 == 0: col = mezcla(col, oscuro, 0.12)
+                elif estilo == "escama":
+                    fy = j % 6
+                    fx = (i + (3 if (j // 6) % 2 else 0)) % 6
+                    d = (fx - 3) ** 2 + (fy - 0) ** 2
+                    if 7 <= d <= 11: col = mezcla(col, oscuro, 0.5)
+                    elif d < 7: col = mezcla(col, claro, 0.15)
+                elif estilo == "metal":
+                    col = mezcla(col, claro if j % 4 == 0 else col, 0.2)
+                elif estilo == "piel":
+                    col = mezcla(col, oscuro, 0.12 * v)
+                elif estilo == "madera":
+                    if (j + int(2 * math.sin(i * 0.4))) % 5 == 0: col = mezcla(col, oscuro, 0.4)
+                put(X + i, Y + j, col)
+        if estilo == "saco" and W > 8 and H > 8:
+            for _ in range(2):
+                pw, ph = rnd.randint(4, max(5, W // 2)), rnd.randint(4, max(5, H // 2))
+                ox, oy = rnd.randint(0, W - pw), rnd.randint(0, H - ph)
+                parche = mezcla(base, claro, 0.25)
+                for i in range(pw):
+                    for j in range(ph):
+                        borde = i in (0, pw - 1) or j in (0, ph - 1)
+                        put(X + ox + i, Y + oy + j, oscuro if borde and (i + j) % 2 == 0 else parche)
 
     for p in c.partes.values():
         for cu in p.cubos:
             u, v = cu["uv"]
             w, h, d = cu["whd"]
             rgb = color(cu["rol"])
+            est = estilos.get(cu["rol"], "")
             caras = {"top": (u + d, v, w, d, 1.12), "bottom": (u + d + w, v, w, d, 0.6),
                      "right": (u, v + d, d, h, 0.85), "front": (u + d, v + d, w, h, 1.0),
                      "left": (u + d + w, v + d, d, h, 0.8), "back": (u + 2 * d + w, v + d, w, h, 0.9)}
             for (x, y, ww, hh, m) in caras.values():
                 if ww > 0 and hh > 0:
-                    rect(x, y, ww, hh, rgb, m)
+                    rect(x, y, ww, hh, rgb, m, est)
             for (cara, dx, dy, dw, dh, rol) in cu["decal"]:
                 x, y, ww, hh, m = caras[cara]
                 dw, dh = min(dw, ww - dx), min(dh, hh - dy)
                 if dw > 0 and dh > 0:
-                    rect(x + dx, y + dy, dw, dh, color(rol), 1.0 if cara != "top" else 1.08)
+                    rect(x + dx, y + dy, dw, dh, color(rol), 1.0 if cara != "top" else 1.08, estilos.get(rol, ""))
     return im
 
 
@@ -137,6 +208,9 @@ def oni():
     c.cubo(n, -8, 17, -4, 8, 30, 5, "piel", [("front", 7, 3, 2, 9, "piel2"), ("front", 3, 2, 3, 3, "piel2"), ("front", 10, 2, 3, 3, "piel2")])
     c.cubo(n, -9, 10, -5, 9, 17, 6, "taparrabo", [("front", 2, 1, 2, 6, "raya"), ("front", 8, 1, 2, 6, "raya"), ("front", 14, 1, 2, 6, "raya"),
                                                    ("back", 4, 1, 2, 6, "raya"), ("back", 11, 1, 2, 6, "raya")])
+    for bx in (-7, -3, 2, 6):
+        c.cubo(n, bx, 5, -6, bx + 1, 10, -5, "borla")
+    c.cubo(n, -9, 16, -5, 9, 17, 6, "oro")
     c.cubo(n, -6, 27, -5, 6, 29, -4, "metal", [("front", 1, 0, 1, 2, "oro"), ("front", 5, 0, 2, 2, "oro"), ("front", 10, 0, 1, 2, "oro")])
     n = c.parte("cabeza", (0, 30, 0))
     c.cubo(n, -5, 30, -5, 5, 40, 5, "piel", [("front", 1, 2, 3, 1, "pelo"), ("front", 6, 2, 3, 1, "pelo"),
@@ -324,10 +398,10 @@ def orochi():
 
 # ================================================================== pieles (paletas por textura)
 PIELES = {
-    "oni": (oni, {"piel": "#B3231F", "piel2": "#7E1513", "pelo": "#151515", "cuerno": "#EDE3C8", "punta": "#2A2A2A",
-                  "taparrabo": "#E3A21A", "raya": "#151515", "metal": "#3E3E46", "oro": "#E0B030", "ojo": "#FFD23F",
+    "oni": (oni, {"piel": "#B3231F", "piel2": "#7E1513", "pelo": "#151515", "cuerno": "#EDE3C8", "punta": "#2A2A2A", "borla": "#E8841A",
+                  "taparrabo": "#C41E1E", "raya": "#151515", "metal": "#3E3E46", "oro": "#E0B030", "ojo": "#FFD23F",
                   "boca": "#2A0A0A", "diente": "#F3EEDC", "madera": "#5B3A1E"}),
-    "shuten": (oni, {"piel": "#7A0E14", "piel2": "#4A070B", "pelo": "#E8E8E8", "cuerno": "#F2D16B", "punta": "#8B0000",
+    "shuten": (oni, {"piel": "#C41E1E", "piel2": "#7A0E14", "pelo": "#F0EEE8", "cuerno": "#E8C04A", "punta": "#8B6A10", "borla": "#C8102E",
                      "taparrabo": "#F0F0F0", "raya": "#151515", "metal": "#1C1C22", "oro": "#FFD23F", "ojo": "#FF2A2A",
                      "boca": "#120202", "diente": "#FFFFFF", "madera": "#3A2412"}),
     "tengu": (tengu, {"hakama": "#2B2B3A", "tunica": "#E8E2D0", "cinta": "#B01818", "pompon": "#F0F0F0", "rojo": "#D42A2A",
@@ -346,6 +420,19 @@ PIELES = {
                         "negro": "#0A0A0A", "cuerno": "#D9C38F", "boca": "#7A0E14", "diente": "#F3EEDC"}),
 }
 
+ESTILOS = {
+    "oni": {"taparrabo": "bordado", "piel": "piel", "metal": "metal", "madera": "madera", "pelo": "pelaje"},
+    "shuten": {"taparrabo": "bordado", "piel": "bordado", "metal": "metal", "madera": "madera", "pelo": "pelaje"},
+    "tengu": {"pluma": "pluma", "pluma2": "pluma", "rojo": "lacado", "tunica": "saco", "hakama": "pelaje"},
+    "kappa": {"verde": "jade", "caparazon": "madera", "barriga": "jade"},
+    "yurei": {"kimono": "brillo", "kimono2": "brillo", "pelo": "brillo"},
+    "gaki": {"piel": "saco", "piel2": "saco"},
+    "jorogumo": {"negro": "pluma", "negro2": "pluma", "kimono": "bordado", "pelo": "brillo"},
+    "joro_cria": {"negro": "pluma", "negro2": "pluma", "kimono": "bordado"},
+    "tamamo": {"blanco": "pelaje", "dorado": "pelaje"},
+    "orochi": {"verde": "escama", "verde2": "escama"},
+}
+
 METODOS = {"oni": "oni", "tengu": "tengu", "kappa": "kappa", "yurei": "yurei", "gaki": "gaki",
            "jorogumo": "jorogumo", "tamamo": "tamamo", "orochi": "orochi"}
 
@@ -353,7 +440,7 @@ capas = {}
 for tex, (fab, paleta) in PIELES.items():
     c = fab()
     tam = empaquetar(c)
-    pintar(c, tam, paleta, semilla=hash(tex) & 0xffff).save(f"{TEX}/{tex}.png")
+    pintar(c, tam, paleta, semilla=sum(map(ord, tex)), estilos=ESTILOS.get(tex)).save(f"{TEX}/{tex}.png")
     met = METODOS.get(c.nombre)
     if met and met not in capas:
         capas[met] = java_capa(c, tam, met)

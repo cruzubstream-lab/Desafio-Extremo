@@ -62,6 +62,7 @@ public class DesafioExtremo extends JavaPlugin implements Listener {
         arranque = System.currentTimeMillis();
         saveDefaultConfig();
         data = new Data(getDataFolder());
+        ModPuente.detectar(this);
 
         items = new Items(this);
         encantos = new Encantos(this);

@@ -171,7 +171,7 @@ public class Encantos implements Listener {
         ShapelessRecipe r = new ShapelessRecipe(k, pergamino(id, 1));
         r.addIngredient(Material.PAPER);
         for (Map.Entry<String, Integer> en : custom.entrySet()) {
-            Material m = pl.items.defs.get(en.getKey()).mat;
+            Material m = pl.items.material(en.getKey());
             r.addIngredient(en.getValue(), m);
         }
         for (Material m : extra) r.addIngredient(m);

@@ -105,7 +105,7 @@ public class Hud {
     }
 
     private String vidasTxt(Player p) {
-        boolean pack = pl.getConfig().getBoolean("paquete-recursos.activo", false);
+        boolean pack = pl.getConfig().getBoolean("paquete-recursos.activo", false) || ModPuente.presente();
         String lleno = pack ? "&f" : pl.getConfig().getString("hud.icono-vida", "&6&l❤");
         String vacio = pack ? "&f" : pl.getConfig().getString("hud.icono-vida-perdida", "&8&l❤");
         if (!pl.data.iniciado || pl.bypass(p)) {

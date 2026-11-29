@@ -53,7 +53,7 @@ public class Items implements Listener {
         this.pl = pl;
         KEY = DesafioExtremo.key("item");
         registrar();
-        recetas();
+        if (!ModPuente.presente()) recetas();
         Bukkit.getPluginManager().registerEvents(this, pl);
         DesafioExtremo.timer(this::pasivas, 40L, 40L);
     }
@@ -118,7 +118,21 @@ public class Items implements Listener {
 
     // ------------------------------------------------------------------ creación
 
+    /** Material base de un objeto: el del mod si está instalado, si no el vanilla con modelo. */
+    public Material material(String id) {
+        if (ModPuente.presente()) {
+            Material m = ModPuente.material(id.equals("nodachi_susanoo") ? "susanoo" : id);
+            if (m != null) return m;
+        }
+        Def d = defs.get(id);
+        return d == null ? null : d.mat;
+    }
+
     public ItemStack crear(String id, int cant) {
+        if (ModPuente.presente()) {
+            ItemStack mod = ModPuente.item(id.equals("nodachi_susanoo") ? "susanoo" : id, cant);
+            if (mod != null) return mod;
+        }
         Def d = defs.get(id);
         if (d == null) return null;
         ItemStack it = new ItemStack(d.mat, cant);
@@ -159,7 +173,10 @@ public class Items implements Listener {
     }
 
     public String id(ItemStack it) {
-        if (it == null || !it.hasItemMeta()) return null;
+        if (it == null) return null;
+        String mod = ModPuente.idDe(it);
+        if (mod != null) return mod.equals("susanoo") ? "nodachi_susanoo" : mod;
+        if (!it.hasItemMeta()) return null;
         return it.getItemMeta().getPersistentDataContainer().get(KEY, PersistentDataType.STRING);
     }
 
@@ -244,6 +261,7 @@ public class Items implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onPrepare(PrepareItemCraftEvent e) {
+        if (ModPuente.presente()) return;   // con el mod, las recetas son del mod
         Recipe r = e.getRecipe();
         CraftingInventory inv = e.getInventory();
         NamespacedKey k = (r instanceof Keyed) ? ((Keyed) r).getKey() : null;
@@ -321,6 +339,7 @@ public class Items implements Listener {
     @EventHandler(priority = EventPriority.HIGH)
     public void onUse(PlayerInteractEvent e) {
         if (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        if (ModPuente.presente()) return;   // con el mod, las habilidades las hace el mod
         Player p = e.getPlayer();
         ItemStack it = e.getItem();
         String id = id(it);
@@ -424,6 +443,7 @@ public class Items implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent e) {
+        if (ModPuente.presente()) return;
         // Muramasa: robo de vida y furia
         if (e.getDamager() instanceof Player p) {
             ItemStack mano = p.getInventory().getItemInMainHand();
@@ -449,7 +469,7 @@ public class Items implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onShoot(EntityShootBowEvent e) {
-        if (!(e.getEntity() instanceof Player p) || !es(e.getBow(), "hachiman")) return;
+        if (ModPuente.presente() || !(e.getEntity() instanceof Player p) || !es(e.getBow(), "hachiman")) return;
         if (!listo(p, "hachiman")) return;
         cds.put(p.getUniqueId() + "hachiman", System.currentTimeMillis() + 8000);
         if (!(e.getProjectile() instanceof Arrow base)) return;
@@ -464,11 +484,12 @@ public class Items implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onFall(EntityDamageEvent e) {
-        if (e.getCause() == EntityDamageEvent.DamageCause.FALL && e.getEntity() instanceof Player p
+        if (!ModPuente.presente() && e.getCause() == EntityDamageEvent.DamageCause.FALL && e.getEntity() instanceof Player p
                 && es(p.getInventory().getBoots(), "geta_tengu")) e.setCancelled(true);
     }
 
     private void pasivas() {
+        if (ModPuente.presente()) return;
         for (Player p : Bukkit.getOnlinePlayers()) {
             PlayerInventory inv = p.getInventory();
             if (es(inv.getHelmet(), "mascara_oni")) {

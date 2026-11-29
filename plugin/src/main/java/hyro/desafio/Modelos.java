@@ -73,7 +73,7 @@ public class Modelos implements Listener {
 
     /** Crea el modelo del jefe y oculta el mob base. */
     public void montar(String tipo, LivingEntity base) {
-        if (!activo()) return;
+        if (!activo() || ModPuente.presente()) return;
         Rig r = new Rig(tipo, base);
         switch (tipo) {
             case "shuten" -> {

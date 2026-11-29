@@ -71,12 +71,30 @@ public class Jefes implements Listener {
         };
     }
 
+    private final Map<UUID, String> delMod = new HashMap<>();
+
     public boolean vivo(String id) {
         for (Activo a : activos.values()) if (a.id.equals(id) && a.e.isValid()) return true;
+        if (ModPuente.presente()) for (World w : Bukkit.getWorlds()) if (ModPuente.hayViva(w, id)) return true;
         return false;
     }
 
     public LivingEntity spawn(String id, Location l) {
+        if (ModPuente.presente()) {
+            LivingEntity e = ModPuente.aparecer(id, l);
+            if (e != null) {
+                delMod.put(e.getUniqueId(), id);
+                l.getWorld().strikeLightningEffect(l);
+                for (Player p : l.getWorld().getPlayers()) {
+                    if (p.getLocation().distanceSquared(l) < 80 * 80) {
+                        Fx.animate(List.of(p), List.of(new String[]{"&4⚠", ""}, new String[]{"&4&l⚠ JEFE ⚠", ""},
+                                new String[]{Fx.c(nombre(id)), "&7Ha despertado..."}), 5, 60);
+                        Fx.sound(p, "jefe_" + id, Sound.ENTITY_WITHER_SPAWN, 1f, id.equals("orochi") ? 0.5f : 0.8f);
+                    }
+                }
+            }
+            return e;
+        }
         World w = l.getWorld();
         LivingEntity e;
         double hp;
@@ -395,6 +413,12 @@ public class Jefes implements Listener {
 
     @EventHandler
     public void onDeath(EntityDeathEvent e) {
+        String mod = ModPuente.tipo(e.getEntity());
+        if (mod != null && List.of("shuten", "tamamo", "jorogumo", "orochi").contains(mod)) {
+            delMod.remove(e.getEntity().getUniqueId());
+            celebrar(mod, e.getEntity());   // el botín, la barra y las habilidades son del mod
+            return;
+        }
         Activo a = activos.remove(e.getEntity().getUniqueId());
         if (a == null) return;
         a.bar.removeAll();
@@ -415,19 +439,24 @@ public class Jefes implements Listener {
         e.getDrops().add(pl.encantos.pergaminoAleatorio());
         e.getDrops().add(new ItemStack(Material.DIAMOND, 4));
         e.getDrops().add(new ItemStack(Material.GOLDEN_APPLE, 3));
+        celebrar(a.id, e.getEntity());
+    }
+
+    private void celebrar(String id, LivingEntity muerto) {
+        Location l = muerto.getLocation();
         l.getWorld().strikeLightningEffect(l);
         l.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, l.clone().add(0, 2, 0), 150, 1, 2, 1, 0.4);
-        Player k = e.getEntity().getKiller();
-        Fx.broadcast(Fx.c(nombre(a.id)) + " &7ha sido derrotado" + (k != null ? " por &e" + k.getName() : "") + "&7.");
+        Player k = muerto.getKiller();
+        Fx.broadcast(Fx.c(nombre(id)) + " &7ha sido derrotado" + (k != null ? " por &e" + k.getName() : "") + "&7.");
         for (Player p : l.getWorld().getPlayers()) {
             if (p.getLocation().distanceSquared(l) < 50 * 50) {
-                pl.misiones.progreso(p, "MATAR_JEFE", a.id, 1);
-                Fx.title(p, "&6&l✦ VICTORIA ✦", Fx.c(nombre(a.id)) + " &7ha caído", 10, 60, 20);
+                pl.misiones.progreso(p, "MATAR_JEFE", id, 1);
+                Fx.title(p, "&6&l✦ VICTORIA ✦", Fx.c(nombre(id)) + " &7ha caído", 10, 60, 20);
                 Fx.sound(p, "jefe_derrotado", Sound.UI_TOAST_CHALLENGE_COMPLETE, 1f, 0.8f);
             }
         }
-        pl.data.jefeCooldown.put(a.id, System.currentTimeMillis());
-        if (a.id.equals("orochi")) pl.fin.orochiMuere();
+        pl.data.jefeCooldown.put(id, System.currentTimeMillis());
+        if (id.equals("orochi")) pl.fin.orochiMuere();
     }
 
     @EventHandler

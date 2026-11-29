@@ -116,12 +116,16 @@ public class Mazmorras {
             case "kitsune" -> EntityType.SKELETON;
             default -> EntityType.SPIDER;
         };
+        if (ModPuente.presente()) {
+            EntityType m = ModPuente.entidad(t.equals("oni") ? "oni" : t.equals("kitsune") ? "yurei" : "hija_jorogumo");
+            if (m != null) sp = m;
+        }
         for (int[] c : new int[][]{{-4, -4}, {4, 4}}) {
             Block b = w.getBlockAt(x0 + c[0], y0, z0 + c[1]);
             b.setType(Material.SPAWNER);
             BlockState st = b.getState();
             if (st instanceof CreatureSpawner cs) {
-                cs.setSpawnedType(sp);
+                try { cs.setSpawnedType(sp); } catch (Throwable ex) { cs.setSpawnedType(EntityType.ZOMBIE); }
                 cs.setDelay(100);
                 cs.update();
             }

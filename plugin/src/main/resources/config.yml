@@ -4,6 +4,11 @@
 # ==========================================================
 prefijo: "&4&l☯ DESAFÍO EXTREMO &8» &r"
 
+# Mod "desafioextremo" (NeoForge). auto = lo detecta solo. Con el mod se usan sus objetos,
+# yōkai y jefes (modelos, habilidades y botín del mod); sin él, el sistema propio del plugin.
+mod:
+  modo: auto
+
 evento:
   dias: 7
 
