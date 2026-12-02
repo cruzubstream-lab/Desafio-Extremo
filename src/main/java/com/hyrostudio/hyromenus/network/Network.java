@@ -1,0 +1,35 @@
+package com.hyrostudio.hyromenus.network;
+
+import com.hyrostudio.hyromenus.HyroMenus;
+import com.hyrostudio.hyromenus.ServerLogic;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+@EventBusSubscriber(modid = HyroMenus.MODID, bus = EventBusSubscriber.Bus.MOD)
+public final class Network {
+    private Network() {}
+
+    @SubscribeEvent
+    public static void register(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToClient(SyncPayload.TYPE, SyncPayload.STREAM_CODEC, Network::onSync);
+        registrar.playToServer(ActionPayload.TYPE, ActionPayload.STREAM_CODEC, Network::onAction);
+    }
+
+    private static void onSync(SyncPayload payload, IPayloadContext ctx) {
+        // Solo se ejecuta en el cliente; la clase ClientData no se carga en el servidor.
+        ctx.enqueueWork(() -> com.hyrostudio.hyromenus.client.ClientData.receive(payload.json()));
+    }
+
+    private static void onAction(ActionPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (ctx.player() instanceof ServerPlayer player) {
+                ServerLogic.handleAction(player, payload.action(), payload.id());
+            }
+        });
+    }
+}
