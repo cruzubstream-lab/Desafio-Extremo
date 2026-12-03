@@ -49,10 +49,24 @@ jobs:
       - name: Jugador de prueba (cliente real con pantalla virtual)
         continue-on-error: true
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils imagemagick x11-apps > /dev/null
+          mkdir -p run-test/config run-test/screenshots diag
+          # sin ventana de carga temprana (se cuelga en pantallas virtuales) y opciones ligeras
+          printf 'earlyWindowControl = false\n' > run-test/config/fml.toml
+          printf 'onboardAccessibility:false\nnarrator:0\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\nguiScale:2\npauseOnLostFocus:false\njoinedFirstServer:true\nskipMultiplayerWarning:true\ntutorialStep:none\nsoundCategory_master:0.0\n' > run-test/options.txt
           export LIBGL_ALWAYS_SOFTWARE=1
-          timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runAutotest --no-daemon > cliente.log 2>&1 || true
-          tail -30 cliente.log
+          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
+          export DISPLAY=:99
+          (./gradlew runAutotest --no-daemon > cliente.log 2>&1; echo "cliente terminó") &
+          for i in $(seq 1 60); do
+            sleep 20
+            import -window root diag/pantalla_$(printf '%02d' $i).png 2>/dev/null || true
+            if grep -q "AutoTest.*\(Captura 10_menu_final\)" run-test/logs/latest.log 2>/dev/null; then echo "prueba terminada"; fi
+            if ! pgrep -f "runAutotest|DevLaunch" > /dev/null; then echo "cliente cerrado"; break; fi
+            if [ $i -eq 15 ]; then for p in $(pgrep -f DevLaunch); do jstack $p > diag/hilos.txt 2>&1 || true; done; fi
+          done
+          pkill -f DevLaunch || true
+          grep -a "AutoTest\|Connecting\|ERROR" cliente.log | cut -c1-300 | tail -60 || true
 
       - name: Comandos en la consola del servidor y apagar
         if: always()
@@ -68,13 +82,16 @@ jobs:
         if: always()
         run: |
           mkdir -p dist/prueba
-          rm -f dist/*.jar dist/prueba/*
+          rm -rf dist/*.jar dist/prueba && mkdir -p dist/prueba
           cp build/libs/*.jar dist/ || true
           cp run-test/screenshots/*.png dist/prueba/ 2>/dev/null || true
           cp run-test/hyromenus-autotest.txt dist/prueba/informe.txt 2>/dev/null || echo "No se generó el informe (el cliente no llegó a terminar)" > dist/prueba/informe.txt
           cp srv/server.log dist/prueba/servidor.log || true
           cp run-test/logs/latest.log dist/prueba/cliente.log 2>/dev/null || cp cliente.log dist/prueba/cliente.log || true
           cp srv/config/hyromenus*.json dist/prueba/ 2>/dev/null || true
+          mkdir -p dist/prueba/diagnostico && rm -f dist/prueba/diagnostico/*
+          ls diag/pantalla_*.png 2>/dev/null | awk 'NR%3==0' | head -12 | xargs -r -I{} cp {} dist/prueba/diagnostico/ || true
+          cp diag/hilos.txt dist/prueba/diagnostico/ 2>/dev/null || true
           cat dist/prueba/informe.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
