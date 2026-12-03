@@ -1,0 +1,249 @@
+{
+  "_ayuda": "Tipos de mision: kill (matar entidad), mine (romper bloque), collect (entregar items, se quitan al reclamar), craft (craftear item). target admite un id (minecraft:zombie), una etiqueta (#minecraft:logs) o * para cualquiera. commands se ejecutan como consola; {player} = nombre del jugador. En recipes, grid son 9 casillas (fila por fila); usa \"\" para casilla vacía.",
+  "texts": {
+    "main_title": "Menú",
+    "main_subtitle": "Elige una categoría",
+    "main_footer": "Selecciona una categoría para abrirla"
+  },
+  "missions": [
+    {
+      "id": "cazador_zombies",
+      "name": "Cazador de Zombies",
+      "description": "Mata 10 zombies",
+      "type": "kill",
+      "target": "minecraft:zombie",
+      "amount": 10,
+      "icon": "minecraft:iron_sword",
+      "rewards": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 8
+        }
+      ],
+      "commands": [],
+      "repeatable": false
+    },
+    {
+      "id": "esqueletos",
+      "name": "Huesos Rotos",
+      "description": "Mata 15 esqueletos",
+      "type": "kill",
+      "target": "minecraft:skeleton",
+      "amount": 15,
+      "icon": "minecraft:bow",
+      "rewards": [
+        {
+          "item": "minecraft:arrow",
+          "count": 32
+        },
+        {
+          "item": "minecraft:bone_block",
+          "count": 4
+        }
+      ],
+      "commands": [],
+      "repeatable": false
+    },
+    {
+      "id": "minero",
+      "name": "Minero Experto",
+      "description": "Mina 3 menas de diamante",
+      "type": "mine",
+      "target": "#minecraft:diamond_ores",
+      "amount": 3,
+      "icon": "minecraft:diamond_pickaxe",
+      "rewards": [
+        {
+          "item": "minecraft:emerald",
+          "count": 5
+        }
+      ],
+      "commands": [],
+      "repeatable": false
+    },
+    {
+      "id": "lenador",
+      "name": "Leñador",
+      "description": "Tala 64 troncos",
+      "type": "mine",
+      "target": "#minecraft:logs",
+      "amount": 64,
+      "icon": "minecraft:iron_axe",
+      "rewards": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 1
+        }
+      ],
+      "commands": [],
+      "repeatable": false
+    },
+    {
+      "id": "granjero",
+      "name": "Granjero",
+      "description": "Entrega 32 de trigo",
+      "type": "collect",
+      "target": "minecraft:wheat",
+      "amount": 32,
+      "icon": "minecraft:wheat",
+      "rewards": [
+        {
+          "item": "minecraft:bread",
+          "count": 16
+        }
+      ],
+      "commands": [],
+      "repeatable": true
+    },
+    {
+      "id": "artesano",
+      "name": "Artesano",
+      "description": "Craftea 32 antorchas",
+      "type": "craft",
+      "target": "minecraft:torch",
+      "amount": 32,
+      "icon": "minecraft:torch",
+      "rewards": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 8
+        }
+      ],
+      "commands": [],
+      "repeatable": false
+    },
+    {
+      "id": "creepers",
+      "name": "Anti-Explosiones",
+      "description": "Mata 5 creepers",
+      "type": "kill",
+      "target": "minecraft:creeper",
+      "amount": 5,
+      "icon": "minecraft:tnt",
+      "rewards": [
+        {
+          "item": "minecraft:diamond",
+          "count": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false
+    }
+  ],
+  "recipes": [
+    {
+      "id": "notch",
+      "name": "Manzana de Notch",
+      "grid": [
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:apple",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block"
+      ],
+      "result": {
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      }
+    },
+    {
+      "id": "silla",
+      "name": "Silla de Montar",
+      "grid": [
+        "minecraft:leather",
+        "minecraft:leather",
+        "minecraft:leather",
+        "minecraft:leather",
+        "minecraft:iron_ingot",
+        "minecraft:leather",
+        "",
+        "",
+        ""
+      ],
+      "result": {
+        "item": "minecraft:saddle",
+        "count": 1
+      }
+    },
+    {
+      "id": "etiqueta",
+      "name": "Etiqueta",
+      "grid": [
+        "",
+        "",
+        "minecraft:string",
+        "",
+        "minecraft:paper",
+        "",
+        "minecraft:paper",
+        "",
+        ""
+      ],
+      "result": {
+        "item": "minecraft:name_tag",
+        "count": 1
+      }
+    },
+    {
+      "id": "tridente",
+      "name": "Tridente",
+      "grid": [
+        "minecraft:prismarine_shard",
+        "minecraft:prismarine_shard",
+        "minecraft:prismarine_shard",
+        "",
+        "minecraft:stick",
+        "",
+        "",
+        "minecraft:stick",
+        ""
+      ],
+      "result": {
+        "item": "minecraft:trident",
+        "count": 1
+      }
+    },
+    {
+      "id": "totem",
+      "name": "Tótem",
+      "grid": [
+        "minecraft:gold_block",
+        "minecraft:emerald",
+        "minecraft:gold_block",
+        "minecraft:emerald",
+        "minecraft:gold_block",
+        "minecraft:emerald",
+        "minecraft:gold_block",
+        "minecraft:emerald",
+        "minecraft:gold_block"
+      ],
+      "result": {
+        "item": "minecraft:totem_of_undying",
+        "count": 1
+      }
+    },
+    {
+      "id": "experiencia",
+      "name": "Botella de XP",
+      "grid": [
+        "",
+        "minecraft:lapis_lazuli",
+        "",
+        "minecraft:lapis_lazuli",
+        "minecraft:glass_bottle",
+        "minecraft:lapis_lazuli",
+        "",
+        "minecraft:lapis_lazuli",
+        ""
+      ],
+      "result": {
+        "item": "minecraft:experience_bottle",
+        "count": 4
+      }
+    }
+  ]
+}

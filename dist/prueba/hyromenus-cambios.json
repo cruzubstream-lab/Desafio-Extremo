@@ -1,0 +1,657 @@
+{
+  "_ayuda": "Los cambios se activan en orden (o aleatorio) cada min_minutos..max_minutos, como maximo max_por_dia por dia real (zona_horaria). Los efectos se SUMAN. Claves de efectos: mob_health, mob_damage, mob_speed, mob_follow (multiplicadores, 0.25 = +25%), player_damage, fall_damage, fire_damage, knockback, armor (negativo = menos armadura), xp (negativo = menos XP), player_hearts (corazones, negativo), tool_wear (desgaste extra), ore_loss, drop_loss, food_poison, extra_spawn (probabilidad 0-1), lightning, curse (probabilidad por minuto), hunger_drain (agotamiento por segundo), water_damage (daño cada 2 s), no_regen, no_sleep, sun_burn, mobs_fireproof, eternal_night, spider_poison, zombie_hunger, skeleton_wither, mob_fire (true/false), player_effects y mob_effects ({\"minecraft:weakness\": 0} = efecto y nivel-1).",
+  "min_minutos": 20,
+  "max_minutos": 50,
+  "max_por_dia": 10,
+  "zona_horaria": "America/New_York",
+  "orden_aleatorio": false,
+  "solo_mobs_vanilla": true,
+  "corazones_minimos": 3,
+  "cambios": [
+    {
+      "n": 1,
+      "name": "Despertar de los Oni",
+      "description": "Los monstruos tienen +25% de vida.",
+      "icon": "minecraft:zombie_head",
+      "effects": {
+        "mob_health": 0.25
+      }
+    },
+    {
+      "n": 2,
+      "name": "Garras Afiladas",
+      "description": "Los monstruos hacen +25% de daño.",
+      "icon": "minecraft:iron_sword",
+      "effects": {
+        "mob_damage": 0.25
+      }
+    },
+    {
+      "n": 3,
+      "name": "Piel de Papel",
+      "description": "Recibes +15% de daño de todo.",
+      "icon": "minecraft:paper",
+      "effects": {
+        "player_damage": 0.15
+      }
+    },
+    {
+      "n": 4,
+      "name": "Caída Mortal",
+      "description": "El daño por caída se duplica.",
+      "icon": "minecraft:feather",
+      "effects": {
+        "fall_damage": 1.0
+      }
+    },
+    {
+      "n": 5,
+      "name": "Veneno de Tsuchigumo",
+      "description": "Las arañas te envenenan al golpearte.",
+      "icon": "minecraft:spider_eye",
+      "effects": {
+        "spider_poison": true
+      }
+    },
+    {
+      "n": 6,
+      "name": "Hambre del Gaki",
+      "description": "Pierdes hambre más rápido.",
+      "icon": "minecraft:rotten_flesh",
+      "effects": {
+        "hunger_drain": 0.02
+      }
+    },
+    {
+      "n": 7,
+      "name": "Pasos Veloces",
+      "description": "Los monstruos son +10% más rápidos.",
+      "icon": "minecraft:sugar",
+      "effects": {
+        "mob_speed": 0.1
+      }
+    },
+    {
+      "n": 8,
+      "name": "Corazón Roto",
+      "description": "Pierdes 1 corazón máximo.",
+      "icon": "minecraft:red_dye",
+      "effects": {
+        "player_hearts": -1
+      }
+    },
+    {
+      "n": 9,
+      "name": "Ojos en la Oscuridad",
+      "description": "Los monstruos te detectan desde +50% de distancia.",
+      "icon": "minecraft:ender_eye",
+      "effects": {
+        "mob_follow": 0.5
+      }
+    },
+    {
+      "n": 10,
+      "name": "Herramientas Frágiles",
+      "description": "Tus herramientas se gastan el doble.",
+      "icon": "minecraft:wooden_pickaxe",
+      "effects": {
+        "tool_wear": 1
+      }
+    },
+    {
+      "n": 11,
+      "name": "Horda Creciente",
+      "description": "20% de probabilidad de que un monstruo aparezca acompañado.",
+      "icon": "minecraft:zombie_spawn_egg",
+      "effects": {
+        "extra_spawn": 0.2
+      }
+    },
+    {
+      "n": 12,
+      "name": "Mordida Hambrienta",
+      "description": "Los zombis te dan hambre al golpearte.",
+      "icon": "minecraft:rotten_flesh",
+      "effects": {
+        "zombie_hunger": true
+      }
+    },
+    {
+      "n": 13,
+      "name": "Armadura Oxidada",
+      "description": "Tu armadura protege 15% menos.",
+      "icon": "minecraft:chainmail_chestplate",
+      "effects": {
+        "armor": -0.15
+      }
+    },
+    {
+      "n": 14,
+      "name": "Comida Maldita",
+      "description": "15% de probabilidad de que la comida te envenene.",
+      "icon": "minecraft:poisonous_potato",
+      "effects": {
+        "food_poison": 0.15
+      }
+    },
+    {
+      "n": 15,
+      "name": "Fuerza Yōkai",
+      "description": "Los monstruos tienen Fuerza I.",
+      "icon": "minecraft:blaze_powder",
+      "effects": {
+        "mob_effects": {
+          "minecraft:strength": 0
+        }
+      }
+    },
+    {
+      "n": 16,
+      "name": "Vientos Huracanados",
+      "description": "Recibes +50% de empuje.",
+      "icon": "minecraft:wind_charge",
+      "effects": {
+        "knockback": 0.5
+      }
+    },
+    {
+      "n": 17,
+      "name": "Sangre Fría",
+      "description": "Los monstruos tienen +25% de vida.",
+      "icon": "minecraft:skeleton_skull",
+      "effects": {
+        "mob_health": 0.25
+      }
+    },
+    {
+      "n": 18,
+      "name": "Minas Malditas",
+      "description": "20% de probabilidad de que una mena no suelte nada.",
+      "icon": "minecraft:iron_ore",
+      "effects": {
+        "ore_loss": 0.2
+      }
+    },
+    {
+      "n": 19,
+      "name": "Flechas Marchitas",
+      "description": "Las flechas de esqueleto causan Wither.",
+      "icon": "minecraft:tipped_arrow",
+      "effects": {
+        "skeleton_wither": true
+      }
+    },
+    {
+      "n": 20,
+      "name": "Corazón Roto II",
+      "description": "Pierdes otro corazón máximo.",
+      "icon": "minecraft:red_dye",
+      "effects": {
+        "player_hearts": -1
+      }
+    },
+    {
+      "n": 21,
+      "name": "Sin Descanso",
+      "description": "Ya no puedes dormir.",
+      "icon": "minecraft:red_bed",
+      "effects": {
+        "no_sleep": true
+      }
+    },
+    {
+      "n": 22,
+      "name": "Llamas del Infierno",
+      "description": "El fuego y la lava hacen el doble de daño.",
+      "icon": "minecraft:lava_bucket",
+      "effects": {
+        "fire_damage": 1.0
+      }
+    },
+    {
+      "n": 23,
+      "name": "Monstruos Ignífugos",
+      "description": "Los monstruos ya no mueren con el sol.",
+      "icon": "minecraft:magma_cream",
+      "effects": {
+        "mobs_fireproof": true
+      }
+    },
+    {
+      "n": 24,
+      "name": "Garras Afiladas II",
+      "description": "Los monstruos hacen +25% de daño.",
+      "icon": "minecraft:iron_sword",
+      "effects": {
+        "mob_damage": 0.25
+      }
+    },
+    {
+      "n": 25,
+      "name": "Agua Ácida",
+      "description": "El agua te hace daño.",
+      "icon": "minecraft:water_bucket",
+      "effects": {
+        "water_damage": 1.0
+      }
+    },
+    {
+      "n": 26,
+      "name": "Debilidad del Alma",
+      "description": "Tienes Debilidad I permanente.",
+      "icon": "minecraft:fermented_spider_eye",
+      "effects": {
+        "player_effects": {
+          "minecraft:weakness": 0
+        }
+      }
+    },
+    {
+      "n": 27,
+      "name": "Sabiduría Perdida",
+      "description": "Ganas 50% menos experiencia.",
+      "icon": "minecraft:experience_bottle",
+      "effects": {
+        "xp": -0.5
+      }
+    },
+    {
+      "n": 28,
+      "name": "Horda Creciente II",
+      "description": "+20% de probabilidad de monstruos acompañados.",
+      "icon": "minecraft:zombie_spawn_egg",
+      "effects": {
+        "extra_spawn": 0.2
+      }
+    },
+    {
+      "n": 29,
+      "name": "Tormenta de Raijin",
+      "description": "Caen rayos cerca de ti al azar.",
+      "icon": "minecraft:lightning_rod",
+      "effects": {
+        "lightning": 0.05
+      }
+    },
+    {
+      "n": 30,
+      "name": "Piel de Papel II",
+      "description": "Recibes +15% de daño de todo.",
+      "icon": "minecraft:paper",
+      "effects": {
+        "player_damage": 0.15
+      }
+    },
+    {
+      "n": 31,
+      "name": "Velocidad Kitsune",
+      "description": "Los monstruos son +15% más rápidos.",
+      "icon": "minecraft:rabbit_foot",
+      "effects": {
+        "mob_speed": 0.15
+      }
+    },
+    {
+      "n": 32,
+      "name": "Golpes Ardientes",
+      "description": "Los monstruos te prenden fuego al golpearte.",
+      "icon": "minecraft:fire_charge",
+      "effects": {
+        "mob_fire": true
+      }
+    },
+    {
+      "n": 33,
+      "name": "Maldición del Tengu",
+      "description": "Al azar sufres ceguera, náusea u oscuridad.",
+      "icon": "minecraft:black_dye",
+      "effects": {
+        "curse": 0.1
+      }
+    },
+    {
+      "n": 34,
+      "name": "Corazón Roto III",
+      "description": "Pierdes otro corazón máximo.",
+      "icon": "minecraft:red_dye",
+      "effects": {
+        "player_hearts": -1
+      }
+    },
+    {
+      "n": 35,
+      "name": "Fatiga del Minero",
+      "description": "Tienes Fatiga de minería I permanente.",
+      "icon": "minecraft:stone_pickaxe",
+      "effects": {
+        "player_effects": {
+          "minecraft:mining_fatigue": 0
+        }
+      }
+    },
+    {
+      "n": 36,
+      "name": "Tierra Maldita",
+      "description": "15% de probabilidad de que un bloque no suelte nada.",
+      "icon": "minecraft:dirt",
+      "effects": {
+        "drop_loss": 0.15
+      }
+    },
+    {
+      "n": 37,
+      "name": "Resistencia Yōkai",
+      "description": "Los monstruos tienen Resistencia I.",
+      "icon": "minecraft:shield",
+      "effects": {
+        "mob_effects": {
+          "minecraft:resistance": 0
+        }
+      }
+    },
+    {
+      "n": 38,
+      "name": "Hambre del Gaki II",
+      "description": "Pierdes hambre todavía más rápido.",
+      "icon": "minecraft:rotten_flesh",
+      "effects": {
+        "hunger_drain": 0.02
+      }
+    },
+    {
+      "n": 39,
+      "name": "Sangre Fría II",
+      "description": "Los monstruos tienen +30% de vida.",
+      "icon": "minecraft:skeleton_skull",
+      "effects": {
+        "mob_health": 0.3
+      }
+    },
+    {
+      "n": 40,
+      "name": "Sin Regeneración",
+      "description": "Ya no regeneras vida con la comida.",
+      "icon": "minecraft:golden_apple",
+      "effects": {
+        "no_regen": true
+      }
+    },
+    {
+      "n": 41,
+      "name": "Herramientas Frágiles II",
+      "description": "Tus herramientas se gastan aún más.",
+      "icon": "minecraft:wooden_pickaxe",
+      "effects": {
+        "tool_wear": 1
+      }
+    },
+    {
+      "n": 42,
+      "name": "Garras Afiladas III",
+      "description": "Los monstruos hacen +30% de daño.",
+      "icon": "minecraft:iron_sword",
+      "effects": {
+        "mob_damage": 0.3
+      }
+    },
+    {
+      "n": 43,
+      "name": "Armadura Oxidada II",
+      "description": "Tu armadura protege otro 15% menos.",
+      "icon": "minecraft:chainmail_chestplate",
+      "effects": {
+        "armor": -0.15
+      }
+    },
+    {
+      "n": 44,
+      "name": "Horda Creciente III",
+      "description": "+20% de probabilidad de monstruos acompañados.",
+      "icon": "minecraft:zombie_spawn_egg",
+      "effects": {
+        "extra_spawn": 0.2
+      }
+    },
+    {
+      "n": 45,
+      "name": "Caída Mortal II",
+      "description": "El daño por caída aumenta otra vez.",
+      "icon": "minecraft:feather",
+      "effects": {
+        "fall_damage": 1.0
+      }
+    },
+    {
+      "n": 46,
+      "name": "Comida Maldita II",
+      "description": "+20% de probabilidad de comida envenenada.",
+      "icon": "minecraft:poisonous_potato",
+      "effects": {
+        "food_poison": 0.2
+      }
+    },
+    {
+      "n": 47,
+      "name": "Ojos del Oni",
+      "description": "Los monstruos te ven desde más lejos y son más rápidos.",
+      "icon": "minecraft:ender_eye",
+      "effects": {
+        "mob_follow": 0.5,
+        "mob_speed": 0.05
+      }
+    },
+    {
+      "n": 48,
+      "name": "Piel de Papel III",
+      "description": "Recibes +20% de daño de todo.",
+      "icon": "minecraft:paper",
+      "effects": {
+        "player_damage": 0.2
+      }
+    },
+    {
+      "n": 49,
+      "name": "Tormenta de Raijin II",
+      "description": "Caen todavía más rayos.",
+      "icon": "minecraft:lightning_rod",
+      "effects": {
+        "lightning": 0.05
+      }
+    },
+    {
+      "n": 50,
+      "name": "Corazón Roto IV",
+      "description": "Pierdes otro corazón máximo.",
+      "icon": "minecraft:red_dye",
+      "effects": {
+        "player_hearts": -1
+      }
+    },
+    {
+      "n": 51,
+      "name": "Sol Maldito",
+      "description": "El sol te quema si no llevas casco.",
+      "icon": "minecraft:sunflower",
+      "effects": {
+        "sun_burn": true
+      }
+    },
+    {
+      "n": 52,
+      "name": "Fuerza Yōkai II",
+      "description": "Los monstruos tienen Fuerza II.",
+      "icon": "minecraft:blaze_powder",
+      "effects": {
+        "mob_effects": {
+          "minecraft:strength": 1
+        }
+      }
+    },
+    {
+      "n": 53,
+      "name": "Lentitud del Espíritu",
+      "description": "Tienes Lentitud I permanente.",
+      "icon": "minecraft:cobweb",
+      "effects": {
+        "player_effects": {
+          "minecraft:slowness": 0
+        }
+      }
+    },
+    {
+      "n": 54,
+      "name": "Sangre Fría III",
+      "description": "Los monstruos tienen +40% de vida.",
+      "icon": "minecraft:skeleton_skull",
+      "effects": {
+        "mob_health": 0.4
+      }
+    },
+    {
+      "n": 55,
+      "name": "Minas Malditas II",
+      "description": "+25% de probabilidad de menas vacías.",
+      "icon": "minecraft:iron_ore",
+      "effects": {
+        "ore_loss": 0.25
+      }
+    },
+    {
+      "n": 56,
+      "name": "Maldición del Tengu II",
+      "description": "Las maldiciones llegan más seguido.",
+      "icon": "minecraft:black_dye",
+      "effects": {
+        "curse": 0.15
+      }
+    },
+    {
+      "n": 57,
+      "name": "Velocidad Kitsune II",
+      "description": "Los monstruos son +15% más rápidos.",
+      "icon": "minecraft:rabbit_foot",
+      "effects": {
+        "mob_speed": 0.15
+      }
+    },
+    {
+      "n": 58,
+      "name": "Garras Afiladas IV",
+      "description": "Los monstruos hacen +40% de daño.",
+      "icon": "minecraft:iron_sword",
+      "effects": {
+        "mob_damage": 0.4
+      }
+    },
+    {
+      "n": 59,
+      "name": "Sabiduría Perdida II",
+      "description": "Ganas todavía menos experiencia.",
+      "icon": "minecraft:experience_bottle",
+      "effects": {
+        "xp": -0.3
+      }
+    },
+    {
+      "n": 60,
+      "name": "Hambre del Gaki III",
+      "description": "El hambre te consume.",
+      "icon": "minecraft:rotten_flesh",
+      "effects": {
+        "hunger_drain": 0.03
+      }
+    },
+    {
+      "n": 61,
+      "name": "Resistencia Yōkai II",
+      "description": "Los monstruos tienen Resistencia II.",
+      "icon": "minecraft:shield",
+      "effects": {
+        "mob_effects": {
+          "minecraft:resistance": 1
+        }
+      }
+    },
+    {
+      "n": 62,
+      "name": "Corazón Roto V",
+      "description": "Pierdes otro corazón máximo.",
+      "icon": "minecraft:red_dye",
+      "effects": {
+        "player_hearts": -1
+      }
+    },
+    {
+      "n": 63,
+      "name": "Horda Infinita",
+      "description": "+30% de probabilidad de monstruos acompañados.",
+      "icon": "minecraft:zombie_spawn_egg",
+      "effects": {
+        "extra_spawn": 0.3
+      }
+    },
+    {
+      "n": 64,
+      "name": "Piel de Papel IV",
+      "description": "Recibes +25% de daño de todo.",
+      "icon": "minecraft:paper",
+      "effects": {
+        "player_damage": 0.25
+      }
+    },
+    {
+      "n": 65,
+      "name": "Vientos Huracanados II",
+      "description": "Recibes todavía más empuje.",
+      "icon": "minecraft:wind_charge",
+      "effects": {
+        "knockback": 0.5
+      }
+    },
+    {
+      "n": 66,
+      "name": "Tierra Maldita II",
+      "description": "+15% de probabilidad de bloques vacíos.",
+      "icon": "minecraft:dirt",
+      "effects": {
+        "drop_loss": 0.15
+      }
+    },
+    {
+      "n": 67,
+      "name": "Armadura Oxidada III",
+      "description": "Tu armadura protege otro 20% menos.",
+      "icon": "minecraft:chainmail_chestplate",
+      "effects": {
+        "armor": -0.2
+      }
+    },
+    {
+      "n": 68,
+      "name": "Sangre Fría IV",
+      "description": "Los monstruos tienen +50% de vida.",
+      "icon": "minecraft:wither_skeleton_skull",
+      "effects": {
+        "mob_health": 0.5
+      }
+    },
+    {
+      "n": 69,
+      "name": "Garras Afiladas V",
+      "description": "Los monstruos hacen +50% de daño.",
+      "icon": "minecraft:netherite_sword",
+      "effects": {
+        "mob_damage": 0.5
+      }
+    },
+    {
+      "n": 70,
+      "name": "Noche Eterna",
+      "description": "El sol no vuelve a salir.",
+      "icon": "minecraft:clock",
+      "effects": {
+        "eternal_night": true
+      }
+    }
+  ]
+}
