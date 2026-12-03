@@ -1,16 +1,16 @@
-[32m[03:08:29.635] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.172, --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
-[m[32m[03:08:29.637] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS 
-[m[32m[03:08:29.638] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure 
-[m[32m[03:08:29.708] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
-[m[32m[03:08:29.742] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/sponge-mixin-0.15.2+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
-[m[32m[03:08:29.973] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.172:server] 
-[m[32m[03:08:29.989] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.172-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-universal.jar]], reader: mod manifest] 
-[m[32m[03:08:29.994] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "hyromenus-neoforge-1.21.1-1.1.0.jar" [locator: {mods folder locator at /home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/mods}, reader: mod manifest] 
-[m[32m[03:08:29.996] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "hyroteams-neoforge-1.21.1-1.0.0.jar" [locator: {mods folder locator at /home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/mods}, reader: mod manifest] 
-[m[32m[03:08:30.076] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection 
-[m[32m[03:08:30.077] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.4.1.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
-[m[32m[03:08:30.077] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.172.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
-[m[32m[03:08:30.078] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+[32m[03:14:18.195] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.172, --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
+[m[32m[03:14:18.197] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS 
+[m[32m[03:14:18.197] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1018-aws 
+[m[32m[03:14:18.263] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
+[m[32m[03:14:18.302] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/sponge-mixin-0.15.2+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
+[m[32m[03:14:18.556] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.172:server] 
+[m[32m[03:14:18.575] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.172-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-universal.jar]], reader: mod manifest] 
+[m[32m[03:14:18.581] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "hyromenus-neoforge-1.21.1-1.1.0.jar" [locator: {mods folder locator at /home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/mods}, reader: mod manifest] 
+[m[32m[03:14:18.583] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "hyroteams-neoforge-1.21.1-1.0.0.jar" [locator: {mods folder locator at /home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/mods}, reader: mod manifest] 
+[m[32m[03:14:18.676] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection 
+[m[32m[03:14:18.676] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.4.1.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[03:14:18.676] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.172.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[03:14:18.677] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
@@ -18,101 +18,102 @@
 		HyroTeams 1.0.0 (hyroteams)
 		Minecraft 1.21.1 (minecraft)
 		NeoForge 21.1.172 (neoforge) 
-[m[32m[03:08:30.442] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
+[m[32m[03:14:19.111] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
 [mWARN StatusConsoleListener Advanced terminal features are not available in this environment
-[03:08:31] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
-[03:08:34] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
-[03:08:34] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[03:08:34] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23119!/assets/.mcassetsroot' uses unexpected schema
-[03:08:34] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23119!/data/.mcassetsroot' uses unexpected schema
-[03:08:35] [main/INFO] [minecraft/Main]: No existing world data, creating new world
-[03:08:35] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
-[03:08:35] [main/INFO] [minecraft/RecipeManager]: Loaded 1290 recipes
-[03:08:36] [main/INFO] [minecraft/AdvancementTree]: Loaded 1399 advancements
-[03:08:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
-[03:08:36] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
-[03:08:36] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
-[03:08:36] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
-[03:08:36] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
-[03:08:36] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
-[03:08:36] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[03:08:36] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
-[03:08:36] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[03:08:36] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
-[03:08:36] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
-[03:08:36] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
-[03:08:37] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
-[03:08:37] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 143 ms
-[03:08:37] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.568s)! For help, type "help"
-[03:08:37] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
-[03:08:37] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 7 misiones y 0 recetas cargadas.
-[03:08:37] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 70 cambios de dificultad cargados.
-[03:08:40] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 7 misiones y 1 recetas cargadas.
-[03:08:40] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 70 cambios de dificultad cargados.
-[03:08:40] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroMenus] 7 misiones y 1 recetas cargadas. 70 cambios de dificultad cargados.
-[03:09:25] [Server thread/INFO] [minecraft/PlayerList]: HyroTester[/[::1]:42178] logged in with entity id 1 at (0.5, -60.0, -0.5)
-[03:09:25] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester joined the game
-[03:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the time to 1000]
-[03:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the weather to clear]
-[03:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Todos los cambios de dificultad fueron quitados.]
-[03:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Applied effect Resistance to HyroTester]
-[03:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Applied effect Saturation to HyroTester]
-[03:09:43] [Server thread/INFO] [minecraft/MinecraftServer]:                                         
+[03:14:20] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[03:14:23] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
+[03:14:23] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[03:14:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23119!/assets/.mcassetsroot' uses unexpected schema
+[03:14:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23119!/data/.mcassetsroot' uses unexpected schema
+[03:14:24] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[03:14:24] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[03:14:25] [main/INFO] [minecraft/RecipeManager]: Loaded 1290 recipes
+[03:14:25] [main/INFO] [minecraft/AdvancementTree]: Loaded 1399 advancements
+[03:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[03:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[03:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[03:14:25] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[03:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[03:14:25] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[03:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[03:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[03:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[03:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[03:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[03:14:26] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[03:14:26] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[03:14:26] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 155 ms
+[03:14:26] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.496s)! For help, type "help"
+[03:14:26] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[03:14:26] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 7 misiones y 0 recetas cargadas.
+[03:14:26] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 70 cambios de dificultad cargados.
+[03:14:29] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 7 misiones y 1 recetas cargadas.
+[03:14:29] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 70 cambios de dificultad cargados.
+[03:14:29] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroMenus] 7 misiones y 1 recetas cargadas. 70 cambios de dificultad cargados.
+[03:15:22] [Server thread/INFO] [minecraft/PlayerList]: HyroTester[/[::1]:59630] logged in with entity id 1 at (0.5, -60.0, 4.5)
+[03:15:22] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester joined the game
+[03:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the time to 1000]
+[03:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the weather to clear]
+[03:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Todos los cambios de dificultad fueron quitados.]
+[03:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Applied effect Resistance to HyroTester]
+[03:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Applied effect Saturation to HyroTester]
+[03:15:40] [Server thread/INFO] [minecraft/MinecraftServer]:                                         
 ⚠ NUEVO CAMBIO DE DIFICULTAD ⚠
 Despertar de los Oni
 Los monstruos tienen +50% de vida.
                                         
-[03:09:43] [Server thread/INFO] [minecraft/MinecraftServer]:                                         
+[03:15:40] [Server thread/INFO] [minecraft/MinecraftServer]:                                         
 ⚠ NUEVO CAMBIO DE DIFICULTAD ⚠
 Corazón Roto
 Pierdes 1 corazón máximo.
                                         
-[03:09:56] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 32 [Wheat] to HyroTester]
-[03:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 8 [Block of Gold] to HyroTester]
-[03:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 1 [Apple] to HyroTester]
-[03:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Applied effect Strength to HyroTester]
-[03:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Zombie]
-[03:10:11] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester has made the advancement [Monster Hunter]
-[03:10:18] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Cambios automáticos ACTIVADOS. Próximo en 35 min.]
-[03:10:18] [Server thread/INFO] [minecraft/MinecraftServer]:                                         
+[03:15:53] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 32 [Wheat] to HyroTester]
+[03:15:59] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 8 [Block of Gold] to HyroTester]
+[03:15:59] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 1 [Apple] to HyroTester]
+[03:16:06] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Applied effect Strength to HyroTester]
+[03:16:06] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Zombie]
+[03:16:08] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester has made the advancement [Monster Hunter]
+[03:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Cambios automáticos ACTIVADOS. Próximo en 41 min.]
+[03:16:15] [Server thread/INFO] [minecraft/MinecraftServer]:                                         
 ⚠ NUEVO CAMBIO DE DIFICULTAD ⚠
 Garras Afiladas
 Los monstruos hacen +40% de daño.
                                         
-[03:10:26] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester was killed
-[03:10:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed HyroTester]
-[03:10:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Vidas actualizadas (1 jugador(es)).]
-[03:10:33] [Server thread/INFO] [minecraft/MinecraftServer]: ☠ HyroTester perdió todas sus vidas y quedó eliminado.
-[03:10:33] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester was killed
-[03:10:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed HyroTester]
-[03:10:40] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Vidas actualizadas (1 jugador(es)).]
-[03:10:42] [Server thread/INFO] [minecraft/MinecraftServer]: Sistema de vidas desactivado
-[03:10:42] [Server thread/INFO] [minecraft/MinecraftServer]: Misiones DESACTIVADAS
-[03:10:48] [Server thread/INFO] [minecraft/MinecraftServer]: ❤ Sistema de vidas ACTIVADO
-[03:10:48] [Server thread/INFO] [minecraft/MinecraftServer]: Misiones ACTIVADAS — pulsa G para verlas
-[03:11:02] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Equipo creado: (Team Mafia)]
-[03:11:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Pepe añadido a (Team Los Ñandúes ☆)]
-[03:11:13] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Kenji99 añadido a (Team Los Ñandúes ☆)]
-[03:11:33] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HyroTester lost connection: Disconnected
-[03:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester left the game
-[03:11:39] [Server thread/INFO] [minecraft/MinecraftServer]: Cambios de dificultad
+[03:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester was killed
+[03:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed HyroTester]
+[03:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Vidas actualizadas (1 jugador(es)).]
+[03:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: ☠ HyroTester perdió todas sus vidas y quedó eliminado.
+[03:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester was killed
+[03:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed HyroTester]
+[03:16:32] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 13.0,0.0,-8.0
+[03:16:37] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Vidas actualizadas (1 jugador(es)).]
+[03:16:39] [Server thread/INFO] [minecraft/MinecraftServer]: Sistema de vidas desactivado
+[03:16:39] [Server thread/INFO] [minecraft/MinecraftServer]: Misiones DESACTIVADAS
+[03:16:45] [Server thread/INFO] [minecraft/MinecraftServer]: ❤ Sistema de vidas ACTIVADO
+[03:16:45] [Server thread/INFO] [minecraft/MinecraftServer]: Misiones ACTIVADAS — pulsa G para verlas
+[03:16:59] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Equipo creado: (Team Mafia)]
+[03:17:09] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Pepe añadido a (Team Los Ñandúes ☆)]
+[03:17:10] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Kenji99 añadido a (Team Los Ñandúes ☆)]
+[03:17:30] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HyroTester lost connection: Disconnected
+[03:17:30] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester left the game
+[03:17:35] [Server thread/INFO] [minecraft/MinecraftServer]: Cambios de dificultad
 Activos: 3/70
 Hoy: 3/10
 Automático: SÍ
-Próximo: en 26 min
-[03:11:42] [Server thread/INFO] [minecraft/MinecraftServer]: (Team Mafia) 1 miembro(s): JuanP3
-[03:11:44] [Server thread/INFO] [minecraft/MinecraftServer]: No player was found
-[03:11:46] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 8 misiones y 0 recetas cargadas.
-[03:11:46] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 70 cambios de dificultad cargados.
-[03:11:46] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroMenus] 8 misiones y 0 recetas cargadas. 70 cambios de dificultad cargados.
-[03:11:49] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
-[03:11:49] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
-[03:11:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
-[03:11:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
-[03:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[03:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
-[03:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
-[03:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[03:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[03:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[03:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+Próximo: en 44 min
+[03:17:38] [Server thread/INFO] [minecraft/MinecraftServer]: (Team Mafia) 1 miembro(s): JuanP3
+[03:17:40] [Server thread/INFO] [minecraft/MinecraftServer]: No player was found
+[03:17:42] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 8 misiones y 0 recetas cargadas.
+[03:17:42] [Server thread/INFO] [co.hy.hy.HyroMenus/]: [HyroMenus] 70 cambios de dificultad cargados.
+[03:17:42] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroMenus] 8 misiones y 0 recetas cargadas. 70 cambios de dificultad cargados.
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
