@@ -1,6 +1,6 @@
 # HyroMenus — NeoForge 1.21.1
 
-Menú con la tecla **G**, con el mismo marco que la tienda (cristales morados, luces cian):
+Menú con la tecla **G** (cada jugador puede cambiarla por la que quiera: en el menú, clic en "Tecla del menú" arriba a la derecha y pulsar la nueva tecla, o en Opciones → Controles → HyroMenus), con el mismo marco que la tienda (cristales morados, luces cian):
 
 - **Misiones**: craftear, minar, matar o conseguir un item. Al completarla, el jugador la reclama y recibe la recompensa.
 - **Cambios**: 70 cambios de dificultad automáticos (máximo 10 por día real) que se van sumando.

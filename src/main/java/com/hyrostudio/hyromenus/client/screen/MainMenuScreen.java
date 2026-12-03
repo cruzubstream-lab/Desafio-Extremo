@@ -2,6 +2,10 @@ package com.hyrostudio.hyromenus.client.screen;
 
 import com.hyrostudio.hyromenus.ServerLogic;
 import com.hyrostudio.hyromenus.client.ClientData;
+import com.hyrostudio.hyromenus.client.ClientEvents;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import com.hyrostudio.hyromenus.HyroMenus;
@@ -34,9 +38,38 @@ public class MainMenuScreen extends HyroScreen {
     @Override protected String footer() {
         return ClientData.op ? "Eres OP: puedes crear y editar misiones" : ClientData.text("main_footer", "Selecciona una categoría para abrirla");
     }
+    /** true mientras se espera a que el jugador pulse la nueva tecla. */
+    private boolean waitingKey = false;
+
     @Override protected String info() {
-        String name = minecraft != null && minecraft.player != null ? minecraft.player.getGameProfile().getName() : "";
-        return "Jugador: " + name;
+        if (waitingKey) return "Pulsa cualquier tecla...  (ESC = cancelar)";
+        return "Tecla del menú: " + ClientEvents.OPEN_MENU.getTranslatedKeyMessage().getString() + "  (clic para cambiar)";
+    }
+
+    @Override protected boolean isInfoClickable() { return true; }
+
+    @Override protected void clickInfo() { waitingKey = true; }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (waitingKey) {
+            waitingKey = false;
+            if (keyCode != GLFW.GLFW_KEY_ESCAPE) {
+                ClientEvents.OPEN_MENU.setKey(InputConstants.getKey(keyCode, scanCode));
+                KeyMapping.resetMapping();
+                minecraft.options.save();
+                ClientData.message = "Ahora el menú se abre con: " + ClientEvents.OPEN_MENU.getTranslatedKeyMessage().getString();
+                ClientData.messageOk = true;
+                ClientData.messageTime = net.minecraft.Util.getMillis();
+            }
+            return true;
+        }
+        // la misma tecla del menu tambien lo cierra
+        if (ClientEvents.OPEN_MENU.matches(keyCode, scanCode)) {
+            minecraft.setScreen(null);
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
     @Override protected int itemCount() { return 3; }
     @Override protected boolean paged() { return false; }
