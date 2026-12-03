@@ -12,7 +12,7 @@ buildscript {
 apply plugin: 'java-library'
 apply plugin: 'net.neoforged.moddev'
 
-version = '1.0.0'
+version = '1.1.0'
 group = 'com.hyrostudio.hyromenus'
 
 base {

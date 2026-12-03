@@ -4,6 +4,8 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import com.mojang.serialization.Codec;
+
 import java.util.function.Supplier;
 
 /** Datos guardados en cada jugador (progreso de misiones). Se conservan al morir. */
@@ -17,6 +19,14 @@ public final class ModAttachments {
             "quest_data",
             () -> AttachmentType.builder(() -> new PlayerQuestData())
                     .serialize(PlayerQuestData.CODEC)
+                    .copyOnDeath()
+                    .build());
+
+    /** Vidas del jugador (-1 = aún sin asignar → vidas iniciales). Se conservan al morir. */
+    public static final Supplier<AttachmentType<Integer>> LIVES = ATTACHMENTS.register(
+            "lives",
+            () -> AttachmentType.builder(() -> -1)
+                    .serialize(Codec.INT)
                     .copyOnDeath()
                     .build());
 }

@@ -28,6 +28,7 @@ public class MissionsScreen extends HyroScreen {
     @Override protected int itemCount() { return ClientData.MISSIONS.size(); }
 
     @Override protected String subtitle() {
+        if (!ClientData.missionsEnabled) return "Las misiones están desactivadas por ahora";
         return ClientData.MISSIONS.isEmpty() ? "Todavía no hay misiones" : "Elige una misión";
     }
 

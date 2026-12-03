@@ -48,6 +48,12 @@ public final class ServerLogic {
     public static final int ACTION_CRAFT = 3;
     public static final int ACTION_SAVE_MISSION = 4;
     public static final int ACTION_DELETE_MISSION = 5;
+    /** Solo OP: id = "auto" (cambios automáticos), "missions" (misiones) o "lives" (vidas). */
+    public static final int ACTION_TOGGLE = 6;
+    /** Solo OP: borrar una receta. */
+    public static final int ACTION_DELETE_RECIPE = 7;
+
+    public static boolean missionsEnabled() { return MenuConfig.flag("missions_enabled", true); }
 
     // ------------------------------------------------------------------ eventos
 
@@ -117,6 +123,7 @@ public final class ServerLogic {
     // ------------------------------------------------------------------ progreso
 
     private static void addProgress(ServerPlayer player, String type, Predicate<String> matches, int add) {
+        if (!missionsEnabled()) return;
         PlayerQuestData data = player.getData(ModAttachments.QUEST_DATA);
         boolean changed = false;
         for (JsonElement e : MenuConfig.missions()) {
@@ -147,6 +154,8 @@ public final class ServerLogic {
             case ACTION_CRAFT -> craft(player, id);
             case ACTION_SAVE_MISSION -> saveMission(player, id);
             case ACTION_DELETE_MISSION -> deleteMission(player, id);
+            case ACTION_TOGGLE -> toggle(player, id);
+            case ACTION_DELETE_RECIPE -> deleteRecipe(player, id);
             default -> sync(player, "", true);
         }
     }
@@ -154,6 +163,7 @@ public final class ServerLogic {
     private static void claim(ServerPlayer player, String id) {
         JsonObject m = MenuConfig.find(MenuConfig.missions(), id);
         if (m == null) { sync(player, "Esa misión ya no existe.", false); return; }
+        if (!missionsEnabled()) { sync(player, "Las misiones están desactivadas.", false); return; }
         PlayerQuestData data = player.getData(ModAttachments.QUEST_DATA);
         boolean repeatable = m.has("repeatable") && m.get("repeatable").getAsBoolean();
         if (data.isClaimed(id)) { sync(player, "Ya reclamaste esta misión.", false); return; }
@@ -218,6 +228,9 @@ public final class ServerLogic {
         out.addProperty("op", player.hasPermissions(2));
         out.add("recipes", recipes);
         out.add("texts", MenuConfig.texts());
+        out.addProperty("missions_enabled", missionsEnabled());
+        out.addProperty("lives_enabled", Lives.enabled());
+        out.addProperty("lives", Lives.get(player));
         out.addProperty("message", message);
         out.addProperty("ok", ok);
         PacketDistributor.sendToPlayer(player, new SyncPayload(out.toString()));
@@ -277,6 +290,46 @@ public final class ServerLogic {
             sync(player, "Misión borrada.", true);
         } else {
             sync(player, "No se encontró la misión.", false);
+        }
+    }
+
+    // ------------------------------------------------------------------ interruptores del OP y borrar recetas
+
+    private static void toggle(ServerPlayer player, String what) {
+        if (!player.hasPermissions(2)) { sync(player, "Solo los admins pueden cambiar esto.", false); return; }
+        MinecraftServer server = player.server;
+        switch (what) {
+            case "auto" -> {
+                boolean on = !DifficultyState.get(server).auto;
+                DifficultyManager.setAuto(server, on);
+                sync(player, on ? "Cambios automáticos ACTIVADOS." : "Cambios automáticos DESACTIVADOS.", on);
+            }
+            case "missions" -> {
+                boolean on = !missionsEnabled();
+                MenuConfig.setFlag("missions_enabled", on);
+                MenuConfig.save();
+                server.getPlayerList().broadcastSystemMessage(Component.literal(on
+                        ? "§a§lMisiones ACTIVADAS §7— pulsa §bG§7 para verlas" : "§c§lMisiones DESACTIVADAS"), false);
+                syncAll(server);
+            }
+            case "lives" -> {
+                boolean on = !Lives.enabled();
+                Lives.setEnabled(server, on);
+                server.getPlayerList().broadcastSystemMessage(Component.literal(on
+                        ? "§6§l❤ Sistema de vidas ACTIVADO" : "§7Sistema de vidas desactivado"), false);
+            }
+            default -> sync(player, "", true);
+        }
+    }
+
+    private static void deleteRecipe(ServerPlayer player, String id) {
+        if (!player.hasPermissions(2)) { sync(player, "Solo los admins pueden borrar recetas.", false); return; }
+        if (MenuConfig.remove(MenuConfig.recipes(), id)) {
+            MenuConfig.save();
+            syncAll(player.server);
+            sync(player, "Receta borrada.", true);
+        } else {
+            sync(player, "No se encontró la receta.", false);
         }
     }
 

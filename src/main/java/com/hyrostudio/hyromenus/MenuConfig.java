@@ -36,6 +36,12 @@ public final class MenuConfig {
                 Files.writeString(file, GSON.toJson(defaults()), StandardCharsets.UTF_8);
             }
             root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+            // Una sola vez: quitar las 6 recetas de ejemplo que traían las primeras versiones
+            if (!root.has("example_recipes_removed")) {
+                for (String id : EXAMPLE_RECIPES) remove(recipes(), id);
+                root.addProperty("example_recipes_removed", true);
+                save();
+            }
             String msg = missions().size() + " misiones y " + recipes().size() + " recetas cargadas.";
             HyroMenus.LOGGER.info("[HyroMenus] {}", msg);
             return msg;
@@ -44,6 +50,21 @@ public final class MenuConfig {
             return "Error en hyromenus.json: " + e.getMessage();
         }
     }
+
+    /** Ids de las recetas de ejemplo de la versión 1.0.0 (se borran automáticamente). */
+    static final String[] EXAMPLE_RECIPES = {"notch", "silla", "etiqueta", "tridente", "totem", "experiencia"};
+
+    public static boolean flag(String key, boolean def) {
+        try { return root.has(key) ? root.get(key).getAsBoolean() : def; } catch (Exception e) { return def; }
+    }
+
+    public static void setFlag(String key, boolean value) { root.addProperty(key, value); }
+
+    public static int number(String key, int def) {
+        try { return root.has(key) ? root.get(key).getAsInt() : def; } catch (Exception e) { return def; }
+    }
+
+    public static void setNumber(String key, int value) { root.addProperty(key, value); }
 
     public static synchronized void save() {
         try {
@@ -170,13 +191,7 @@ public final class MenuConfig {
         String G = "minecraft:gold_block", A = "minecraft:apple", L = "minecraft:leather", I = "minecraft:iron_ingot",
                 S = "minecraft:string", P = "minecraft:paper", PR = "minecraft:prismarine_shard", ST = "minecraft:stick",
                 E = "minecraft:emerald", B = "minecraft:glass_bottle", LA = "minecraft:lapis_lazuli";
-        c.add(recipe("notch", "Manzana de Notch", new String[]{G, G, G, G, A, G, G, G, G}, stack("minecraft:enchanted_golden_apple", 1)));
-        c.add(recipe("silla", "Silla de Montar", new String[]{L, L, L, L, I, L, "", "", ""}, stack("minecraft:saddle", 1)));
-        c.add(recipe("etiqueta", "Etiqueta", new String[]{"", "", S, "", P, "", P, "", ""}, stack("minecraft:name_tag", 1)));
-        c.add(recipe("tridente", "Tridente", new String[]{PR, PR, PR, "", ST, "", "", ST, ""}, stack("minecraft:trident", 1)));
-        c.add(recipe("totem", "Tótem", new String[]{G, E, G, E, G, E, G, E, G}, stack("minecraft:totem_of_undying", 1)));
-        c.add(recipe("experiencia", "Botella de XP", new String[]{"", LA, "", LA, B, LA, "", LA, ""}, stack("minecraft:experience_bottle", 4)));
-        r.add("recipes", c);
+        r.add("recipes", c); // sin recetas de ejemplo: el OP crea las suyas
         return r;
     }
 }

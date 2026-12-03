@@ -36,7 +36,54 @@ public class MainMenuScreen extends HyroScreen {
     @Override protected String titleText() { return ClientData.text("main_title", "Menú"); }
     @Override protected String subtitle() { return ClientData.text("main_subtitle", "Elige una categoría"); }
     @Override protected String footer() {
-        return ClientData.op ? "Eres OP: puedes crear y editar misiones" : ClientData.text("main_footer", "Selecciona una categoría para abrirla");
+        return ClientData.op ? "" : ClientData.text("main_footer", "Selecciona una categoría para abrirla");
+    }
+
+    // ---- interruptores solo para admins (OP)
+    private static final String[] TOGGLE_KEYS = {"auto", "missions", "lives"};
+
+    private Rect toggleRect(int i) {
+        int[][] x = {{150, 600}, {610, 1050}, {1060, 1510}};
+        return rect(x[i][0], 868, x[i][1], 935);
+    }
+
+    private boolean toggleOn(int i) {
+        return switch (i) {
+            case 0 -> ClientData.changesAuto;
+            case 1 -> ClientData.missionsEnabled;
+            default -> ClientData.livesEnabled;
+        };
+    }
+
+    private String toggleText(int i) {
+        String name = switch (i) { case 0 -> "Cambios auto"; case 1 -> "Misiones"; default -> "Vidas"; };
+        return name + ": " + (toggleOn(i) ? "ON" : "OFF");
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.render(g, mouseX, mouseY, partialTick);
+        if (!ClientData.op || !ClientData.loaded) return;
+        for (int i = 0; i < 3; i++) {
+            Rect r = toggleRect(i);
+            boolean on = toggleOn(i), hov = r.contains(mouseX, mouseY);
+            drawBox(g, r, hov ? C_CYAN : on ? C_GREEN : C_RED, C_CARD);
+            drawCentered(g, toggleText(i), r.cx(), r.cy(), boxScale(r), hov ? C_CYAN : on ? C_GREEN : C_RED);
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        if (ClientData.op && ClientData.loaded) {
+            for (int i = 0; i < 3; i++) {
+                if (toggleRect(i).contains(mx, my)) {
+                    click();
+                    send(ServerLogic.ACTION_TOGGLE, TOGGLE_KEYS[i]);
+                    return true;
+                }
+            }
+        }
+        return super.mouseClicked(mx, my, button);
     }
     /** true mientras se espera a que el jugador pulse la nueva tecla. */
     private boolean waitingKey = false;
@@ -101,6 +148,7 @@ public class MainMenuScreen extends HyroScreen {
         if (!ClientData.loaded) return "";
         return switch (i) {
             case 0 -> {
+                if (!ClientData.missionsEnabled) yield "Desactivadas";
                 long ready = ClientData.MISSIONS.stream().filter(m -> m.complete() && !m.claimed()).count();
                 long done = ClientData.MISSIONS.stream().filter(ClientData.Mission::claimed).count();
                 yield ready > 0 ? "¡" + ready + " por reclamar!" : done + "/" + ClientData.MISSIONS.size() + " completadas";
@@ -133,7 +181,7 @@ public class MainMenuScreen extends HyroScreen {
     @Override
     protected void cardTooltip(int i, List<Component> lines) {
         switch (i) {
-            case 0 -> lines.add(Component.literal("Completa misiones y gana recompensas"));
+            case 0 -> lines.add(Component.literal(ClientData.missionsEnabled ? "Completa misiones y gana recompensas" : "§cLas misiones están desactivadas"));
             case 1 -> {
                 lines.add(Component.literal("§cCambios de dificultad activos"));
             }

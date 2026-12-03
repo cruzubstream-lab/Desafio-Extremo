@@ -18,11 +18,16 @@ public final class Network {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(SyncPayload.TYPE, SyncPayload.STREAM_CODEC, Network::onSync);
         registrar.playToServer(ActionPayload.TYPE, ActionPayload.STREAM_CODEC, Network::onAction);
+        registrar.playToClient(LivesPayload.TYPE, LivesPayload.STREAM_CODEC, Network::onLives);
     }
 
     private static void onSync(SyncPayload payload, IPayloadContext ctx) {
         // Solo se ejecuta en el cliente; la clase ClientData no se carga en el servidor.
         ctx.enqueueWork(() -> com.hyrostudio.hyromenus.client.ClientData.receive(payload.json()));
+    }
+
+    private static void onLives(LivesPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> com.hyrostudio.hyromenus.client.ClientData.receiveLives(payload.lives(), payload.max(), payload.enabled()));
     }
 
     private static void onAction(ActionPayload payload, IPayloadContext ctx) {

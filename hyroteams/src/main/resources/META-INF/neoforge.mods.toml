@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved - HyroStudio"
+
+[[mods]]
+modId="hyroteams"
+version="1.0.0"
+displayName="HyroTeams"
+authors="HyroStudio"
+description='''
+Equipos para Desafío Extremo: menú propio (tecla J), chat privado, 50 colores únicos y "(Team nombre)" sobre el nick (no en el TAB).
+'''
+
+[[dependencies.hyroteams]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.hyroteams]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

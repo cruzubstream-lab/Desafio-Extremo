@@ -36,6 +36,8 @@ public abstract class HyroScreen extends Screen {
     protected static final int[][] COLS = {{85, 563}, {587, 1065}, {1090, 1568}};
     protected static final int[][] ROWS = {{233, 523}, {551, 841}};
     protected static final int PER_PAGE = 6;
+    /** Tamaño del menú respecto a la pantalla (0.65 = 35 % más pequeño). */
+    public static final float SIZE = 0.65f;
 
     protected final Screen parent;
     protected int px, py, pw, ph;
@@ -56,7 +58,8 @@ public abstract class HyroScreen extends Screen {
     @Override
     protected void init() {
         float aspect = DW / DH;
-        pw = (int) Math.min(width - 8, (height - 8) * aspect);
+        // 35 % más pequeño que la pantalla completa (antes ocupaba casi todo)
+        pw = (int) (Math.min(width - 8, (height - 8) * aspect) * SIZE);
         ph = (int) (pw / aspect);
         px = (width - pw) / 2;
         py = (height - ph) / 2;

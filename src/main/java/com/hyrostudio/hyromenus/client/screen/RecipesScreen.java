@@ -26,7 +26,9 @@ public class RecipesScreen extends HyroScreen {
 
     @Override protected int itemCount() { return ClientData.RECIPES.size(); }
     @Override protected String subtitle() { return ClientData.RECIPES.isEmpty() ? "No hay recetas" : "Elige una receta"; }
-    @Override protected String footer() { return "Haz clic en una receta para craftearla"; }
+    @Override protected String footer() {
+        return ClientData.op ? "OP: clic derecho en una receta para borrarla" : "Haz clic en una receta para craftearla";
+    }
 
     @Override protected String info() {
         long can = ClientData.RECIPES.stream().filter(Recipe::affordable).count();
@@ -71,10 +73,15 @@ public class RecipesScreen extends HyroScreen {
         for (ItemStack s : rec.grid()) if (!s.isEmpty()) need.merge(s.getHoverName().getString(), 1, Integer::sum);
         need.forEach((name, count) -> lines.add(Component.literal("§e  " + count + "x " + name)));
         lines.add(Component.literal(rec.affordable() ? "§a¡Haz clic para craftear!" : "§cTe faltan ingredientes"));
+        if (ClientData.op) lines.add(Component.literal("§8Clic derecho: borrar receta (OP)"));
     }
 
     @Override
     protected void clickCard(int index, int button) {
+        if (button == 1 && ClientData.op) {
+            send(ServerLogic.ACTION_DELETE_RECIPE, ClientData.RECIPES.get(index).id());
+            return;
+        }
         send(ServerLogic.ACTION_CRAFT, ClientData.RECIPES.get(index).id());
     }
 }

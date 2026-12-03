@@ -515,15 +515,21 @@ public final class DifficultyManager {
 
     private static int setAuto(CommandSourceStack src, boolean on) {
         MinecraftServer server = src.getServer();
+        setAuto(server, on);
+        DifficultyState state = DifficultyState.get(server);
+        src.sendSuccess(() -> Component.literal(on
+                ? "§aCambios automáticos ACTIVADOS. Próximo en " + minutesLeft(state) + " min."
+                : "§cCambios automáticos DESACTIVADOS."), true);
+        return 1;
+    }
+
+    /** También lo usa el botón de admin del menú G. */
+    public static void setAuto(MinecraftServer server, boolean on) {
         DifficultyState state = DifficultyState.get(server);
         state.auto = on;
         if (on) schedule(state);
         state.setDirty();
-        src.sendSuccess(() -> Component.literal(on
-                ? "§aCambios automáticos ACTIVADOS. Próximo en " + minutesLeft(state) + " min."
-                : "§cCambios automáticos DESACTIVADOS."), true);
         ServerLogic.syncAll(server);
-        return 1;
     }
 
     private static long minutesLeft(DifficultyState state) {

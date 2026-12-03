@@ -4,11 +4,11 @@ license="All Rights Reserved - HyroStudio"
 
 [[mods]]
 modId="hyromenus"
-version="1.0.0"
+version="1.1.0"
 displayName="HyroMenus"
 authors="HyroStudio"
 description='''
-Menú con la tecla G: Misiones (editables por OP), Cambios de dificultad automáticos (70) y Recetas.
+Menú con la tecla G: Misiones, Cambios de dificultad (70), Recetas y sistema de vidas (3) con corazones arriba.
 '''
 
 [[dependencies.hyromenus]]

@@ -156,7 +156,10 @@ public final class AutoTest {
             cmd(mc, "give @s gold_block 8");
             cmd(mc, "give @s apple 1");
         });
-        at(s, 30, () -> HyroScreen.send(ServerLogic.ACTION_CRAFT, "notch"));
+        at(s, 30, () -> {
+            check(ClientData.RECIPES.stream().noneMatch(r -> r.id().equals("notch")), "Las recetas de ejemplo se borraron solas");
+            HyroScreen.send(ServerLogic.ACTION_CRAFT, "prueba");
+        });
         at(s, 40, () -> {
             check(count(mc, Items.ENCHANTED_GOLDEN_APPLE) == 1, "Receta: manzana de Notch crafteada");
             check(count(mc, Items.GOLD_BLOCK) == 0, "Receta: se gastaron los bloques de oro");
@@ -194,6 +197,65 @@ public final class AutoTest {
             mc.setScreen(new MainMenuScreen());
         });
         at(s, 60, () -> shot(mc, "10_menu_final"));
+        // ---- vidas
+        at(s, 10, () -> {
+            mc.setScreen(null);
+            check(ClientData.livesEnabled && ClientData.lives == 3, "Empieza con 3 vidas (tiene " + ClientData.lives + ")");
+        });
+        at(s, 20, () -> shot(mc, "11_vidas_hud"));
+        at(s, 10, () -> cmd(mc, "kill"));
+        at(s, 40, () -> { if (mc.player.isDeadOrDying()) mc.player.respawn(); });
+        at(s, 60, () -> {
+            mc.setScreen(null);
+            check(ClientData.lives == 2, "Al morir pierde una vida (quedan " + ClientData.lives + ")");
+        });
+        at(s, 30, () -> shot(mc, "12_dos_vidas"));
+        at(s, 10, () -> { cmd(mc, "vidas poner @s 1"); cmd(mc, "kill"); });
+        at(s, 40, () -> { if (mc.player.isDeadOrDying()) mc.player.respawn(); });
+        at(s, 60, () -> {
+            mc.setScreen(null);
+            check(ClientData.lives == 0, "Sin vidas (tiene " + ClientData.lives + ")");
+            check(mc.player.isSpectator(), "Con 0 vidas queda eliminado (espectador)");
+        });
+        at(s, 30, () -> shot(mc, "13_eliminado"));
+        at(s, 10, () -> cmd(mc, "vidas dar @s 3"));
+        at(s, 40, () -> {
+            check(ClientData.lives == 3 && !mc.player.isSpectator(), "Un admin lo revive con /vidas dar (vidas " + ClientData.lives + ")");
+            cmd(mc, "gamemode survival");
+        });
+        // ---- interruptores de admin
+        at(s, 10, () -> {
+            HyroScreen.send(ServerLogic.ACTION_TOGGLE, "lives");
+            HyroScreen.send(ServerLogic.ACTION_TOGGLE, "missions");
+            HyroScreen.send(ServerLogic.ACTION_TOGGLE, "auto");
+        });
+        at(s, 40, () -> {
+            check(!ClientData.livesEnabled, "Botón admin: vidas OFF");
+            check(!ClientData.missionsEnabled, "Botón admin: misiones OFF");
+            check(!ClientData.changesAuto, "Botón admin: cambios automáticos OFF");
+            mc.setScreen(new MainMenuScreen());
+        });
+        at(s, 60, () -> shot(mc, "14_menu_admin_off"));
+        at(s, 10, () -> {
+            HyroScreen.send(ServerLogic.ACTION_TOGGLE, "lives");
+            HyroScreen.send(ServerLogic.ACTION_TOGGLE, "missions");
+            HyroScreen.send(ServerLogic.ACTION_TOGGLE, "auto");
+        });
+        at(s, 40, () -> {
+            check(ClientData.livesEnabled && ClientData.missionsEnabled && ClientData.changesAuto, "Botones admin: todo ON otra vez");
+            mc.setScreen(new MainMenuScreen());
+        });
+        at(s, 60, () -> shot(mc, "15_menu_admin_on"));
+        // ---- borrar receta con clic derecho (OP)
+        at(s, 10, () -> {
+            check(ClientData.RECIPES.size() == 1, "Hay 1 receta (la de prueba)");
+            HyroScreen.send(ServerLogic.ACTION_DELETE_RECIPE, "prueba");
+        });
+        at(s, 40, () -> {
+            check(ClientData.RECIPES.isEmpty(), "El OP borró la receta");
+            mc.setScreen(new RecipesScreen(new MainMenuScreen()));
+        });
+        at(s, 60, () -> shot(mc, "16_recetas_vacias"));
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");
@@ -204,7 +266,11 @@ public final class AutoTest {
             }
             mc.setScreen(null);
         });
-        at(s, 40, mc::stop);
+        // si HyroTeams está instalado, sigue su prueba; si no, se cierra
+        at(s, 40, () -> {
+            if (net.neoforged.fml.ModList.get().isLoaded("hyroteams")) System.setProperty("hyroteams.autotest.go", "true");
+            else mc.stop();
+        });
         return s;
     }
 }

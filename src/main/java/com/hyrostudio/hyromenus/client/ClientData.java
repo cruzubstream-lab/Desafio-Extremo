@@ -39,6 +39,15 @@ public final class ClientData {
     public static final List<Recipe> RECIPES = new ArrayList<>();
     public static int changesActive, changesTotal, changesToday, changesMaxPerDay;
     public static boolean changesAuto;
+    public static boolean missionsEnabled = true, livesEnabled = true;
+    /** Vidas (las manda LivesPayload; se ven arriba en el centro). */
+    public static int lives = -1, livesMax = 3;
+
+    public static void receiveLives(int l, int max, boolean enabled) {
+        lives = l;
+        livesMax = max;
+        livesEnabled = enabled;
+    }
     public static JsonObject texts = new JsonObject();
     public static String message = "";
     public static boolean messageOk = true;
@@ -48,6 +57,8 @@ public final class ClientData {
         JsonObject root = JsonParser.parseString(json).getAsJsonObject();
         op = bool(root, "op");
         texts = root.has("texts") ? root.getAsJsonObject("texts") : new JsonObject();
+        missionsEnabled = !root.has("missions_enabled") || bool(root, "missions_enabled");
+        livesEnabled = !root.has("lives_enabled") || bool(root, "lives_enabled");
 
         MISSIONS.clear();
         for (JsonElement e : arr(root, "missions")) {
