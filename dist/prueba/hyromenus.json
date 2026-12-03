@@ -128,6 +128,23 @@
       ],
       "commands": [],
       "repeatable": false
+    },
+    {
+      "id": "pechera_de_diamante",
+      "name": "Pechera de Diamante",
+      "description": "Craftea una pechera de diamante",
+      "type": "craft",
+      "target": "minecraft:diamond_chestplate",
+      "amount": 1,
+      "icon": "minecraft:diamond_chestplate",
+      "rewards": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 5
+        }
+      ],
+      "commands": [],
+      "repeatable": false
     }
   ],
   "recipes": [

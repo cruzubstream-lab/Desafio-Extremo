@@ -1,1 +1,28 @@
-No se generó el informe (el cliente no llegó a terminar)
+RESULTADO: TODO BIEN
+OK     El servidor mandó los datos del menú
+OK     El jugador de prueba es OP
+OK     Captura 01_menu_principal
+OK     7 misiones de ejemplo (hay 7)
+OK     Captura 02_misiones
+OK     70 cambios configurados (OP ve 70)
+OK     0 cambios activos al empezar
+OK     Captura 03_cambios_sin_activar
+OK     Captura 04_aviso_en_pantalla
+OK     Corazón Roto: vida máxima 18 (es 18.0)
+OK     2 cambios activos (hay 2)
+OK     Captura 05_cambios_activos
+OK     Captura 06_editor_mision
+OK     Misión nueva creada por el OP desde el editor
+OK     Granjero: progreso 32/32 (32)
+OK     Recompensa recibida: 16 de pan
+OK     El trigo se entregó (queda 0)
+OK     Receta: manzana de Notch crafteada
+OK     Receta: se gastaron los bloques de oro
+OK     Captura 07_recetas
+OK     Zombi de prueba apareció
+OK     Matar: progreso del cazador de zombies (1/10)
+OK     Captura 08_misiones_despues
+OK     Captura 09_chat_y_titulo
+OK     Siguiente cambio activado (activos: 3)
+OK     Modo automático encendido
+OK     Captura 10_menu_final
