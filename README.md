@@ -47,9 +47,11 @@ Se guardan en `config/hyromenus-cambios.json`. Ahí puedes cambiar los nombres, 
 | `/cambios auto on` / `off` | Activa o desactiva los cambios automáticos (empieza **apagado**) |
 | `/cambios estado` | Activos, cuántos hoy y cuándo sale el próximo |
 | `/cambios siguiente` | Saca el siguiente cambio ya |
-| `/cambios activar <n>` / `quitar <n>` | Activa o quita un cambio concreto (también con clic derecho en el menú) |
+| `/cambios activar <n>` / `quitar <n>` | Activa o quita un cambio concreto a mano (también con clic derecho en el menú). Al activarlo a mano también sale el aviso en el chat y en pantalla |
 | `/cambios reset` | Quita todos los cambios |
 | `/hyromenus reload` | Recarga las dos configuraciones |
 | `/hyromenus reset <jugador>` | Reinicia las misiones de un jugador |
 
 Cada vez que sale un cambio aparece un aviso en el chat, un título en pantalla y un sonido. Los jugadores solo ven los cambios que ya están activos y cuántos hay activos (no ven el total). Los OP lo ven todo.
+
+Si tu servidor ya tenía un `hyromenus-cambios.json` de una versión anterior, el mod lo cambia solo por los cambios nuevos (más difíciles) y guarda el viejo como `hyromenus-cambios.viejo.json`.
