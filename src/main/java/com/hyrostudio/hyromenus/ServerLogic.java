@@ -156,7 +156,6 @@ public final class ServerLogic {
             case ACTION_DELETE_MISSION -> deleteMission(player, id);
             case ACTION_TOGGLE -> toggle(player, id);
             case ACTION_DELETE_RECIPE -> deleteRecipe(player, id);
-            case "pvp" -> Pvp.setAuto(server, !Pvp.auto());
             default -> sync(player, "", true);
         }
     }
