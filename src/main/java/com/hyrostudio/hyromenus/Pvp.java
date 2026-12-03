@@ -86,8 +86,8 @@ public final class Pvp {
         save();
         apply(server);
         if (!announce) return;
-        if (on) broadcastTitle(server, "§c§l⚔ PvP ACTIVADO ⚔", "§7¡Cuidado, ya pueden atacarte!", SoundEvents.RAID_HORN.value());
-        else broadcastTitle(server, "§a§l🛡 PvP DESACTIVADO", "§7Estás a salvo... por ahora", SoundEvents.BEACON_DEACTIVATE);
+        if (on) broadcastTitle(server, "§c§lPvP ACTIVADO", "§7¡Cuidado, ya pueden atacarte!", SoundEvents.RAID_HORN.value());
+        else broadcastTitle(server, "§a§lPvP DESACTIVADO", "§7Estás a salvo... por ahora", SoundEvents.BEACON_DEACTIVATE);
     }
 
     public static void setAuto(MinecraftServer server, boolean value) {
@@ -96,7 +96,7 @@ public final class Pvp {
         save();
         syncAll(server);
         server.getPlayerList().broadcastSystemMessage(Component.literal(value
-                ? "§c§l⚔ PvP automático ACTIVADO §7— el PvP se encenderá y apagará solo en momentos al azar"
+                ? "§c§lPvP automático ACTIVADO §7— el PvP se encenderá y apagará solo en momentos al azar"
                 : "§7PvP automático desactivado. PvP ahora: " + (on ? "§cON" : "§aOFF")), false);
         ServerLogic.syncAll(server);
     }

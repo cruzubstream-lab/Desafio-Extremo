@@ -59,17 +59,17 @@ public final class LivesHud {
                 g.blit(i < lives ? FULL : EMPTY, x + i * (W + GAP), y, 0, 0, W, H, W, H);
             }
             RenderSystem.disableBlend();
-            y += H + 3;
+            y += H + 2;
         }
-        // indicador del PvP automático
+        // indicador del PvP justo debajo de los corazones (solo eso, sin brújula ni coordenadas)
         if (ClientData.pvpKnown && (ClientData.pvpAuto || ClientData.pvpOn)) {
-            String text = ClientData.pvpOn ? "⚔ PvP ACTIVADO ⚔" : "PvP desactivado";
+            String text = ClientData.pvpOn ? "PvP Activado" : "PvP Desactivado";
             int color;
             if (ClientData.pvpOn) {
                 // parpadeo suave en rojo
                 float k = 0.75f + 0.25f * (float) Math.sin(net.minecraft.Util.getMillis() / 250.0);
                 color = 0xFF000000 | (Math.round(255 * k) << 16) | (Math.round(70 * k) << 8) | Math.round(70 * k);
-            } else color = 0xFF7FD88F;
+            } else color = 0xFF55FF55;
             g.drawCenteredString(mc.font, text, g.guiWidth() / 2, y, color);
         }
     }
