@@ -272,7 +272,7 @@ public class TeamsScreen extends Screen {
             text(g, "Nombre del equipo", 16, 100, SUB);
             nameBox.render(g, mx, my, pt);
             button(g, "Guardar", 220, 112, 54, 16, mx, my, true);
-            text(g, "Color del equipo (cada color solo lo puede tener un equipo)", 16, 134, SUB);
+            text(g, "Color del equipo (✕ = ya lo usa otro equipo)", 16, 134, SUB);
             colorGrid(g, mx, my, 16, 146);
             boolean confirm = Util.getMillis() - disbandConfirm < 3000;
             button(g, confirm ? "¿Seguro? Pulsa otra vez" : "Disolver equipo", 286, 228, 118, 16, mx, my, true, RED);
@@ -284,12 +284,7 @@ public class TeamsScreen extends Screen {
         // vista previa del nombre sobre la cabeza
         int c = 0xFF000000 | TeamColors.rgb(t.get("color").getAsInt());
         text(g, "Así te ven los demás:", 286, 100, SUB);
-        String me = minecraft.player != null ? minecraft.player.getGameProfile().getName() : "Tú";
-        box(g, 286, 112, 118, 16, BORDER, 0xFF000000);
-        String tag = "(Team " + str(t, "name") + ") ";
-        int tw = font.width(tag) + font.width(me), sx = 345 - tw / 2;
-        g.drawString(font, tag, sx, 116, c, true);
-        g.drawString(font, me, sx + font.width(tag), 116, TEXT, true);
+        preview(g, "(Team " + str(t, "name") + ") ", c);
         text(g, "Color: " + TeamColors.name(t.get("color").getAsInt()), 286, 134, c);
     }
 
@@ -298,19 +293,29 @@ public class TeamsScreen extends Screen {
         box(g, 10, 78, VW - 20, 172, BORDER, PANEL);
         text(g, "Nombre del equipo", 16, 100, SUB);
         nameBox.render(g, mx, my, pt);
-        text(g, "Elige un color libre", 16, 134, SUB);
+        text(g, "Elige un color libre (✕ = ocupado)", 16, 134, SUB);
         colorGrid(g, mx, my, 16, 146);
         text(g, "Vista previa:", 286, 100, SUB);
-        String me = minecraft.player != null ? minecraft.player.getGameProfile().getName() : "Tú";
         String n = TeamsLogic.clean(nameBox.getValue());
-        box(g, 286, 112, 118, 16, BORDER, 0xFF000000);
-        String tag = n.isEmpty() ? "" : "(Team " + n + ") ";
         int c = selColor >= 0 ? 0xFF000000 | TeamColors.rgb(selColor) : SUB;
-        int tw = font.width(tag) + font.width(me), sx = 345 - tw / 2;
-        g.drawString(font, tag, sx, 116, c, true);
-        g.drawString(font, me, sx + font.width(tag), 116, TEXT, true);
+        preview(g, n.isEmpty() ? "" : "(Team " + n + ") ", c);
         if (selColor >= 0) text(g, "Color: " + TeamColors.name(selColor), 286, 134, c);
         button(g, "Crear equipo", 286, 228, 118, 16, mx, my, !n.isEmpty() && selColor >= 0);
+    }
+
+    /** Nombre sobre la cabeza tal como lo verán los demás; se encoge si no cabe en el recuadro. */
+    void preview(GuiGraphics g, String tag, int color) {
+        String me = minecraft.player != null ? minecraft.player.getGameProfile().getName() : "Tú";
+        box(g, 286, 112, 118, 16, BORDER, 0xFF000000);
+        int tw = font.width(tag) + font.width(me);
+        float sc = Math.min(1f, 110f / Math.max(1, tw));
+        g.pose().pushPose();
+        g.pose().translate(345, 120, 0);
+        g.pose().scale(sc, sc, 1);
+        int sx = -tw / 2;
+        g.drawString(font, tag, sx, -4, color, true);
+        g.drawString(font, me, sx + font.width(tag), -4, TEXT, true);
+        g.pose().popPose();
     }
 
     // ---- sin equipo: invitaciones
