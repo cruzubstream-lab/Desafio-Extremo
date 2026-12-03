@@ -151,14 +151,28 @@ public final class TeamsAutoTest {
         // etiqueta sobre la cabeza y TAB
         at(s, 10, () -> {
             mc.setScreen(null);
-            String label = ClientTeams.label(mc.player.getUUID(), Component.literal(me)).getString();
-            check(label.equals("(Team Los Kitsune 狐) " + me), "Sobre la cabeza: \"" + label + "\"");
+            Component name = NameTags.coloredName(mc.player, Component.literal(me));
+            check(name.getString().equals(me) && name.getStyle().getColor() != null,
+                    "Sobre la cabeza: el nick \"" + name.getString() + "\" en el color del equipo");
             PlayerInfo info = mc.getConnection().getPlayerInfo(mc.player.getUUID());
             check(info != null && info.getTeam() == null && info.getTabListDisplayName() == null, "En el TAB NO sale el equipo");
             check(mc.level.getScoreboard().getPlayersTeam(me) == null, "No se usa el scoreboard de vanilla");
             cmd(mc, "equipos lista");
         });
         at(s, 30, () -> shot(mc, "t05_chat_lista"));
+        // ver el nombre de 3 líneas desde delante (cámara F5 de frente; solo en la prueba se dibuja el propio)
+        at(s, 10, () -> {
+            System.setProperty("hyroteams.autotest.selftag", "true");
+            mc.gui.getChat().clearMessages(false);
+            mc.player.setYRot(0);
+            mc.player.setXRot(10);
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        });
+        at(s, 40, () -> shot(mc, "t06_nombre_cabeza"));
+        at(s, 5, () -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            System.clearProperty("hyroteams.autotest.selftag");
+        });
         // salir como líder pasa el liderazgo y disolver
         at(s, 10, () -> ClientTeams.send(TeamsLogic.DISBAND, ""));
         at(s, 30, () -> {

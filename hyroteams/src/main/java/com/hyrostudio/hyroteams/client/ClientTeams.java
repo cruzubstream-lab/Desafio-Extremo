@@ -29,7 +29,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** Datos de equipos en el cliente + tecla J + "(Team nombre)" sobre el nick. */
+/** Datos de equipos en el cliente + tecla J + nombre sobre la cabeza (ver NameTags). */
 public final class ClientTeams {
     private ClientTeams() {}
 
@@ -103,12 +103,17 @@ public final class ClientTeams {
             }
         }
 
-        /** Solo cambia el nombre que se ve sobre la cabeza. El TAB no se toca. */
+        /**
+         * Sobre la cabeza: vida arriba, nick en el color del equipo y "<Team nombre>" con esmeralda abajo.
+         * El TAB no se toca.
+         */
         @SubscribeEvent
         public static void nameTag(RenderNameTagEvent event) {
-            if (event.getEntity() instanceof Player p && TAGS.containsKey(p.getUUID())) {
-                event.setContent(label(p.getUUID(), event.getOriginalContent()));
-            }
+            if (!(event.getEntity() instanceof Player p)) return;
+            if (TAGS.containsKey(p.getUUID())) event.setContent(NameTags.coloredName(p, event.getOriginalContent()));
+            if (NameTags.selfTest(p)) event.setCanRender(net.neoforged.neoforge.common.util.TriState.TRUE);
+            if (NameTags.visible(p))
+                NameTags.renderExtra(p, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), event.getPartialTick());
         }
 
         @SubscribeEvent
