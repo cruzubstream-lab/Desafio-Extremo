@@ -147,7 +147,28 @@
       "repeatable": false
     }
   ],
-  "recipes": [],
+  "recipes": [
+    {
+      "id": "prueba",
+      "name": "Manzana de prueba",
+      "grid": [
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:apple",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block",
+        "minecraft:gold_block"
+      ],
+      "result": {
+        "item": "minecraft:enchanted_golden_apple",
+        "count": 1
+      }
+    }
+  ],
+  "all_recipes_removed": true,
   "example_recipes_removed": true,
   "lives_enabled": true,
   "missions_enabled": true

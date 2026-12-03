@@ -1,4 +1,4 @@
-RESULTADO: TODO BIEN
+RESULTADO: 1 FALLO(S)
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
@@ -16,10 +16,12 @@ OK     Misión nueva creada por el OP desde el editor
 OK     Granjero: progreso 32/32 (32)
 OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
-OK     Las recetas de ejemplo se borraron solas
-OK     Receta: manzana de Notch crafteada
-OK     Receta: se gastaron los bloques de oro
-OK     Captura 07_recetas
+FALLO  Todas las recetas se borraron (quedan 1)
+OK     La lista de misiones se puede desplazar (máx 318.0)
+OK     La rueda baja con animación (a mitad de camino: 265)
+OK     Captura 07a_desplazando
+OK     Llegó abajo del todo (318)
+OK     Captura 07b_abajo
 OK     Zombi de prueba apareció
 OK     Matar: progreso del cazador de zombies (1/10)
 OK     Captura 08_misiones_despues
@@ -41,6 +43,3 @@ OK     Botón admin: cambios automáticos OFF
 OK     Captura 14_menu_admin_off
 OK     Botones admin: todo ON otra vez
 OK     Captura 15_menu_admin_on
-OK     Hay 1 receta (la de prueba)
-OK     El OP borró la receta
-OK     Captura 16_recetas_vacias
