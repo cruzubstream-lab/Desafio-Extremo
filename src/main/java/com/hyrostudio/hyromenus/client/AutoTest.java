@@ -7,7 +7,6 @@ import com.hyrostudio.hyromenus.client.screen.HyroScreen;
 import com.hyrostudio.hyromenus.client.screen.MainMenuScreen;
 import com.hyrostudio.hyromenus.client.screen.MissionEditorScreen;
 import com.hyrostudio.hyromenus.client.screen.MissionsScreen;
-import com.hyrostudio.hyromenus.client.screen.RecipesScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.world.entity.monster.Zombie;
@@ -151,21 +150,34 @@ public final class AutoTest {
             check(count(mc, Items.BREAD) >= 16, "Recompensa recibida: " + count(mc, Items.BREAD) + " de pan");
             check(count(mc, Items.WHEAT) == 0, "El trigo se entregó (queda " + count(mc, Items.WHEAT) + ")");
         });
-        // ---- receta
-        at(s, 10, () -> {
-            cmd(mc, "give @s gold_block 8");
-            cmd(mc, "give @s apple 1");
-        });
+        // ---- recetas: en la 1.2.0 se borran todas y la sección ya no sale en el menú
         at(s, 30, () -> {
-            check(ClientData.RECIPES.stream().noneMatch(r -> r.id().equals("notch")), "Las recetas de ejemplo se borraron solas");
+            check(ClientData.RECIPES.isEmpty(), "Todas las recetas se borraron (quedan " + ClientData.RECIPES.size() + ")");
             HyroScreen.send(ServerLogic.ACTION_CRAFT, "prueba");
         });
-        at(s, 40, () -> {
-            check(count(mc, Items.ENCHANTED_GOLDEN_APPLE) == 1, "Receta: manzana de Notch crafteada");
-            check(count(mc, Items.GOLD_BLOCK) == 0, "Receta: se gastaron los bloques de oro");
-            mc.setScreen(new RecipesScreen(new MainMenuScreen()));
+        // ---- desplazamiento suave en la lista de misiones (8 misiones = 3 filas)
+        at(s, 10, () -> {
+            MissionsScreen ms = new MissionsScreen(new MainMenuScreen());
+            mc.setScreen(ms);
         });
-        at(s, 60, () -> shot(mc, "07_recetas"));
+        at(s, 30, () -> {
+            if (mc.screen instanceof MissionsScreen ms) {
+                check(ms.debugMaxScroll() > 0, "La lista de misiones se puede desplazar (máx " + ms.debugMaxScroll() + ")");
+                ms.mouseScrolled(ms.width / 2.0, ms.height / 2.0, 0, -2);
+            }
+        });
+        at(s, 2, () -> {
+            if (mc.screen instanceof MissionsScreen ms) {
+                float sc = ms.debugScroll();
+                check(sc > 0 && sc < ms.debugMaxScroll(), "La rueda baja con animación (a mitad de camino: " + Math.round(sc) + ")");
+            }
+            shot(mc, "07a_desplazando");
+        });
+        at(s, 40, () -> {
+            if (mc.screen instanceof MissionsScreen ms)
+                check(Math.abs(ms.debugScroll() - ms.debugMaxScroll()) < 1, "Llegó abajo del todo (" + Math.round(ms.debugScroll()) + ")");
+            shot(mc, "07b_abajo");
+        });
         // ---- matar un zombi
         at(s, 10, () -> {
             mc.setScreen(null);
@@ -246,16 +258,6 @@ public final class AutoTest {
             mc.setScreen(new MainMenuScreen());
         });
         at(s, 60, () -> shot(mc, "15_menu_admin_on"));
-        // ---- borrar receta con clic derecho (OP)
-        at(s, 10, () -> {
-            check(ClientData.RECIPES.size() == 1, "Hay 1 receta (la de prueba)");
-            HyroScreen.send(ServerLogic.ACTION_DELETE_RECIPE, "prueba");
-        });
-        at(s, 40, () -> {
-            check(ClientData.RECIPES.isEmpty(), "El OP borró la receta");
-            mc.setScreen(new RecipesScreen(new MainMenuScreen()));
-        });
-        at(s, 60, () -> shot(mc, "16_recetas_vacias"));
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");

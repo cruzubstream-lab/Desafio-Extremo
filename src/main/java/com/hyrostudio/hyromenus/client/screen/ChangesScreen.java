@@ -22,7 +22,7 @@ public class ChangesScreen extends HyroScreen {
         // abrir en la pagina del ultimo cambio activo
         int last = -1;
         for (int i = 0; i < ClientData.CHANGES.size(); i++) if (ClientData.CHANGES.get(i).active()) last = i;
-        if (last >= 0) page = last / PER_PAGE;
+        if (last >= 0) scrollTo(last, true);
     }
 
     @Override protected int itemCount() { return ClientData.CHANGES.size(); }

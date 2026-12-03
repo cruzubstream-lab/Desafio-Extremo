@@ -42,6 +42,12 @@ public final class MenuConfig {
                 root.addProperty("example_recipes_removed", true);
                 save();
             }
+            // Una sola vez (1.2.0): se quitan TODAS las recetas, también las que puso un admin
+            if (!root.has("all_recipes_removed")) {
+                root.add("recipes", new JsonArray());
+                root.addProperty("all_recipes_removed", true);
+                save();
+            }
             String msg = missions().size() + " misiones y " + recipes().size() + " recetas cargadas.";
             HyroMenus.LOGGER.info("[HyroMenus] {}", msg);
             return msg;

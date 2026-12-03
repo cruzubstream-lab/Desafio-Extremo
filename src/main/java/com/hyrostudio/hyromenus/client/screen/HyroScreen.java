@@ -36,12 +36,19 @@ public abstract class HyroScreen extends Screen {
     protected static final int[][] COLS = {{85, 563}, {587, 1065}, {1090, 1568}};
     protected static final int[][] ROWS = {{233, 523}, {551, 841}};
     protected static final int PER_PAGE = 6;
-    /** Tamaño del menú respecto a la pantalla (0.65 = 35 % más pequeño). */
-    public static final float SIZE = 0.65f;
+    /** Tamaño del menú respecto a la pantalla: 0.65 (35 % más pequeño) y otro 30 % menos = 0.455. */
+    public static final float SIZE = 0.455f;
+
+    // zona visible de las tarjetas (en unidades de la imagen) y salto entre filas
+    protected static final float VIEW_TOP = 233, VIEW_BOT = 841, ROW_STEP = 318, CARD_H = 290;
+    protected static final float BAR_X0 = 1577, BAR_X1 = 1585;
 
     protected final Screen parent;
     protected int px, py, pw, ph;
-    protected int page = 0;
+    /** Desplazamiento actual (animado) y al que se quiere llegar, en unidades de la imagen. */
+    protected float scroll = 0, scrollTarget = 0;
+    private long lastFrame = 0;
+    private boolean draggingBar = false;
     private final List<Component> tooltip = new ArrayList<>();
 
     protected HyroScreen(Component title, Screen parent) {
@@ -58,16 +65,81 @@ public abstract class HyroScreen extends Screen {
     @Override
     protected void init() {
         float aspect = DW / DH;
-        // 35 % más pequeño que la pantalla completa (antes ocupaba casi todo)
+        // 35 % + 30 % más pequeño que la pantalla completa
         pw = (int) (Math.min(width - 8, (height - 8) * aspect) * SIZE);
+        pw = Math.max(pw, Math.min(width - 8, 260)); // nunca tan pequeño que no se pueda leer
         ph = (int) (pw / aspect);
         px = (width - pw) / 2;
         py = (height - ph) / 2;
     }
 
     public void onDataUpdated() {
-        int pages = Math.max(1, (itemCount() + PER_PAGE - 1) / PER_PAGE);
-        if (page >= pages) page = pages - 1;
+        scrollTarget = clampScroll(scrollTarget);
+        scroll = Math.min(scroll, maxScroll());
+    }
+
+    // ------------------------------------------------------------------ desplazamiento suave
+
+    public float debugScroll() { return scroll; }
+    public float debugMaxScroll() { return maxScroll(); }
+
+    protected int rows() { return (itemCount() + 2) / 3; }
+
+    protected float maxScroll() { return Math.max(0, (rows() - 2) * ROW_STEP); }
+
+    protected float clampScroll(float v) { return Math.max(0, Math.min(maxScroll(), v)); }
+
+    /** Mueve la lista hasta que se vea la tarjeta index (instant = sin animación). */
+    protected void scrollTo(int index, boolean instant) {
+        scrollTarget = clampScroll((index / 3) * ROW_STEP);
+        if (instant) scroll = scrollTarget;
+    }
+
+    private void animateScroll() {
+        long now = Util.getNanos();
+        float dt = lastFrame == 0 ? 0 : Math.min(0.1f, (now - lastFrame) / 1e9f);
+        lastFrame = now;
+        scrollTarget = clampScroll(scrollTarget);
+        float diff = scrollTarget - scroll;
+        if (Math.abs(diff) < 0.5f) scroll = scrollTarget;
+        else scroll += diff * (1f - (float) Math.exp(-dt * 14f));
+    }
+
+    /** Tarjeta index en su posición actual de la lista (con el desplazamiento aplicado). */
+    protected Rect listCardRect(int index) {
+        if (!paged()) return cardRect(index);
+        int c = index % 3, r = index / 3;
+        float y0 = VIEW_TOP + r * ROW_STEP - scroll;
+        return rect(COLS[c][0], y0, COLS[c][1], y0 + CARD_H);
+    }
+
+    protected Rect viewRect() { return rect(COLS[0][0] - 4, VIEW_TOP - 4, COLS[2][1] + 4, VIEW_BOT + 4); }
+
+    private boolean cardVisible(Rect r) {
+        Rect v = viewRect();
+        return r.y() + r.h() > v.y() && r.y() < v.y() + v.h();
+    }
+
+    private boolean mouseOnCard(int index, double mx, double my) {
+        Rect r = listCardRect(index);
+        return r.contains(mx, my) && (!paged() || viewRect().contains(mx, my));
+    }
+
+    protected Rect barTrack() { return rect(BAR_X0, VIEW_TOP, BAR_X1, VIEW_BOT); }
+
+    private Rect barThumb() {
+        Rect t = barTrack();
+        float view = VIEW_BOT - VIEW_TOP, content = view + maxScroll();
+        int h = Math.max(8, Math.round(t.h() * view / content));
+        int y = t.y() + Math.round((t.h() - h) * (maxScroll() == 0 ? 0 : scroll / maxScroll()));
+        return new Rect(t.x(), y, t.w(), h);
+    }
+
+    private void dragBarTo(double my) {
+        Rect t = barTrack(), th = barThumb();
+        float f = (float) ((my - t.y() - th.h() / 2.0) / Math.max(1, t.h() - th.h()));
+        scrollTarget = clampScroll(f * maxScroll());
+        scroll = scrollTarget;
     }
 
     // ------------------------------------------------------------------ geometria
@@ -154,37 +226,53 @@ public abstract class HyroScreen extends Screen {
         // tarjetas
         if (!ClientData.loaded) {
             drawCentered(g, "Cargando...", sx(824), sy(530), subScale, C_SUB);
-        } else {
-            int start = page * PER_PAGE;
-            for (int slot = 0; slot < PER_PAGE; slot++) {
-                int index = start + slot;
-                if (index >= itemCount()) break;
-                Rect r = cardRect(slot);
+        } else if (!paged()) {
+            for (int index = 0; index < Math.min(itemCount(), PER_PAGE); index++) {
+                Rect r = cardRect(index);
                 boolean hov = r.contains(mouseX, mouseY);
                 renderCard(g, index, r, hov);
                 if (hov) cardTooltip(index, tooltip);
             }
+        } else {
+            animateScroll();
+            Rect v = viewRect();
+            g.enableScissor(v.x(), v.y(), v.x() + v.w(), v.y() + v.h());
+            for (int index = 0; index < itemCount(); index++) {
+                Rect r = listCardRect(index);
+                if (!cardVisible(r)) continue;
+                boolean hov = mouseOnCard(index, mouseX, mouseY);
+                renderCard(g, index, r, hov);
+                if (hov) cardTooltip(index, tooltip);
+            }
+            g.disableScissor();
+            // barra de desplazamiento
+            if (maxScroll() > 0) {
+                Rect t = barTrack(), th = barThumb();
+                g.fill(t.x(), t.y(), t.x() + t.w(), t.y() + t.h(), 0x66000000);
+                boolean hb = draggingBar || t.contains(mouseX, mouseY);
+                g.fill(th.x(), th.y(), th.x() + th.w(), th.y() + th.h(), hb ? C_CYAN : C_BORDER);
+            }
         }
 
-        // paginacion
+        // botones para subir / bajar
         int pages = pages();
-        if (paged() && pages > 1) {
+        if (paged() && maxScroll() > 0) {
             Rect prev = prevBox(), next = nextBox();
-            if (page > 0) {
+            if (scrollTarget > 0) {
                 boolean h = prev.contains(mouseX, mouseY);
                 drawBox(g, prev, h ? C_CYAN : C_BORDER, C_CARD);
-                drawCentered(g, "◀ Anterior", prev.cx(), prev.cy(), boxScale(prev), h ? C_CYAN : C_TEXT);
+                drawCentered(g, "▲ Subir", prev.cx(), prev.cy(), boxScale(prev), h ? C_CYAN : C_TEXT);
             }
-            if (page < pages - 1) {
+            if (scrollTarget < maxScroll()) {
                 boolean h = next.contains(mouseX, mouseY);
                 drawBox(g, next, h ? C_CYAN : C_BORDER, C_CARD);
-                drawCentered(g, "Siguiente ▶", next.cx(), next.cy(), boxScale(next), h ? C_CYAN : C_TEXT);
+                drawCentered(g, "Bajar ▼", next.cx(), next.cy(), boxScale(next), h ? C_CYAN : C_TEXT);
             }
         }
 
         // pie
         String foot = footer();
-        if (paged() && pages > 1) foot = "Página " + (page + 1) + "/" + pages + "  ·  " + foot;
+        if (paged() && pages > 1) foot = "Página " + currentPage() + "/" + pages + "  ·  " + foot;
         float fs = Math.max(0.75f, Math.min(1.5f, ph / 420f));
         drawCentered(g, fit(foot, (int) ((sx(1320) - sx(345)) / fs)), sx(824), sy(903), fs, C_SUB);
 
@@ -197,6 +285,11 @@ public abstract class HyroScreen extends Screen {
 
     protected int pages() {
         return Math.max(1, (itemCount() + PER_PAGE - 1) / PER_PAGE);
+    }
+
+    protected int currentPage() {
+        if (scrollTarget >= maxScroll() && maxScroll() > 0) return pages();
+        return Math.min(pages(), (int) (scrollTarget / (ROW_STEP * 2) + 0.5f) + 1);
     }
 
     protected float boxScale(Rect r) {
@@ -296,27 +389,51 @@ public abstract class HyroScreen extends Screen {
         if (closeBox().contains(mx, my)) { click(); minecraft.setScreen(null); return true; }
         if (showBack() && backBox().contains(mx, my)) { click(); onClose(); return true; }
         if (isInfoClickable() && infoBox().contains(mx, my)) { click(); clickInfo(); return true; }
-        if (paged() && pages() > 1) {
-            if (page > 0 && prevBox().contains(mx, my)) { click(); page--; return true; }
-            if (page < pages() - 1 && nextBox().contains(mx, my)) { click(); page++; return true; }
+        if (paged() && maxScroll() > 0) {
+            if (scrollTarget > 0 && prevBox().contains(mx, my)) { click(); scrollTarget = clampScroll(scrollTarget - ROW_STEP * 2); return true; }
+            if (scrollTarget < maxScroll() && nextBox().contains(mx, my)) { click(); scrollTarget = clampScroll(scrollTarget + ROW_STEP * 2); return true; }
+            if (barTrack().contains(mx, my) && button == 0) { draggingBar = true; dragBarTo(my); return true; }
         }
         if (ClientData.loaded) {
-            for (int slot = 0; slot < PER_PAGE; slot++) {
-                int index = page * PER_PAGE + slot;
-                if (index >= itemCount()) break;
-                if (cardRect(slot).contains(mx, my)) { click(); clickCard(index, button); return true; }
+            int n = paged() ? itemCount() : Math.min(itemCount(), PER_PAGE);
+            for (int index = 0; index < n; index++) {
+                if (mouseOnCard(index, mx, my)) { click(); clickCard(index, button); return true; }
             }
         }
         return false;
     }
 
     @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (draggingBar) { dragBarTo(my); return true; }
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        draggingBar = false;
+        return super.mouseReleased(mx, my, button);
+    }
+
+    @Override
     public boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-        if (paged()) {
-            if (scrollY < 0 && page < pages() - 1) { page++; return true; }
-            if (scrollY > 0 && page > 0) { page--; return true; }
+        if (paged() && maxScroll() > 0) {
+            // cada "clic" de la rueda baja media fila, con animación suave
+            scrollTarget = clampScroll(scrollTarget - (float) scrollY * ROW_STEP * 0.5f);
+            return true;
         }
         return super.mouseScrolled(mx, my, scrollX, scrollY);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (paged() && maxScroll() > 0) {
+            if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN) { scrollTarget = clampScroll(scrollTarget + ROW_STEP * 0.5f); return true; }
+            if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_UP) { scrollTarget = clampScroll(scrollTarget - ROW_STEP * 0.5f); return true; }
+            if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN) { scrollTarget = clampScroll(scrollTarget + ROW_STEP * 2); return true; }
+            if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP) { scrollTarget = clampScroll(scrollTarget - ROW_STEP * 2); return true; }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override

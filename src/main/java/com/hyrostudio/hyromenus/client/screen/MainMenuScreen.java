@@ -14,14 +14,13 @@ import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 
-/** Menu principal (tecla G): Misiones, Cambios de dificultad y Recetas. */
+/** Menu principal (tecla G): Misiones y Cambios de dificultad (las recetas se quitaron en la 1.2.0). */
 public class MainMenuScreen extends HyroScreen {
-    private static final String[] NAMES = {"Misiones", "Cambios", "Recetas"};
+    private static final String[] NAMES = {"Misiones", "Cambios"};
     /** Iconos dibujados por HyroStudio (textures/gui/icon_*.png, 256x256). */
     private static final ResourceLocation[] ICONS = {
             ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_misiones.png"),
-            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_cambios.png"),
-            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_recetas.png")};
+            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_cambios.png")};
 
     public MainMenuScreen() {
         super(Component.literal("Menú"), null);
@@ -118,12 +117,14 @@ public class MainMenuScreen extends HyroScreen {
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
-    @Override protected int itemCount() { return 3; }
+    @Override protected int itemCount() { return 2; }
     @Override protected boolean paged() { return false; }
 
     @Override
     protected Rect cardRect(int slot) {
-        return rect(COLS[slot][0], 260, COLS[slot][1], 820);
+        // dos tarjetas centradas
+        int[][] x = {{336, 814}, {847, 1325}};
+        return rect(x[slot][0], 260, x[slot][1], 820);
     }
 
     @Override
@@ -153,11 +154,7 @@ public class MainMenuScreen extends HyroScreen {
                 long done = ClientData.MISSIONS.stream().filter(ClientData.Mission::claimed).count();
                 yield ready > 0 ? "¡" + ready + " por reclamar!" : done + "/" + ClientData.MISSIONS.size() + " completadas";
             }
-            case 1 -> ClientData.changesActive + " activos";
-            default -> {
-                long can = ClientData.RECIPES.stream().filter(ClientData.Recipe::affordable).count();
-                yield can + " de " + ClientData.RECIPES.size() + " disponibles";
-            }
+            default -> ClientData.changesActive + " activos";
         };
     }
 
@@ -182,10 +179,7 @@ public class MainMenuScreen extends HyroScreen {
     protected void cardTooltip(int i, List<Component> lines) {
         switch (i) {
             case 0 -> lines.add(Component.literal(ClientData.missionsEnabled ? "Completa misiones y gana recompensas" : "§cLas misiones están desactivadas"));
-            case 1 -> {
-                lines.add(Component.literal("§cCambios de dificultad activos"));
-            }
-            default -> lines.add(Component.literal("Craftea objetos especiales"));
+            default -> lines.add(Component.literal("§cCambios de dificultad activos"));
         }
     }
 
@@ -193,8 +187,7 @@ public class MainMenuScreen extends HyroScreen {
     protected void clickCard(int i, int button) {
         switch (i) {
             case 0 -> minecraft.setScreen(new MissionsScreen(this));
-            case 1 -> minecraft.setScreen(new ChangesScreen(this));
-            default -> minecraft.setScreen(new RecipesScreen(this));
+            default -> minecraft.setScreen(new ChangesScreen(this));
         }
     }
 
