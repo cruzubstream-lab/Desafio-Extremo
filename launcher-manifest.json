@@ -2,8 +2,8 @@
   "schema": 1,
   "updated": "2026-12-03",
   "launcher": {
-    "version": "1.3.1",
-    "notes": "Nuevo: PvP automático (sale debajo de los corazones), muebles de Macaw, menú más pequeño con desplazamiento suave y sin la sección de recetas.",
+    "version": "1.3.2",
+    "notes": "Nuevo: nombre de 3 líneas sobre la cabeza (vida, nick y equipo), Corazón Hardcore, Farmer's Delight, JEI y las texturas CoffeeGUI.",
     "mac": {
       "parts": [
         {
@@ -12,11 +12,11 @@
         },
         {
           "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/app/DesafioExtremo-Mac-AppleSilicon.zip.part01",
-          "size": 13249036
+          "size": 13264608
         }
       ],
-      "sha256": "33e489317987f02eb47635042478e243e69d3082ede7e10b38520832bed3fe99",
-      "size": 107620876
+      "sha256": "2d8bddc6a1e712c202c8c224d9e1c28036bd6ea18312ff4280f800e220e116c9",
+      "size": 107636448
     },
     "win": {
       "parts": [
@@ -26,12 +26,13 @@
         },
         {
           "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/app/DesafioExtremo-Windows-x64.zip.part01",
-          "size": 28740979
+          "size": 28756551
         }
       ],
-      "sha256": "72d8e45179ea52ac6fcce7d5a5eb25b32bfe0faf2e0f3a206772a58e86d25dc4",
-      "size": 123112819
-    }
+      "sha256": "cd7906f9e0924e06128f18da1201c1d6746b3437dd358565c583fa8e32eff20e",
+      "size": 123128391
+    },
+    "required": true
   },
   "mods": {
     "exact": [
@@ -188,11 +189,17 @@
         "server": true
       },
       {
-        "filename": "hyromenus-neoforge-1.21.1-1.2.0.jar",
-        "sha1": "f02b7c07d50ba67d67684765a1c64f9f14fcf82a",
-        "size": 748806,
+        "filename": "hyromenus-neoforge-1.21.1-1.3.0.jar",
+        "sha1": "9036826abbf63be8f9a3073622a3d2705b0ad86f",
+        "size": 759482,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.2.0.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.3.0.jar"
+      },
+      {
+        "filename": "FarmersDelight-1.21.1-1.3.4.jar",
+        "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+        "size": 3160490,
+        "server": true
       },
       {
         "filename": "mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
@@ -201,11 +208,11 @@
         "server": true
       },
       {
-        "filename": "hyroteams-neoforge-1.21.1-1.0.0.jar",
-        "sha1": "92af86a158bec63d11548bb78ec4f35bd089202c",
-        "size": 56191,
+        "filename": "hyroteams-neoforge-1.21.1-1.1.0.jar",
+        "sha1": "49990989883a9f167e4e788bad39c8a06c425932",
+        "size": 61858,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyroteams-neoforge-1.21.1-1.0.0.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyroteams-neoforge-1.21.1-1.1.0.jar"
       },
       {
         "filename": "SmoothPlayerAnimations_Neoforge_1.21.1_2.1.0.jar",
@@ -221,6 +228,16 @@
         "filename": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
         "sha1": "551e8e2aa3498b506cc949a74606cdc0380e5e00",
         "size": 2186351
+      },
+      {
+        "filename": "jei-1.21.1-neoforge-19.64.0.455.jar",
+        "sha1": "f6d6fc08d54c40752926b570a2220471e8c45c1a",
+        "size": 2375741
+      },
+      {
+        "filename": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+        "sha1": "2382e29c9a0f44d4f4b9baa4cb3f6a356e048e60",
+        "size": 347249
       }
     ],
     "modrinth": [
@@ -249,6 +266,13 @@
       {
         "slug": "complementary-reimagined",
         "name": "Complementary Reimagined"
+      }
+    ],
+    "resourcepacks": [
+      {
+        "filename": "CoffeeGUI_1.20.2-26.3_release_v2.2.3.zip",
+        "sha1": "e7bc06f4de69fdaf969c490a2c8b0b7935719d46",
+        "size": 404978
       }
     ]
   }
