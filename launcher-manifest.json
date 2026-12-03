@@ -2,8 +2,8 @@
   "schema": 1,
   "updated": "2026-12-03",
   "launcher": {
-    "version": "1.3.0",
-    "notes": "Nuevo: equipos (tecla J), 3 vidas con corazones arriba, menús más pequeños y PvP normal (sin Better Combat).",
+    "version": "1.3.1",
+    "notes": "Nuevo: PvP automático (sale debajo de los corazones), muebles de Macaw, menú más pequeño con desplazamiento suave y sin la sección de recetas.",
     "mac": {
       "parts": [
         {
@@ -12,11 +12,11 @@
         },
         {
           "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/app/DesafioExtremo-Mac-AppleSilicon.zip.part01",
-          "size": 13237587
+          "size": 13249036
         }
       ],
-      "sha256": "eeb7f517894d791c6feeec70597855c9885906ec52dc8f28d8626e41d363a8f6",
-      "size": 107609427
+      "sha256": "33e489317987f02eb47635042478e243e69d3082ede7e10b38520832bed3fe99",
+      "size": 107620876
     },
     "win": {
       "parts": [
@@ -26,11 +26,11 @@
         },
         {
           "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/app/DesafioExtremo-Windows-x64.zip.part01",
-          "size": 28729764
+          "size": 28740979
         }
       ],
-      "sha256": "b616226d733d2ccd9d24b75084655224c5cfc1eb11010540acc80f9a8051023e",
-      "size": 123101604
+      "sha256": "72d8e45179ea52ac6fcce7d5a5eb25b32bfe0faf2e0f3a206772a58e86d25dc4",
+      "size": 123112819
     }
   },
   "mods": {
@@ -188,11 +188,17 @@
         "server": true
       },
       {
-        "filename": "hyromenus-neoforge-1.21.1-1.1.0.jar",
-        "sha1": "460f51185d1a7ade311c5b935c9e8871aee73a82",
-        "size": 737407,
+        "filename": "hyromenus-neoforge-1.21.1-1.2.0.jar",
+        "sha1": "f02b7c07d50ba67d67684765a1c64f9f14fcf82a",
+        "size": 748806,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.1.0.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.2.0.jar"
+      },
+      {
+        "filename": "mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
+        "sha1": "3dccc819f14bcc60b3683edd82ca8c5e64964229",
+        "size": 2080436,
+        "server": true
       },
       {
         "filename": "hyroteams-neoforge-1.21.1-1.0.0.jar",
