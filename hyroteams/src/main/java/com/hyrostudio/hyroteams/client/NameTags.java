@@ -23,8 +23,8 @@ import org.joml.Matrix4f;
  *       Puji2              (color del equipo)
  *   [esmeralda] <Team Minitas>
  *
- * La línea del medio la sigue dibujando Minecraft (así respeta agacharse, distancia, etc.);
- * aquí se añaden la vida (arriba) y el equipo (abajo).
+ * Las 3 líneas se dibujan aquí (el nombre normal de Minecraft se oculta), con las mismas reglas
+ * que el juego: fondo oscuro, se ve a través de paredes salvo agachado, máximo 64 bloques.
  */
 public final class NameTags {
     private NameTags() {}
@@ -67,22 +67,30 @@ public final class NameTags {
         pose.scale(0.025f, -0.025f, 0.025f);
         Matrix4f m = pose.last().pose();
 
-        // ---- arriba: vida "22 ❤"
+        ClientTeams.Tag t = ClientTeams.TAGS.get(p.getUUID());
+        // de abajo hacia arriba: <Team> (si tiene), nick, vida — la última línea queda donde Minecraft pone el nombre
+        float teamY = 0, nameY = t != null ? -10 : 0, hpY = nameY - 10;
+
+        // ---- vida "22 ❤"
         int hp = (int) Math.ceil(p.getHealth() + p.getAbsorptionAmount());
         Component hpText = Component.literal(hp + " ");
         int hpW = font.width(hpText) + 9;
-        float hx = -hpW / 2f, hy = -11;
-        text(font, hpText, hx, hy, 0xFFFFFFFF, m, buffers, light, bg, sneaking, hpW);
-        icon(buffers, HEART, m, hx + font.width(hpText), hy - 0.5f, 9, light, sneaking);
+        float hx = -hpW / 2f;
+        text(font, hpText, hx, hpY, 0xFFFFFFFF, m, buffers, light, bg, sneaking, hpW);
+        icon(buffers, HEART, m, hx + font.width(hpText), hpY - 0.5f, 9, light, sneaking);
 
-        // ---- abajo: [esmeralda] <Team nombre>
-        ClientTeams.Tag t = ClientTeams.TAGS.get(p.getUUID());
+        // ---- nick (en el color del equipo)
+        Component name = coloredName(p, p.getDisplayName());
+        int nw = font.width(name);
+        text(font, name, -nw / 2f, nameY, t != null ? 0xFF000000 | t.rgb() : 0xFFFFFFFF, m, buffers, light, bg, sneaking, nw);
+
+        // ---- [esmeralda] <Team nombre>
         if (t != null) {
             Component teamText = Component.literal("<Team " + t.name() + ">");
             int w = 9 + 3 + font.width(teamText);
-            float tx = -w / 2f, ty = 11;
-            text(font, teamText, tx + 12, ty, 0xFF000000 | t.rgb(), m, buffers, light, bg, sneaking, w, tx);
-            icon(buffers, EMERALD, m, tx, ty - 0.5f, 9, light, sneaking);
+            float tx = -w / 2f;
+            text(font, teamText, tx + 12, teamY, 0xFF000000 | t.rgb(), m, buffers, light, bg, sneaking, w, tx);
+            icon(buffers, EMERALD, m, tx, teamY - 0.5f, 9, light, sneaking);
         }
         pose.popPose();
     }

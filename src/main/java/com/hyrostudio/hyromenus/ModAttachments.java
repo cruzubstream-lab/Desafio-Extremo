@@ -29,4 +29,12 @@ public final class ModAttachments {
                     .serialize(Codec.INT)
                     .copyOnDeath()
                     .build());
+
+    /** Corazones extra ganados con el Corazón Hardcore. Se conservan al morir. */
+    public static final Supplier<AttachmentType<Integer>> EXTRA_HEARTS = ATTACHMENTS.register(
+            "extra_hearts",
+            () -> AttachmentType.builder(() -> 0)
+                    .serialize(Codec.INT)
+                    .copyOnDeath()
+                    .build());
 }

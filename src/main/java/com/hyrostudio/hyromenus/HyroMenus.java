@@ -17,6 +17,7 @@ public class HyroMenus {
 
     public HyroMenus(IEventBus modBus, ModContainer container) {
         ModAttachments.ATTACHMENTS.register(modBus);
+        ExtraHearts.ITEMS.register(modBus);
         // La red se registra con @EventBusSubscriber en network.Network
         // Los eventos del servidor se registran con @EventBusSubscriber en ServerLogic
     }

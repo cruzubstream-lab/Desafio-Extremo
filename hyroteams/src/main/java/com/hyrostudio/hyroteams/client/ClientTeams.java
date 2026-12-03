@@ -110,8 +110,7 @@ public final class ClientTeams {
         @SubscribeEvent
         public static void nameTag(RenderNameTagEvent event) {
             if (!(event.getEntity() instanceof Player p)) return;
-            if (TAGS.containsKey(p.getUUID())) event.setContent(NameTags.coloredName(p, event.getOriginalContent()));
-            if (NameTags.selfTest(p)) event.setCanRender(net.neoforged.neoforge.common.util.TriState.TRUE);
+            event.setCanRender(net.neoforged.neoforge.common.util.TriState.FALSE); // lo dibujamos nosotros
             if (NameTags.visible(p))
                 NameTags.renderExtra(p, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), event.getPartialTick());
         }

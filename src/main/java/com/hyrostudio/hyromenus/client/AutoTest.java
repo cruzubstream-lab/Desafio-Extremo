@@ -258,6 +258,30 @@ public final class AutoTest {
             mc.setScreen(new MainMenuScreen());
         });
         at(s, 60, () -> shot(mc, "15_menu_admin_on"));
+        // ---- Corazón Hardcore: comerlo da 1 corazón extra (20 → 22 de vida)
+        at(s, 10, () -> {
+            mc.setScreen(null);
+            check(Math.round(mc.player.getMaxHealth()) == 20, "Vida normal de Minecraft: " + Math.round(mc.player.getMaxHealth()));
+            cmd(mc, "gamemode survival");
+            cmd(mc, "clear");
+            cmd(mc, "give @s hyromenus:corazon_hardcore 2");
+        });
+        at(s, 20, () -> {
+            mc.player.getInventory().selected = 0;
+            check(mc.player.getMainHandItem().getItem() == com.hyrostudio.hyromenus.ExtraHearts.HARDCORE_HEART.get(), "Tengo el Corazón Hardcore en la mano");
+            mc.options.keyUse.setDown(true);
+        });
+        at(s, 45, () -> mc.options.keyUse.setDown(false));
+        at(s, 20, () -> {
+            check(Math.round(mc.player.getMaxHealth()) == 22, "Al comerlo: vida máxima 22 (11 corazones) → " + Math.round(mc.player.getMaxHealth()));
+            check(mc.player.getMainHandItem().getCount() == 1, "Se gastó 1 corazón");
+        });
+        at(s, 10, () -> shot(mc, "19_corazon_extra"));
+        at(s, 5, () -> cmd(mc, "corazones poner @s 0"));
+        at(s, 20, () -> {
+            check(Math.round(mc.player.getMaxHealth()) == 20, "/corazones poner 0: vuelve a 20");
+            cmd(mc, "clear");
+        });
         // ---- PvP automático
         at(s, 10, () -> check(ClientData.pvpKnown && ClientData.pvpAuto, "PvP automático encendido por defecto"));
         at(s, 10, () -> cmd(mc, "pvp on"));
