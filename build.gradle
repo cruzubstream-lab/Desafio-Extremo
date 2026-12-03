@@ -32,6 +32,14 @@ neoForge {
             server()
             programArgument '--nogui'
         }
+        // Prueba automatica: entra a un servidor local, abre los menus y saca capturas (ver AutoTest.java)
+        autotest {
+            client()
+            gameDirectory = project.file('run-test')
+            systemProperty 'hyromenus.autotest', 'true'
+            programArguments.addAll('--username', 'HyroTester', '--quickPlayMultiplayer', 'localhost:25565',
+                    '--width', '1280', '--height', '720')
+        }
     }
 
     mods {
