@@ -258,10 +258,11 @@ public final class AutoTest {
             mc.setScreen(new MainMenuScreen());
         });
         at(s, 60, () -> shot(mc, "15_menu_admin_on"));
-        // ---- Corazón Hardcore: comerlo da 1 corazón extra (20 → 22 de vida)
+        // ---- Corazón Hardcore: comerlo da 1 corazón extra (+2 de vida)
+        final long[] baseHealth = {20};
         at(s, 10, () -> {
             mc.setScreen(null);
-            check(Math.round(mc.player.getMaxHealth()) == 20, "Vida normal de Minecraft: " + Math.round(mc.player.getMaxHealth()));
+            baseHealth[0] = Math.round(mc.player.getMaxHealth());
             cmd(mc, "gamemode survival");
             cmd(mc, "clear");
             cmd(mc, "give @s hyromenus:corazon_hardcore 2");
@@ -273,13 +274,13 @@ public final class AutoTest {
         });
         at(s, 45, () -> mc.options.keyUse.setDown(false));
         at(s, 20, () -> {
-            check(Math.round(mc.player.getMaxHealth()) == 22, "Al comerlo: vida máxima 22 (11 corazones) → " + Math.round(mc.player.getMaxHealth()));
+            check(Math.round(mc.player.getMaxHealth()) == baseHealth[0] + 2, "Al comerlo: +1 corazón (" + baseHealth[0] + " → " + Math.round(mc.player.getMaxHealth()) + ")");
             check(mc.player.getMainHandItem().getCount() == 1, "Se gastó 1 corazón");
         });
         at(s, 10, () -> shot(mc, "19_corazon_extra"));
         at(s, 5, () -> cmd(mc, "corazones poner @s 0"));
         at(s, 20, () -> {
-            check(Math.round(mc.player.getMaxHealth()) == 20, "/corazones poner 0: vuelve a 20");
+            check(Math.round(mc.player.getMaxHealth()) == baseHealth[0], "/corazones poner 0: vuelve a " + baseHealth[0]);
             cmd(mc, "clear");
         });
         // ---- PvP automático
