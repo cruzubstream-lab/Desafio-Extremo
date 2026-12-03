@@ -47,16 +47,30 @@ public final class LivesHud {
 
     public static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || !ClientData.livesEnabled || ClientData.lives < 0) return;
-        int lives = ClientData.lives;
-        int max = Math.max(lives, Math.max(1, ClientData.livesMax));
-        int total = max * W + (max - 1) * GAP;
-        int x = (g.guiWidth() - total) / 2;
+        if (mc.player == null || mc.options.hideGui) return;
         int y = bossBottom > 0 ? bossBottom + 2 : 4;
-        RenderSystem.enableBlend();
-        for (int i = 0; i < max; i++) {
-            g.blit(i < lives ? FULL : EMPTY, x + i * (W + GAP), y, 0, 0, W, H, W, H);
+        if (ClientData.livesEnabled && ClientData.lives >= 0) {
+            int lives = ClientData.lives;
+            int max = Math.max(lives, Math.max(1, ClientData.livesMax));
+            int total = max * W + (max - 1) * GAP;
+            int x = (g.guiWidth() - total) / 2;
+            RenderSystem.enableBlend();
+            for (int i = 0; i < max; i++) {
+                g.blit(i < lives ? FULL : EMPTY, x + i * (W + GAP), y, 0, 0, W, H, W, H);
+            }
+            RenderSystem.disableBlend();
+            y += H + 3;
         }
-        RenderSystem.disableBlend();
+        // indicador del PvP automático
+        if (ClientData.pvpKnown && (ClientData.pvpAuto || ClientData.pvpOn)) {
+            String text = ClientData.pvpOn ? "⚔ PvP ACTIVADO ⚔" : "PvP desactivado";
+            int color;
+            if (ClientData.pvpOn) {
+                // parpadeo suave en rojo
+                float k = 0.75f + 0.25f * (float) Math.sin(net.minecraft.Util.getMillis() / 250.0);
+                color = 0xFF000000 | (Math.round(255 * k) << 16) | (Math.round(70 * k) << 8) | Math.round(70 * k);
+            } else color = 0xFF7FD88F;
+            g.drawCenteredString(mc.font, text, g.guiWidth() / 2, y, color);
+        }
     }
 }

@@ -48,7 +48,7 @@ public final class ServerLogic {
     public static final int ACTION_CRAFT = 3;
     public static final int ACTION_SAVE_MISSION = 4;
     public static final int ACTION_DELETE_MISSION = 5;
-    /** Solo OP: id = "auto" (cambios automáticos), "missions" (misiones) o "lives" (vidas). */
+    /** Solo OP: id = "auto" (cambios automáticos), "missions" (misiones), "lives" (vidas) o "pvp" (PvP automático). */
     public static final int ACTION_TOGGLE = 6;
     /** Solo OP: borrar una receta. */
     public static final int ACTION_DELETE_RECIPE = 7;
@@ -156,6 +156,7 @@ public final class ServerLogic {
             case ACTION_DELETE_MISSION -> deleteMission(player, id);
             case ACTION_TOGGLE -> toggle(player, id);
             case ACTION_DELETE_RECIPE -> deleteRecipe(player, id);
+            case "pvp" -> Pvp.setAuto(server, !Pvp.auto());
             default -> sync(player, "", true);
         }
     }
@@ -231,6 +232,8 @@ public final class ServerLogic {
         out.addProperty("missions_enabled", missionsEnabled());
         out.addProperty("lives_enabled", Lives.enabled());
         out.addProperty("lives", Lives.get(player));
+        out.addProperty("pvp_auto", Pvp.auto());
+        out.addProperty("pvp_on", Pvp.isOn());
         out.addProperty("message", message);
         out.addProperty("ok", ok);
         PacketDistributor.sendToPlayer(player, new SyncPayload(out.toString()));
@@ -318,6 +321,7 @@ public final class ServerLogic {
                 server.getPlayerList().broadcastSystemMessage(Component.literal(on
                         ? "§6§l❤ Sistema de vidas ACTIVADO" : "§7Sistema de vidas desactivado"), false);
             }
+            case "pvp" -> Pvp.setAuto(server, !Pvp.auto());
             default -> sync(player, "", true);
         }
     }

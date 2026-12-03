@@ -39,10 +39,10 @@ public class MainMenuScreen extends HyroScreen {
     }
 
     // ---- interruptores solo para admins (OP)
-    private static final String[] TOGGLE_KEYS = {"auto", "missions", "lives"};
+    private static final String[] TOGGLE_KEYS = {"auto", "missions", "lives", "pvp"};
 
     private Rect toggleRect(int i) {
-        int[][] x = {{150, 600}, {610, 1050}, {1060, 1510}};
+        int[][] x = {{120, 450}, {470, 800}, {820, 1150}, {1170, 1500}};
         return rect(x[i][0], 868, x[i][1], 935);
     }
 
@@ -50,12 +50,13 @@ public class MainMenuScreen extends HyroScreen {
         return switch (i) {
             case 0 -> ClientData.changesAuto;
             case 1 -> ClientData.missionsEnabled;
-            default -> ClientData.livesEnabled;
+            case 2 -> ClientData.livesEnabled;
+            default -> ClientData.pvpAuto;
         };
     }
 
     private String toggleText(int i) {
-        String name = switch (i) { case 0 -> "Cambios auto"; case 1 -> "Misiones"; default -> "Vidas"; };
+        String name = switch (i) { case 0 -> "Cambios auto"; case 1 -> "Misiones"; case 2 -> "Vidas"; default -> "PvP auto"; };
         return name + ": " + (toggleOn(i) ? "ON" : "OFF");
     }
 
@@ -63,7 +64,7 @@ public class MainMenuScreen extends HyroScreen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
         if (!ClientData.op || !ClientData.loaded) return;
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 4; i++) {
             Rect r = toggleRect(i);
             boolean on = toggleOn(i), hov = r.contains(mouseX, mouseY);
             drawBox(g, r, hov ? C_CYAN : on ? C_GREEN : C_RED, C_CARD);
@@ -74,7 +75,7 @@ public class MainMenuScreen extends HyroScreen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (ClientData.op && ClientData.loaded) {
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 4; i++) {
                 if (toggleRect(i).contains(mx, my)) {
                     click();
                     send(ServerLogic.ACTION_TOGGLE, TOGGLE_KEYS[i]);

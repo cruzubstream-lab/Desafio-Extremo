@@ -56,6 +56,7 @@ jobs:
               {'id': 'prueba', 'name': 'Manzana de prueba', 'grid': [G, G, G, G, 'minecraft:apple', G, G, G, G], 'result': {'item': 'minecraft:enchanted_golden_apple', 'count': 1}},
           ]
           d.pop('example_recipes_removed', None)
+          d.pop('all_recipes_removed', None)
           json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
           PY
           echo "hyromenus reload" > consola; sleep 3

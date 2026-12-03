@@ -43,6 +43,15 @@ public final class ClientData {
     /** Vidas (las manda LivesPayload; se ven arriba en el centro). */
     public static int lives = -1, livesMax = 3;
 
+    /** PvP automático (lo manda PvpPayload). */
+    public static boolean pvpOn = false, pvpAuto = false, pvpKnown = false;
+
+    public static void receivePvp(boolean on, boolean auto) {
+        pvpOn = on;
+        pvpAuto = auto;
+        pvpKnown = true;
+    }
+
     public static void receiveLives(int l, int max, boolean enabled) {
         lives = l;
         livesMax = max;
@@ -59,6 +68,7 @@ public final class ClientData {
         texts = root.has("texts") ? root.getAsJsonObject("texts") : new JsonObject();
         missionsEnabled = !root.has("missions_enabled") || bool(root, "missions_enabled");
         livesEnabled = !root.has("lives_enabled") || bool(root, "lives_enabled");
+        if (root.has("pvp_auto")) { pvpAuto = bool(root, "pvp_auto"); pvpOn = bool(root, "pvp_on"); pvpKnown = true; }
 
         MISSIONS.clear();
         for (JsonElement e : arr(root, "missions")) {

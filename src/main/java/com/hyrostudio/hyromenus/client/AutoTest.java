@@ -258,6 +258,25 @@ public final class AutoTest {
             mc.setScreen(new MainMenuScreen());
         });
         at(s, 60, () -> shot(mc, "15_menu_admin_on"));
+        // ---- PvP automático
+        at(s, 10, () -> check(ClientData.pvpKnown && ClientData.pvpAuto, "PvP automático encendido por defecto"));
+        at(s, 10, () -> cmd(mc, "pvp on"));
+        at(s, 40, () -> {
+            check(ClientData.pvpOn, "/pvp on: el PvP se activa");
+            mc.setScreen(null);
+        });
+        at(s, 20, () -> shot(mc, "16_pvp_activado"));
+        at(s, 10, () -> cmd(mc, "pvp siguiente"));
+        at(s, 40, () -> check(!ClientData.pvpOn, "/pvp siguiente: el PvP se desactiva"));
+        at(s, 20, () -> shot(mc, "17_pvp_desactivado"));
+        at(s, 10, () -> HyroScreen.send(ServerLogic.ACTION_TOGGLE, "pvp"));
+        at(s, 40, () -> {
+            check(!ClientData.pvpAuto, "Botón admin: PvP automático OFF");
+            mc.setScreen(new MainMenuScreen());
+        });
+        at(s, 60, () -> shot(mc, "18_menu_pvp_off"));
+        at(s, 10, () -> HyroScreen.send(ServerLogic.ACTION_TOGGLE, "pvp"));
+        at(s, 40, () -> check(ClientData.pvpAuto, "Botón admin: PvP automático ON otra vez"));
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");
