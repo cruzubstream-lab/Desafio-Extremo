@@ -1,4 +1,4 @@
-RESULTADO: TODO BIEN
+RESULTADO: 3 FALLO(S)
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
@@ -18,7 +18,7 @@ OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
 OK     La lista de misiones se puede desplazar (máx 318.0)
-OK     La rueda baja con animación (a mitad de camino: 240)
+OK     La rueda baja con animación (a mitad de camino: 221)
 OK     Captura 07a_desplazando
 OK     Llegó abajo del todo (318)
 OK     Captura 07b_abajo
@@ -43,6 +43,12 @@ OK     Botón admin: cambios automáticos OFF
 OK     Captura 14_menu_admin_off
 OK     Botones admin: todo ON otra vez
 OK     Captura 15_menu_admin_on
+FALLO  Vida normal de Minecraft: 18
+OK     Tengo el Corazón Hardcore en la mano
+FALLO  Al comerlo: vida máxima 22 (11 corazones) → 20
+OK     Se gastó 1 corazón
+OK     Captura 19_corazon_extra
+FALLO  /corazones poner 0: vuelve a 20
 OK     PvP automático encendido por defecto
 OK     /pvp on: el PvP se activa
 OK     Captura 16_pvp_activado
