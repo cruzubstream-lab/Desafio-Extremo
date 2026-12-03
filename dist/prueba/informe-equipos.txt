@@ -15,9 +15,10 @@ OK     Color cambiado a Violeta (29)
 OK     Renombrado con letras japonesas
 OK     Captura t03_gestion_colores
 OK     Captura t04_invitar
-OK     Sobre la cabeza: "(Team Los Kitsune 狐) HyroTester"
+OK     Sobre la cabeza: el nick "HyroTester" en el color del equipo
 OK     En el TAB NO sale el equipo
 OK     No se usa el scoreboard de vanilla
 OK     Captura t05_chat_lista
+OK     Captura t06_nombre_cabeza
 OK     Equipo disuelto
 OK     La etiqueta desaparece al quedarse sin equipo
