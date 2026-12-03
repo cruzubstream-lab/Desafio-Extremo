@@ -1,0 +1,23 @@
+RESULTADO: TODO BIEN
+OK     El servidor mandó los datos de equipos
+OK     Al empezar no tengo equipo
+OK     El color Naranja (6) está en uso por Mafia
+OK     Captura t01_crear_equipo
+OK     No deja usar un color ocupado (Ese color ya lo usa el equipo Mafia. Elige otro.)
+OK     Equipo creado con cualquier letra: Los Ñandúes ☆
+OK     Color Verde (14) asignado
+OK     No deja repetir el nombre de otro equipo
+OK     Chat privado del equipo
+OK     3 miembros en el equipo (hay 3)
+OK     Captura t02_principal
+OK     Cambiar a un color ocupado: rechazado
+OK     Color cambiado a Violeta (29)
+OK     Renombrado con letras japonesas
+OK     Captura t03_gestion_colores
+OK     Captura t04_invitar
+OK     Sobre la cabeza: "(Team Los Kitsune 狐) HyroTester"
+OK     En el TAB NO sale el equipo
+OK     No se usa el scoreboard de vanilla
+OK     Captura t05_chat_lista
+OK     Equipo disuelto
+OK     La etiqueta desaparece al quedarse sin equipo

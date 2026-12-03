@@ -16,6 +16,7 @@ OK     Misión nueva creada por el OP desde el editor
 OK     Granjero: progreso 32/32 (32)
 OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
+OK     Las recetas de ejemplo se borraron solas
 OK     Receta: manzana de Notch crafteada
 OK     Receta: se gastaron los bloques de oro
 OK     Captura 07_recetas
@@ -26,3 +27,20 @@ OK     Captura 09_chat_y_titulo
 OK     Siguiente cambio activado (activos: 3)
 OK     Modo automático encendido
 OK     Captura 10_menu_final
+OK     Empieza con 3 vidas (tiene 3)
+OK     Captura 11_vidas_hud
+OK     Al morir pierde una vida (quedan 2)
+OK     Captura 12_dos_vidas
+OK     Sin vidas (tiene 0)
+OK     Con 0 vidas queda eliminado (espectador)
+OK     Captura 13_eliminado
+OK     Un admin lo revive con /vidas dar (vidas 3)
+OK     Botón admin: vidas OFF
+OK     Botón admin: misiones OFF
+OK     Botón admin: cambios automáticos OFF
+OK     Captura 14_menu_admin_off
+OK     Botones admin: todo ON otra vez
+OK     Captura 15_menu_admin_on
+OK     Hay 1 receta (la de prueba)
+OK     El OP borró la receta
+OK     Captura 16_recetas_vacias
