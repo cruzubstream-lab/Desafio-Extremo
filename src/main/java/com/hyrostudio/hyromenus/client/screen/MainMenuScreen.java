@@ -46,6 +46,11 @@ public class MainMenuScreen extends HyroScreen {
         return rect(x[i][0], 868, x[i][1], 935);
     }
 
+    /** Boton del calendario (para todos), a la derecha de los interruptores. */
+    private Rect calendarioRect() {
+        return ClientData.op ? rect(1520, 868, 1800, 935) : rect(1170, 868, 1500, 935);
+    }
+
     private boolean toggleOn(int i) {
         return switch (i) {
             case 0 -> ClientData.changesAuto;
@@ -63,6 +68,10 @@ public class MainMenuScreen extends HyroScreen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
+        Rect cal = calendarioRect();
+        boolean hc = cal.contains(mouseX, mouseY);
+        drawBox(g, cal, hc ? C_CYAN : C_GREEN, C_CARD);
+        drawCentered(g, "Calendario", cal.cx(), cal.cy(), boxScale(cal), hc ? C_CYAN : C_GREEN);
         if (!ClientData.op || !ClientData.loaded) return;
         for (int i = 0; i < 4; i++) {
             Rect r = toggleRect(i);
@@ -74,6 +83,11 @@ public class MainMenuScreen extends HyroScreen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (calendarioRect().contains(mx, my)) {
+            click();
+            send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "calendario");
+            return true;
+        }
         if (ClientData.op && ClientData.loaded) {
             for (int i = 0; i < 4; i++) {
                 if (toggleRect(i).contains(mx, my)) {

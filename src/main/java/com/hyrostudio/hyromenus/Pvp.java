@@ -86,8 +86,22 @@ public final class Pvp {
         save();
         apply(server);
         if (!announce) return;
-        if (on) broadcastTitle(server, "§c§lPvP ACTIVADO", "§7¡Cuidado, ya pueden atacarte!", SoundEvents.RAID_HORN.value());
-        else broadcastTitle(server, "§a§lPvP DESACTIVADO", "§7Estás a salvo... por ahora", SoundEvents.BEACON_DEACTIVATE);
+        if (on) broadcastTitle(server, "§c§l⚔ EL PVP SE HA ACTIVADO ⚔", "§7¡Cuidado con los demás jugadores!", SoundEvents.RAID_HORN.value());
+        else broadcastTitle(server, "§a§l✔ EL PVP SE HA DESACTIVADO", "§7Por ahora estás a salvo", SoundEvents.BEACON_DEACTIVATE);
+    }
+
+    public static int segundosRestantes() { return auto() ? Math.max(0, left) : 0; }
+
+    /** Lo usa el calendario: al empezar un dia arranca apagado y en automatico; al terminar se apaga. Sin mensajes extra. */
+    public static void iniciarEvento(MinecraftServer server, boolean empezar) {
+        MenuConfig.setFlag("pvp_auto", empezar);
+        boolean estaba = on;
+        on = false;
+        left = randomSeconds(false);
+        save();
+        apply(server);
+        if (!empezar && estaba) broadcastTitle(server, "§a§l✔ EL PVP SE HA DESACTIVADO", "§7Por ahora estás a salvo", SoundEvents.BEACON_DEACTIVATE);
+        ServerLogic.syncAll(server);
     }
 
     public static void setAuto(MinecraftServer server, boolean value) {
@@ -128,11 +142,6 @@ public final class Pvp {
         if (server.isPvpAllowed() != on) server.setPvpAllowed(on);
         if (!auto()) return;
         left--;
-        if (!on && left == 60) {
-            server.getPlayerList().broadcastSystemMessage(Component.literal("§6§l⚠ El PvP se activa en 1 minuto."), false);
-            for (ServerPlayer p : server.getPlayerList().getPlayers())
-                p.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.MASTER, 0.8f, 0.7f);
-        }
         if (left <= 0) set(server, !on, true);
         else if (left % 30 == 0) save();
     }

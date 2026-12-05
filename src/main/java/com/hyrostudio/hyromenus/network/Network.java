@@ -17,6 +17,7 @@ public final class Network {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(SyncPayload.TYPE, SyncPayload.STREAM_CODEC, Network::onSync);
+        registrar.playToClient(EventoPayload.TYPE, EventoPayload.STREAM_CODEC, Network::onEvento);
         registrar.playToServer(ActionPayload.TYPE, ActionPayload.STREAM_CODEC, Network::onAction);
         registrar.playToClient(LivesPayload.TYPE, LivesPayload.STREAM_CODEC, Network::onLives);
         registrar.playToClient(PvpPayload.TYPE, PvpPayload.STREAM_CODEC, Network::onPvp);
@@ -33,6 +34,10 @@ public final class Network {
 
     private static void onPvp(PvpPayload payload, IPayloadContext ctx) {
         ctx.enqueueWork(() -> com.hyrostudio.hyromenus.client.ClientData.receivePvp(payload.on(), payload.auto()));
+    }
+
+    private static void onEvento(EventoPayload payload, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> com.hyrostudio.hyromenus.client.ClientEvento.recibir(payload.json()));
     }
 
     private static void onAction(ActionPayload payload, IPayloadContext ctx) {

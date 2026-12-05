@@ -31,6 +31,7 @@ public class MissionEditorScreen extends HyroScreen {
     private final String editingId;
     private String name = "", description = "", target = "", amount = "1", icon = "", type = "craft";
     private boolean repeatable = false;
+    private int dia = 0;
     private final List<ItemStack> rewards = new ArrayList<>();
     private boolean confirmDelete = false;
 
@@ -44,6 +45,7 @@ public class MissionEditorScreen extends HyroScreen {
             amount = String.valueOf(mission.amount());
             type = mission.type();
             repeatable = mission.repeatable();
+            dia = mission.raw().has("dia") ? mission.raw().get("dia").getAsInt() : 0;
             icon = mission.raw().has("icon") ? mission.raw().get("icon").getAsString() : "";
             for (ItemStack s : mission.rewards()) if (!s.isEmpty()) rewards.add(s.copy());
         } else {
@@ -77,8 +79,10 @@ public class MissionEditorScreen extends HyroScreen {
 
         EditBox amountBox = box(820, 445, 1000, 490, amount, 6, v -> amount = v);
         amountBox.setFilter(v -> v.chars().allMatch(Character::isDigit));
-        addRenderableWidget(new HyroButton(rect(1100, 445, 1568, 490),
+        addRenderableWidget(new HyroButton(rect(1020, 445, 1290, 490),
                 () -> "Repetible: " + (repeatable ? "SÍ" : "NO"), () -> repeatable, () -> repeatable = !repeatable));
+        addRenderableWidget(new HyroButton(rect(1300, 445, 1568, 490),
+                () -> dia == 0 ? "Día: todos" : "Solo el día " + dia, () -> dia > 0, () -> dia = (dia + 1) % 8));
 
         addRenderableWidget(new HyroButton(rect(820, 640, 1180, 685), () -> "+ Recompensa de la mano", () -> false, this::addRewardFromHand));
         addRenderableWidget(new HyroButton(rect(1200, 640, 1568, 685), () -> "Quitar última", () -> false, () -> {
@@ -159,6 +163,7 @@ public class MissionEditorScreen extends HyroScreen {
         o.addProperty("amount", Math.max(1, a));
         o.addProperty("icon", icon.isEmpty() ? target.trim() : icon);
         o.addProperty("repeatable", repeatable);
+        o.addProperty("dia", dia);
         JsonArray rw = new JsonArray();
         for (ItemStack s : rewards) {
             JsonObject r = new JsonObject();
