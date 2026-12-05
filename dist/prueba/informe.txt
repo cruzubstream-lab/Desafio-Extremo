@@ -1,4 +1,4 @@
-RESULTADO: 1 FALLO(S)
+RESULTADO: TODO BIEN
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
@@ -18,9 +18,9 @@ OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
 OK     La lista de misiones se puede desplazar (máx 3180.0)
-OK     La rueda baja con animación (a mitad de camino: 214)
+OK     La rueda baja con animación (a mitad de camino: 2035)
 OK     Captura 07a_desplazando
-FALLO  Llegó abajo del todo (318)
+OK     Llegó abajo del todo (3180)
 OK     Captura 07b_abajo
 OK     Zombi de prueba apareció
 OK     Matar: progreso del cazador de zombies (1/10)
