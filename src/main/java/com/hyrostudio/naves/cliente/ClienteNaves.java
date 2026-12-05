@@ -2,6 +2,7 @@ package com.hyrostudio.naves.cliente;
 
 import com.hyrostudio.naves.NaveEntity;
 import com.hyrostudio.naves.NavesMod;
+import com.hyrostudio.naves.venus.Venus;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
@@ -46,6 +47,8 @@ public final class ClienteNaves {
             e.registerEntityRenderer(NavesMod.NAVE_PEQUENA.get(), NaveRenderer::new);
             e.registerEntityRenderer(NavesMod.NAVE_MEDIANA.get(), NaveRenderer::new);
             e.registerEntityRenderer(NavesMod.NAVE_GRANDE.get(), NaveRenderer::new);
+            e.registerEntityRenderer(Venus.ESCORPION.get(), c -> new MobVoxelRenderer<>(c, "escorpion", 1.0F, 0.8F, false));
+            e.registerEntityRenderer(Venus.MEDUSA.get(), c -> new MobVoxelRenderer<>(c, "medusa", 1.0F, 0.6F, true));
         }
 
         @SubscribeEvent
@@ -73,6 +76,15 @@ public final class ClienteNaves {
             NaveEntity nave = mc.player.getVehicle() instanceof NaveEntity n ? n : null;
             while (PANEL.consumeClick()) {
                 if (nave != null && mc.screen == null) mc.setScreen(new PanelNave(nave));
+            }
+            // gotas acidas verdes durante la lluvia de Venus
+            if (mc.level.dimension() == NavesMod.VENUS && mc.level.isRaining() && !mc.isPaused()) {
+                var r = mc.level.random;
+                for (int i = 0; i < 8; i++) {
+                    mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.ITEM_SLIME,
+                            mc.player.getX() + (r.nextDouble() - 0.5) * 20, mc.player.getY() + 6 + r.nextDouble() * 4,
+                            mc.player.getZ() + (r.nextDouble() - 0.5) * 20, 0, -0.5, 0);
+                }
             }
             // camara en tercera persona durante el vuelo (y se devuelve la de antes al aterrizar)
             boolean volando = nave != null && nave.volando();

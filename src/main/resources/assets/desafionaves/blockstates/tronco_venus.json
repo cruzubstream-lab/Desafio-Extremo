@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "desafionaves:block/tronco_venus"
+    },
+    "axis=z": {
+      "model": "desafionaves:block/tronco_venus_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "desafionaves:block/tronco_venus_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -110,8 +110,8 @@ public final class AutoTestNaves {
         });
         paso(l, "aterrizaje", () -> fase() == NaveEntity.PARADA || (fase() == NaveEntity.DESCENSO && tick() > 600), 30, () -> {
             check(fase() == NaveEntity.PARADA, "Aterrizó en Venus");
-            check(mc().options.getCameraType() == CameraType.FIRST_PERSON, "La cámara volvió a primera persona");
         });
+        paso(l, "camara", () -> true, 5, () -> check(mc().options.getCameraType() == CameraType.FIRST_PERSON, "La cámara volvió a primera persona"));
         paso(l, "foto venus", () -> true, 20, () -> {
             mc().options.setCameraType(CameraType.THIRD_PERSON_BACK);
             foto("12_nave_en_venus");
@@ -122,7 +122,30 @@ public final class AutoTestNaves {
         });
         paso(l, "foto paisaje", () -> true, 0, () -> {});
         paso(l, "foto paisaje 2", () -> true, 60, () -> foto("13_paisaje_de_venus"));
-        paso(l, "volver a subir", () -> true, 10, () -> cmd("tp @s ~ ~-12 ~"));
+        paso(l, "mobs", () -> true, 10, () -> {
+            cmd("lluviaacida on");
+            cmd("summon desafionaves:escorpion_azufre ~3 ~ ~6 {NoAI:1b}");
+            cmd("summon desafionaves:medusa_acida ~-3 ~2 ~7 {NoAI:1b}");
+            cmd("give @s desafionaves:espada_venusita");
+        });
+        paso(l, "foto mobs", () -> true, 80, () -> foto("13b_mobs_y_lluvia_acida"));
+        paso(l, "fin lluvia", () -> true, 10, () -> {
+            cmd("lluviaacida off");
+            cmd("kill @e[type=desafionaves:escorpion_azufre]");
+            cmd("kill @e[type=desafionaves:medusa_acida]");
+            cmd("place feature desafionaves:ruina_venus ~18 ~ ~4");
+            cmd("place feature desafionaves:nave_estrellada ~-18 ~ ~6");
+            cmd("place feature desafionaves:arbol_venus ~6 ~ ~-8");
+        });
+        paso(l, "ver ruina", () -> true, 40, () -> cmd("tp @s ~6 ~8 ~-10 60 20"));
+        paso(l, "foto ruina", () -> true, 60, () -> foto("13c_ruina_venusiana"));
+        paso(l, "ver nave rota", () -> true, 10, () -> cmd("tp @s ~-22 ~ ~ -60 25"));
+        paso(l, "foto nave rota", () -> true, 60, () -> foto("13d_nave_estrellada"));
+        paso(l, "volver a subir", () -> true, 10, () -> {
+            for (NaveEntity x : mc().level.getEntitiesOfClass(NaveEntity.class, mc().player.getBoundingBox().inflate(40))) {
+                cmd("tp @s " + x.getX() + " " + (x.getY() + 0.5) + " " + x.getZ());
+            }
+        });
         paso(l, "no colocar en venus", () -> true, 40, () -> {
             NaveEntity n = null;
             for (NaveEntity x : mc().level.getEntitiesOfClass(NaveEntity.class, mc().player.getBoundingBox().inflate(30))) n = x;

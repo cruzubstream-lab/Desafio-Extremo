@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "V V",
+    "I I"
+  ],
+  "key": {
+    "V": {
+      "item": "desafionaves:venusita"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "desafionaves:botas_espaciales",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VII",
+    " IR"
+  ],
+  "key": {
+    "V": {
+      "item": "desafionaves:venusita"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "desafionaves:pistola_plasma",
+    "count": 1
+  }
+}

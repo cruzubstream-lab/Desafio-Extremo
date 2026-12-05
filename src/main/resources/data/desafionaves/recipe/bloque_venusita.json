@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VVV",
+    "VVV",
+    "VVV"
+  ],
+  "key": {
+    "V": {
+      "item": "desafionaves:venusita"
+    }
+  },
+  "result": {
+    "id": "desafionaves:bloque_venusita",
+    "count": 1
+  }
+}

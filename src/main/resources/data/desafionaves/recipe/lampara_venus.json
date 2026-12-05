@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " V ",
+    "VTV",
+    " V "
+  ],
+  "key": {
+    "V": {
+      "item": "desafionaves:venusita"
+    },
+    "T": {
+      "item": "minecraft:torch"
+    }
+  },
+  "result": {
+    "id": "desafionaves:lampara_venus",
+    "count": 2
+  }
+}

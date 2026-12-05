@@ -1,0 +1,42 @@
+package com.hyrostudio.naves.venus;
+
+import com.hyrostudio.naves.NavesMod;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootTable;
+
+/** Utilidades para construir estructuras con bloques. */
+final class Estructuras {
+    private Estructuras() {}
+
+    static ResourceKey<LootTable> botin(String nombre) {
+        return ResourceKey.create(Registries.LOOT_TABLE, NavesMod.id("chests/" + nombre));
+    }
+
+    static void bloque(WorldGenLevel l, BlockPos p, BlockState s) {
+        l.setBlock(p, s, 2);
+    }
+
+    static void cofre(WorldGenLevel l, RandomSource r, BlockPos p, ResourceKey<LootTable> botin) {
+        l.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r)), 2);
+        RandomizableContainer.setBlockEntityLootTable(l, r, p, botin);
+    }
+
+    /** true si el suelo es firme (sin lava) en un cuadrado de radio r. */
+    static boolean sueloFirme(WorldGenLevel l, BlockPos o, int r) {
+        for (int dx = -r; dx <= r; dx += r) {
+            for (int dz = -r; dz <= r; dz += r) {
+                BlockPos b = o.offset(dx, -1, dz);
+                if (!l.getFluidState(b).isEmpty() || l.isEmptyBlock(b)) return false;
+            }
+        }
+        return true;
+    }
+}

@@ -63,7 +63,7 @@ public class NavesMod {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("naves",
             () -> CreativeModeTab.builder()
-                    .title(Component.literal("Naves espaciales"))
+                    .title(Component.literal("Desafío Extremo: Naves y Venus"))
                     .icon(() -> new ItemStack(NAVE_GRANDE_ITEM.get()))
                     .displayItems((params, out) -> {
                         out.accept(NAVE_PEQUENA_ITEM.get());
@@ -71,6 +71,7 @@ public class NavesMod {
                         out.accept(NAVE_GRANDE_ITEM.get());
                         out.accept(COMBUSTIBLE.get());
                         out.accept(PLATAFORMA_ITEM.get());
+                        for (var item : com.hyrostudio.naves.venus.Venus.ITEMS.getEntries()) out.accept(item.get());
                     }).build());
 
     private static DeferredHolder<EntityType<?>, EntityType<NaveEntity>> nave(String name, Tipo tipo) {
@@ -104,5 +105,6 @@ public class NavesMod {
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         TABS.register(modBus);
+        com.hyrostudio.naves.venus.Venus.registrar(modBus);
     }
 }

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "desafionaves:plataforma"
+    "desafionaves:plataforma",
+    "desafionaves:roca_venus",
+    "desafionaves:mena_venusita",
+    "desafionaves:bloque_venusita"
   ]
 }

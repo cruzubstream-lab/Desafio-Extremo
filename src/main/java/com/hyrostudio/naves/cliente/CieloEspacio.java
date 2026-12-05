@@ -25,7 +25,7 @@ import org.joml.Matrix4f;
 public class CieloEspacio extends DimensionSpecialEffects {
     public static final ResourceLocation TIERRA = NavesMod.id("textures/cielo/tierra.png");
     public static final ResourceLocation VENUS = NavesMod.id("textures/cielo/venus.png");
-    private static final float R = 30F;
+    private static final float R = 60F;
     private static final Vec3 SOL = new Vec3(0.55, 0.45, 0.70).normalize();
 
     private float[] estrellas;
@@ -45,20 +45,21 @@ public class CieloEspacio extends DimensionSpecialEffects {
     }
 
     /** Que planeta se ve y a que distancia, segun la fase del viaje. */
-    private record Vista(ResourceLocation tex, float dist, float giro) {}
+    private record Vista(ResourceLocation tex, float dist, float giro, float yaw) {}
 
     private static Vista vista(float pt) {
         Minecraft mc = Minecraft.getInstance();
         float giro = (mc.level == null ? 0 : (mc.level.getGameTime() + pt)) * 0.0006F;
+        float yaw = mc.player != null && mc.player.getVehicle() != null ? mc.player.getVehicle().getYRot() : 0F;
         if (mc.player != null && mc.player.getVehicle() instanceof NaveEntity nave && nave.fase() == NaveEntity.ESPACIO) {
             float p = (nave.ptick() + pt) / NaveEntity.T_ESPACIO;
             boolean aVenus = nave.destino() == NaveEntity.DEST_VENUS;
             ResourceLocation origen = aVenus ? TIERRA : VENUS, destino = aVenus ? VENUS : TIERRA;
-            if (p < 0.45F) return new Vista(origen, 5F + p / 0.45F * 42F, giro);
+            if (p < 0.45F) return new Vista(origen, 4F + p / 0.45F * 46F, giro, yaw);
             if (p < 0.55F) return null;
-            return new Vista(destino, 47F - (p - 0.55F) / 0.45F * 41F, giro);
+            return new Vista(destino, 50F - (p - 0.55F) / 0.45F * 46F, giro, yaw);
         }
-        return new Vista(TIERRA, 6F, giro);
+        return new Vista(TIERRA, 6F, giro, yaw);
     }
 
     @Override
@@ -160,7 +161,10 @@ public class CieloEspacio extends DimensionSpecialEffects {
     }
 
     private void dibujarPlaneta(Matrix4f m, Vista v) {
-        Vec3 centro = new Vec3(0, -(R + v.dist()), 0);
+        // el planeta queda delante y abajo de la nave (como visto desde la cabina en orbita)
+        double ry = Math.toRadians(v.yaw());
+        Vec3 dir = new Vec3(-Math.sin(ry) * 0.85, -1.0, Math.cos(ry) * 0.85).normalize();
+        Vec3 centro = dir.scale(R + v.dist());
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         RenderSystem.setShaderTexture(0, v.tex());
         RenderSystem.defaultBlendFunc();

@@ -10,11 +10,12 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class NaveRenderer extends EntityRenderer<NaveEntity> {
-    public static final ResourceLocation BLANCO = NavesMod.id("textures/entity/blanco.png");
+    public static final ResourceLocation BLANCO = NavesMod.id("textures/entity/panel.png");
 
     public NaveRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
@@ -54,7 +55,7 @@ public class NaveRenderer extends EntityRenderer<NaveEntity> {
             default -> {}
         }
         int l = nave.level().dimension() == NavesMod.ESPACIO ? LightTexture.FULL_BRIGHT : light;
-        ModeloNave.render(nave.tipo, ps.last(), buf.getBuffer(RenderType.entityCutoutNoCull(BLANCO)), l, brillo);
+        ModeloVoxel.get(nave.tipo.modelo).render(ps.last(), buf.getBuffer(RenderType.entityCutoutNoCull(BLANCO)), l, OverlayTexture.NO_OVERLAY, brillo, -1);
         ps.popPose();
         super.render(nave, yaw, pt, ps, buf, light);
     }

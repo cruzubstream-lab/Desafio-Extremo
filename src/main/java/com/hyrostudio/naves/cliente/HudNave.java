@@ -41,7 +41,7 @@ public final class HudNave {
 
         // regla de altitud (arriba)
         int alt = nave.altitudHud(pt);
-        int rx1 = w / 2 - 110, rx2 = w / 2 + 110, ry = 34;
+        int rx1 = w / 2 - 110, rx2 = w / 2 + 110, ry = 46;
         g.drawCenteredString(f, "ALTITUD", w / 2, 6, CIAN);
         g.drawCenteredString(f, String.format("%,d m", alt).replace(',', '.'), w / 2, 17, BLANCO);
         g.fill(rx1, ry, rx2, ry + 1, CIAN);

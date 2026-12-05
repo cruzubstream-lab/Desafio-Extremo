@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "desafionaves:block/tronco_venus_top",
+    "side": "desafionaves:block/tronco_venus"
+  }
+}

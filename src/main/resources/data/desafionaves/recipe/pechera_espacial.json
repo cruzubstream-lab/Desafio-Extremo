@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "VIV",
+    "IVI"
+  ],
+  "key": {
+    "V": {
+      "item": "desafionaves:venusita"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "desafionaves:pechera_espacial",
+    "count": 1
+  }
+}
