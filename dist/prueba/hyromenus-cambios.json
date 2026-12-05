@@ -1,6 +1,6 @@
 {
   "_ayuda": "Los cambios se activan en orden (o aleatorio) cada min_minutos..max_minutos, como maximo max_por_dia por dia real (zona_horaria). Los efectos se SUMAN. Claves de efectos: mob_health, mob_damage, mob_speed, mob_follow (multiplicadores, 0.25 = +25%), player_damage, fall_damage, fire_damage, knockback, armor (negativo = menos armadura), xp (negativo = menos XP), player_hearts (corazones, negativo), tool_wear (desgaste extra), ore_loss, drop_loss, food_poison, extra_spawn (probabilidad 0-1), lightning, curse (probabilidad por minuto), hunger_drain (agotamiento por segundo), water_damage (daño cada 2 s), no_regen, no_sleep, sun_burn, mobs_fireproof, eternal_night, spider_poison, zombie_hunger, skeleton_wither, mob_fire (true/false), player_effects y mob_effects ({\"minecraft:weakness\": 0} = efecto y nivel-1).",
-  "version": 2,
+  "version": 3,
   "min_minutos": 20,
   "max_minutos": 50,
   "max_por_dia": 10,
@@ -12,10 +12,11 @@
     {
       "n": 1,
       "name": "Despertar de los Oni",
-      "description": "Los monstruos tienen +50% de vida.",
+      "description": "Los monstruos tienen +50% de vida. Los zombis se transforman en Zombis Abisales (te ahogan 10 s) y las momias en Momias de Ceniza.",
       "icon": "minecraft:zombie_head",
       "effects": {
-        "mob_health": 0.5
+        "mob_health": 0.5,
+        "mutacion": "zombie,husk"
       }
     },
     {
@@ -48,11 +49,12 @@
     {
       "n": 5,
       "name": "Veneno de Tsuchigumo",
-      "description": "Las arañas te envenenan y son más rápidas.",
+      "description": "Las arañas te envenenan y son más rápidas. Las arañas se transforman en Tsuchigumo (veneno fuerte y ceguera).",
       "icon": "minecraft:spider_eye",
       "effects": {
         "spider_poison": true,
-        "mob_speed": 0.05
+        "mob_speed": 0.05,
+        "mutacion": "spider"
       }
     },
     {
@@ -112,11 +114,12 @@
     {
       "n": 12,
       "name": "Mordida Hambrienta",
-      "description": "Los zombis te dan hambre y te prenden fuego.",
+      "description": "Los zombis te dan hambre y te prenden fuego. Los ahogados se vuelven Kappa (te ahogan) y los aldeanos zombi se vuelven Aldeanos Malditos.",
       "icon": "minecraft:rotten_flesh",
       "effects": {
         "zombie_hunger": true,
-        "mob_fire": true
+        "mob_fire": true,
+        "mutacion": "drowned,zombie_villager"
       }
     },
     {
@@ -160,10 +163,11 @@
     {
       "n": 17,
       "name": "Sangre Fría",
-      "description": "Los monstruos tienen +50% de vida.",
+      "description": "Los monstruos tienen +50% de vida. Los esqueletos se transforman en Esqueletos Glaciales (te congelan).",
       "icon": "minecraft:skeleton_skull",
       "effects": {
-        "mob_health": 0.5
+        "mob_health": 0.5,
+        "mutacion": "skeleton,stray"
       }
     },
     {
@@ -215,10 +219,11 @@
     {
       "n": 23,
       "name": "Monstruos Ignífugos",
-      "description": "Los monstruos ya no mueren con el sol.",
+      "description": "Los monstruos ya no mueren con el sol. Los blazes se vuelven Blazes Solares y los cubos de magma, Magma Fundido.",
       "icon": "minecraft:magma_cream",
       "effects": {
-        "mobs_fireproof": true
+        "mobs_fireproof": true,
+        "mutacion": "blaze,magma_cube"
       }
     },
     {
@@ -271,10 +276,11 @@
     {
       "n": 29,
       "name": "Tormenta de Raijin",
-      "description": "Caen rayos cerca de ti al azar.",
+      "description": "Caen rayos cerca de ti al azar. Los creepers se vuelven Radiactivos (nube tóxica al explotar).",
       "icon": "minecraft:lightning_rod",
       "effects": {
-        "lightning": 0.1
+        "lightning": 0.1,
+        "mutacion": "creeper"
       }
     },
     {
@@ -308,10 +314,11 @@
     {
       "n": 33,
       "name": "Maldición del Tengu",
-      "description": "Al azar sufres ceguera, náusea, oscuridad o lentitud.",
+      "description": "Al azar sufres ceguera, náusea, oscuridad o lentitud. Los endermen se vuelven del Vacío (te teletransportan) y los phantoms, Pesadillas.",
       "icon": "minecraft:black_dye",
       "effects": {
-        "curse": 0.25
+        "curse": 0.25,
+        "mutacion": "enderman,phantom"
       }
     },
     {
@@ -346,12 +353,13 @@
     {
       "n": 37,
       "name": "Resistencia Yōkai",
-      "description": "Los monstruos tienen Resistencia I.",
+      "description": "Los monstruos tienen Resistencia I. Los saqueadores se vuelven Ronin Malditos y los vindicadores, Verdugos Oni.",
       "icon": "minecraft:shield",
       "effects": {
         "mob_effects": {
           "minecraft:resistance": 0
-        }
+        },
+        "mutacion": "pillager,vindicator"
       }
     },
     {
@@ -429,20 +437,22 @@
     {
       "n": 46,
       "name": "Comida Maldita II",
-      "description": "+30% de probabilidad de comida envenenada.",
+      "description": "+30% de probabilidad de comida envenenada. Los slimes se vuelven Corrosivos (dañan tu armadura).",
       "icon": "minecraft:poisonous_potato",
       "effects": {
-        "food_poison": 0.3
+        "food_poison": 0.3,
+        "mutacion": "slime"
       }
     },
     {
       "n": 47,
       "name": "Ojos del Oni",
-      "description": "Los monstruos te ven desde lejísimos y son más rápidos.",
+      "description": "Los monstruos te ven desde lejísimos y son más rápidos. Las arañas de cueva se vuelven Sombrías y las brujas, Yamauba (te hacen flotar).",
       "icon": "minecraft:ender_eye",
       "effects": {
         "mob_follow": 1.0,
-        "mob_speed": 0.1
+        "mob_speed": 0.1,
+        "mutacion": "cave_spider,witch"
       }
     },
     {
@@ -484,12 +494,13 @@
     {
       "n": 52,
       "name": "Fuerza Yōkai II",
-      "description": "Los monstruos tienen Fuerza II.",
+      "description": "Los monstruos tienen Fuerza II. Los piglins se transforman en Oni Infernales (te prenden fuego).",
       "icon": "minecraft:blaze_powder",
       "effects": {
         "mob_effects": {
           "minecraft:strength": 1
-        }
+        },
+        "mutacion": "piglin,zombified_piglin,piglin_brute"
       }
     },
     {
