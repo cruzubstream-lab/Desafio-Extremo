@@ -1,1 +1,80 @@
-No se generó el informe (el cliente no llegó a terminar)
+RESULTADO: TODO BIEN
+OK     El servidor mandó los datos del menú
+OK     El jugador de prueba es OP
+OK     Captura 01_menu_principal
+OK     7 misiones de ejemplo (hay 7)
+OK     Captura 02_misiones
+OK     70 cambios configurados (OP ve 70)
+OK     0 cambios activos al empezar
+OK     Captura 03_cambios_sin_activar
+OK     Captura 04_aviso_en_pantalla
+OK     Corazón Roto: vida máxima 18 (es 18.0)
+OK     2 cambios activos (hay 2)
+OK     Captura 05_cambios_activos
+OK     Captura 06_editor_mision
+OK     Misión nueva creada por el OP desde el editor
+OK     Granjero: progreso 32/32 (32)
+OK     Recompensa recibida: 16 de pan
+OK     El trigo se entregó (queda 0)
+OK     Todas las recetas se borraron (quedan 0)
+OK     La lista de misiones se puede desplazar (máx 318.0)
+OK     La rueda baja con animación (a mitad de camino: 210)
+OK     Captura 07a_desplazando
+OK     Llegó abajo del todo (318)
+OK     Captura 07b_abajo
+OK     Zombi de prueba apareció
+OK     Matar: progreso del cazador de zombies (1/10)
+OK     Captura 08_misiones_despues
+OK     Captura 09_chat_y_titulo
+OK     Siguiente cambio activado (activos: 3)
+OK     Modo automático encendido
+OK     Captura 10_menu_final
+OK     Empieza con 3 vidas (tiene 3)
+OK     Captura 11_vidas_hud
+OK     Al morir pierde una vida (quedan 2)
+OK     Captura 12_dos_vidas
+OK     Sin vidas (tiene 0)
+OK     Con 0 vidas queda eliminado (espectador)
+OK     Captura 13_eliminado
+OK     Un admin lo revive con /vidas dar (vidas 3)
+OK     Botón admin: vidas OFF
+OK     Botón admin: misiones OFF
+OK     Botón admin: cambios automáticos OFF
+OK     Captura 14_menu_admin_off
+OK     Botones admin: todo ON otra vez
+OK     Captura 15_menu_admin_on
+OK     Tengo el Corazón Hardcore en la mano
+OK     Al comerlo: +1 corazón (18 → 20)
+OK     Se gastó 1 corazón
+OK     Captura 19_corazon_extra
+OK     /corazones poner 0: vuelve a 18
+OK     PvP automático encendido por defecto
+OK     /pvp on: el PvP se activa
+OK     Captura 16_pvp_activado
+OK     /pvp siguiente: el PvP se desactiva
+OK     Captura 17_pvp_desactivado
+OK     Botón admin: PvP automático OFF
+OK     Captura 18_menu_pvp_off
+OK     Botón admin: PvP automático ON otra vez
+OK     /calendario abre el calendario
+OK     Captura e01_calendario_sin_empezar
+OK     Captura e02_dia_1_titulo
+OK     Día 1 activado (cliente ve día 1)
+OK     Misión global iniciada
+OK     PvP activado
+OK     Captura e03_hud_global_y_pvp
+OK     Captura e04_calendario_dia_1
+OK     Panel de staff abierto
+OK     Captura e05_panel_staff
+OK     Misiones globales: 70
+OK     Captura e06_globales
+OK     Menú de bloqueos
+OK     Captura e07_bloqueos
+OK     Captura e08_editor_global
+OK     PvP desactivado
+OK     Captura e09_pvp_off
+OK     Captura n01_gorros_navidad
+OK     El zombi se transformó en Zombi Abisal
+OK     Captura n02_zombi_abisal
+OK     Ahogo: se queda sin aire fuera del agua (aire -10)
+OK     Captura n03_ahogo
