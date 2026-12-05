@@ -32,7 +32,7 @@ public final class HudEvento {
         // las vidas doradas y el PvP ya los dibuja LivesHud (arriba al centro)
         JsonObject gl = ClientEvento.global();
         if (gl == null) return;
-        String tarea = gl.get("tarea").getAsString();
+        String tarea = ClientEvento.texto(gl, "tarea");
         int prog = gl.get("progreso").getAsInt(), cant = Math.max(1, gl.get("cantidad").getAsInt());
         boolean hecha = gl.get("completada").getAsBoolean();
         long seg = ClientEvento.segundos(gl.get("segundos").getAsLong());

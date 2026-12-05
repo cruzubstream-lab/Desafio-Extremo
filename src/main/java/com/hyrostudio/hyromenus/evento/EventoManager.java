@@ -207,15 +207,17 @@ public final class EventoManager {
         s.globalCompletada.clear();
         s.setDirty();
         String nombre = ServerLogic.str(g, "name", "Misión global");
-        String tarea = textoTarea(g);
+        Component tarea = tarea(g).withStyle(net.minecraft.ChatFormatting.YELLOW);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            titulo(p, "§c§lNUEVA MISIÓN GLOBAL", "§e" + tarea, 70);
+            p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 15));
+            p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("§c§lNUEVA MISIÓN GLOBAL")));
+            p.connection.send(new ClientboundSetSubtitleTextPacket(tarea));
             p.playNotifySound(SoundEvents.RAID_HORN.value(), SoundSource.MASTER, 0.8F, 1F);
         }
-        server.getPlayerList().broadcastSystemMessage(Component.literal("§c§lNueva misión global: §f" + nombre
-                + "\n§e" + tarea + "  §7(" + ServerLogic.num(g, "minutos", 20) + " min)"
-                + "\n§aRecompensa: §f" + textoPremios(g) + (g.has("corazon") && g.get("corazon").getAsBoolean() ? " §a+1 ❤" : "")
-                + "\n§cCastigo: §f-1 ❤ si no la completas"), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal("§c§lNueva misión global: §f" + nombre + "\n")
+                .append(tarea).append(Component.literal("  §7(" + ServerLogic.num(g, "minutos", 20) + " min)\n§aRecompensa: §f"))
+                .append(premios(g)).append(Component.literal((g.has("corazon") && g.get("corazon").getAsBoolean() ? " §a+1 ❤" : "")
+                        + "\n§cCastigo: §f-1 ❤ si no la completas")), false);
     }
 
     private static void terminarGlobal(MinecraftServer server, EventoState s, JsonObject g) {
@@ -254,7 +256,13 @@ public final class EventoManager {
         quitarBarra();
     }
 
-    static String textoTarea(JsonObject g) {
+    private static final java.util.Map<String, String> TAGS = java.util.Map.of(
+            "logs", "troncos", "wool", "lana", "planks", "tablones", "diamond_ores", "menas de diamante",
+            "lapis_ores", "menas de lapislázuli", "redstone_ores", "menas de redstone", "iron_ores", "menas de hierro",
+            "coal_ores", "menas de carbón", "gold_ores", "menas de oro", "copper_ores", "menas de cobre");
+
+    /** Texto de la tarea. Los nombres van como traducibles: cada jugador los ve en su idioma (español). */
+    static net.minecraft.network.chat.MutableComponent tarea(JsonObject g) {
         String tipo = ServerLogic.str(g, "type", "");
         String verbo = switch (tipo) {
             case "kill" -> "Mata";
@@ -264,36 +272,51 @@ public final class EventoManager {
             default -> tipo;
         };
         String obj = ServerLogic.str(g, "target", "");
-        if (obj.equals("*")) obj = "cualquier mob";
-        else obj = nombreObjetivo(obj);
-        return verbo + " " + ServerLogic.num(g, "amount", 1) + " " + obj;
+        return Component.literal(verbo + " " + ServerLogic.num(g, "amount", 1) + " ")
+                .append(obj.equals("*") ? Component.literal("mobs") : nombreObjetivo(obj));
     }
 
-    static String nombreObjetivo(String id) {
-        if (id.startsWith("#")) return id.substring(id.indexOf(':') + 1).replace('_', ' ');
+    static String textoTarea(JsonObject g) {
+        return tarea(g).getString();
+    }
+
+    static Component nombreObjetivo(String id) {
+        if (id.startsWith("#")) {
+            String path = id.substring(id.indexOf(':') + 1);
+            return Component.literal(TAGS.getOrDefault(path, path.replace('_', ' ')));
+        }
         ResourceLocation rl = ResourceLocation.tryParse(id);
-        if (rl == null) return id;
+        if (rl == null) return Component.literal(id);
         var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
-        if (items.containsKey(rl)) return new ItemStack(items.get(rl)).getHoverName().getString();
+        if (items.containsKey(rl)) return new ItemStack(items.get(rl)).getHoverName();
         var ents = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE;
-        if (ents.containsKey(rl)) return ents.get(rl).getDescription().getString();
+        if (ents.containsKey(rl)) return ents.get(rl).getDescription();
         var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK;
-        if (blocks.containsKey(rl)) return blocks.get(rl).getName().getString();
-        return rl.getPath().replace('_', ' ');
+        if (blocks.containsKey(rl)) return blocks.get(rl).getName();
+        return Component.literal(rl.getPath().replace('_', ' '));
     }
 
-    static String textoPremios(JsonObject g) {
-        List<String> out = new ArrayList<>();
+    static net.minecraft.network.chat.MutableComponent premios(JsonObject g) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        boolean primero = true;
         if (g.has("rewards")) {
             for (JsonElement el : g.getAsJsonArray("rewards")) {
                 ItemStack st = ServerLogic.stackOf(el.getAsJsonObject());
-                if (!st.isEmpty()) out.add(st.getCount() + "x " + st.getHoverName().getString());
+                if (st.isEmpty()) continue;
+                if (!primero) out.append(", ");
+                out.append(st.getCount() + "x ").append(st.getHoverName());
+                primero = false;
             }
         }
-        return out.isEmpty() ? "-" : String.join(", ", out);
+        return primero ? Component.literal("-") : out;
+    }
+
+    static String textoPremios(JsonObject g) {
+        return premios(g).getString();
     }
 
     private static void actualizarBarra(MinecraftServer server, EventoState s, JsonObject g) {
+        if (true) return; // la tarjeta del HUD ya muestra la mision, el tiempo y el progreso de cada jugador
         if (barra == null) {
             barra = new ServerBossEvent(Component.literal(""), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
         }
@@ -410,7 +433,7 @@ public final class EventoManager {
             return;
         }
         if (!"collect".equals(ServerLogic.str(g, "type", ""))) {
-            p.sendSystemMessage(Component.literal("§6[Guía] §fMisión actual: §e" + textoTarea(g)));
+            p.sendSystemMessage(Component.literal("§6[Guía] §fMisión actual: ").append(tarea(g).withStyle(net.minecraft.ChatFormatting.YELLOW)));
             return;
         }
         String t = ServerLogic.str(g, "target", "*");
@@ -419,7 +442,7 @@ public final class EventoManager {
         int tiene = ServerLogic.countMatching(p, st -> ServerLogic.matchItem(t, st));
         int dar = Math.min(tiene, cant - ya);
         if (dar <= 0) {
-            p.sendSystemMessage(Component.literal("§6[Guía] §fTráeme §e" + (cant - ya) + " " + nombreObjetivo(t) + "§f."));
+            p.sendSystemMessage(Component.literal("§6[Guía] §fTráeme §e" + (cant - ya) + " ").append(nombreObjetivo(t)).append("§f."));
             return;
         }
         ServerLogic.removeMatching(p, st -> ServerLogic.matchItem(t, st), dar);

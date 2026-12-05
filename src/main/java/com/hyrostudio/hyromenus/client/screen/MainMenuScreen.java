@@ -42,13 +42,13 @@ public class MainMenuScreen extends HyroScreen {
     private static final String[] TOGGLE_KEYS = {"auto", "missions", "lives", "pvp"};
 
     private Rect toggleRect(int i) {
-        int[][] x = {{120, 450}, {470, 800}, {820, 1150}, {1170, 1500}};
+        int[][] x = {{120, 380}, {396, 656}, {672, 932}, {948, 1208}};
         return rect(x[i][0], 868, x[i][1], 935);
     }
 
     /** Boton del calendario (para todos), a la derecha de los interruptores. */
     private Rect calendarioRect() {
-        return ClientData.op ? rect(1520, 868, 1800, 935) : rect(1170, 868, 1500, 935);
+        return ClientData.op ? rect(1224, 868, 1484, 935) : rect(660, 868, 940, 935);
     }
 
     private boolean toggleOn(int i) {

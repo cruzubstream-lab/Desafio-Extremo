@@ -34,13 +34,13 @@ public final class EventoSync {
         if (g != null) {
             JsonObject gl = new JsonObject();
             gl.addProperty("nombre", ServerLogic.str(g, "name", ""));
-            gl.addProperty("tarea", EventoManager.textoTarea(g));
+            gl.addProperty("tarea", net.minecraft.network.chat.Component.Serializer.toJson(EventoManager.tarea(g), p.registryAccess()));
             gl.addProperty("icono", ServerLogic.str(g, "icon", ""));
             gl.addProperty("cantidad", ServerLogic.num(g, "amount", 1));
             gl.addProperty("progreso", s.globalProgreso.getOrDefault(p.getUUID(), 0));
             gl.addProperty("completada", s.globalCompletada.contains(p.getUUID()));
             gl.addProperty("segundos", Math.max(0, (s.globalFin - EventoManager.ahora()) / 1000));
-            gl.addProperty("premio", EventoManager.textoPremios(g));
+            gl.addProperty("premio", net.minecraft.network.chat.Component.Serializer.toJson(EventoManager.premios(g), p.registryAccess()));
             o.add("global", gl);
         }
         if (abrir != null) {

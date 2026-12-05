@@ -135,7 +135,7 @@ public class CalendarioScreen extends Screen implements ClientEvento.Refrescable
                 + (ClientEvento.bool("pvp") ? "   §c⚔ PvP activo" : ""), width / 2, iy + 12, 0xFFFFFFFF);
         JsonObject gl = ClientEvento.global();
         if (gl != null) {
-            g.drawCenteredString(font, "§cMisión global: §f" + gl.get("tarea").getAsString() + " §e"
+            g.drawCenteredString(font, "§cMisión global: §f" + ClientEvento.texto(gl, "tarea") + " §e"
                     + ClientEvento.reloj(ClientEvento.segundos(gl.get("segundos").getAsLong())), width / 2, iy + 24, 0xFFFFFFFF);
         }
         if (!tip.isEmpty()) g.renderComponentTooltip(font, tip, mx, my);

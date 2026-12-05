@@ -52,11 +52,11 @@ public class StaffScreen extends Screen implements ClientEvento.Refrescable {
                 .bounds(cx - 150, y2 + 24, 148, 20).build());
         addRenderableWidget(Button.builder(Component.literal("§aDesactivar PvP"), b -> enviar(EventoAcciones.PVP_OFF, ""))
                 .bounds(cx + 2, y2 + 24, 148, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Invocar guía de misiones aquí"), b -> enviar(EventoAcciones.GUIA, ""))
+        addRenderableWidget(Button.builder(Component.literal("Invocar guía aquí"), b -> enviar(EventoAcciones.GUIA, ""))
                 .bounds(cx - 150, y2 + 48, 148, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Editar misiones globales"), b -> enviar(EventoAcciones.ABRIR, "globales"))
                 .bounds(cx + 2, y2 + 48, 148, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Bloqueos (dimensiones/objetos)"), b -> enviar(EventoAcciones.ABRIR, "bloqueos"))
+        addRenderableWidget(Button.builder(Component.literal("Bloqueos"), b -> enviar(EventoAcciones.ABRIR, "bloqueos"))
                 .bounds(cx - 150, y2 + 72, 148, 20).build());
         addRenderableWidget(Button.builder(Component.literal(confirmarVidas ? "§c¿Seguro? Clic otra vez" : "Reiniciar vidas de todos"), b -> {
             if (confirmarVidas) {

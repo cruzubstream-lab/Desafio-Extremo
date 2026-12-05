@@ -80,6 +80,19 @@ public final class ClientEvento {
         return Math.max(0, base - (Util.getMillis() - recibido) / 1000);
     }
 
+    /** Texto traducible que manda el servidor (se ve en el idioma del jugador). */
+    public static String texto(JsonObject o, String k) {
+        if (!o.has(k)) return "";
+        try {
+            var mc = Minecraft.getInstance();
+            var c = net.minecraft.network.chat.Component.Serializer.fromJson(o.get(k).getAsString(),
+                    mc.level != null ? mc.level.registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
+            return c == null ? "" : c.getString();
+        } catch (Exception e) {
+            return o.get(k).getAsString();
+        }
+    }
+
     public static String reloj(long seg) {
         return String.format("%d:%02d", seg / 60, seg % 60);
     }
