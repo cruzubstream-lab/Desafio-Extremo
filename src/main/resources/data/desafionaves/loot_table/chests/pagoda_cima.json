@@ -80,7 +80,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:netherite_scrap",
+          "name": "minecraft:diamond",
           "weight": 3,
           "functions": [
             {
