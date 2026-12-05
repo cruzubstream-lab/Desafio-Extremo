@@ -37,12 +37,12 @@ final class Estructuras {
         return p;
     }
 
-    /** true si el suelo es firme (sin lava) en un cuadrado de radio r. */
+    /** true si hay suelo bajo el centro y no hay lava alrededor. */
     static boolean sueloFirme(WorldGenLevel l, BlockPos o, int r) {
+        if (l.isEmptyBlock(o.below()) || !l.getFluidState(o.below()).isEmpty()) return false;
         for (int dx = -r; dx <= r; dx += r) {
             for (int dz = -r; dz <= r; dz += r) {
-                BlockPos b = o.offset(dx, -1, dz);
-                if (!l.getFluidState(b).isEmpty() || l.isEmptyBlock(b)) return false;
+                if (!l.getFluidState(o.offset(dx, -1, dz)).isEmpty()) return false;
             }
         }
         return true;

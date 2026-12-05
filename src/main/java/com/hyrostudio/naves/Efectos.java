@@ -23,6 +23,16 @@ public final class Efectos {
         RandomSource r = l.random;
         double w = n.tipo.ancho * 0.45;
         switch (fase) {
+            case NaveEntity.PARADA -> {
+                // motores al ralenti cuando hay alguien dentro: humo suave y alguna chispa
+                if (!n.getPassengers().isEmpty() && l.getGameTime() % 4 == 0) {
+                    for (double[] m : n.tipo.motores()) {
+                        Vec3 at = local(n, m[0], m[1], m[2]);
+                        p(l, ParticleTypes.SMOKE, at, 0, 0.02, 0);
+                        if (r.nextInt(6) == 0) p(l, ParticleTypes.SOUL_FIRE_FLAME, at, 0, 0.01, 0);
+                    }
+                }
+            }
             case NaveEntity.CUENTA -> {
                 float k = t / (float) NaveEntity.T_CUENTA;
                 for (int i = 0; i < 1 + k * 6; i++) {

@@ -55,9 +55,44 @@ public class NaveRenderer extends EntityRenderer<NaveEntity> {
             default -> {}
         }
         int l = nave.level().dimension() == NavesMod.ESPACIO ? LightTexture.FULL_BRIGHT : light;
-        ModeloVoxel.get(nave.tipo.modelo).render(ps.last(), buf.getBuffer(RenderType.entityCutoutNoCull(BLANCO)), l, OverlayTexture.NO_OVERLAY, brillo, -1);
+        ModeloVoxel m = ModeloVoxel.get(nave.tipo.modelo);
+        var vc = buf.getBuffer(RenderType.entityCutoutNoCull(BLANCO));
+        int ov = OverlayTexture.NO_OVERLAY;
+        float vida = nave.tickCount + pt;
+        boolean tripulada = !nave.getPassengers().isEmpty();
+        m.render(ps.last(), vc, l, ov, brillo, 0);
+        // tren de aterrizaje: se recoge al despegar y baja al aterrizar
+        float tren = tren(nave, t);
+        ps.pushPose();
+        ps.translate(0, tren * 0.8F, 0);
+        m.render(ps.last(), vc, l, ov, brillo, 5);
+        ps.popPose();
+        // radar / antena giratoria
+        float[] pv = m.pivote(6);
+        ps.pushPose();
+        ps.translate(pv[0], pv[1], pv[2]);
+        ps.mulPose(Axis.YP.rotationDegrees(vida * (fase == NaveEntity.PARADA ? 3F : 9F)));
+        ps.translate(-pv[0], -pv[1], -pv[2]);
+        m.render(ps.last(), vc, l, ov, 1.3F, 6);
+        ps.popPose();
+        // luces de posicion que parpadean
+        boolean on = ((long) vida + nave.getId() * 7L) % 30 < 7;
+        m.render(ps.last(), vc, l, ov, on ? 1.8F : 0.25F, 7);
+        // motores: laten (al ralenti si hay tripulacion)
+        float base = fase == NaveEntity.PARADA ? (tripulada ? 0.85F : 0.35F) : 1.4F;
+        m.render(ps.last(), vc, l, ov, base * (1F + 0.22F * Mth.sin(vida * (fase == NaveEntity.PARADA ? 0.15F : 0.6F))), 8);
         ps.popPose();
         super.render(nave, yaw, pt, ps, buf, light);
+    }
+
+    /** 0 = tren bajado, 1 = recogido. */
+    private static float tren(NaveEntity nave, float t) {
+        return switch (nave.fase()) {
+            case NaveEntity.DESPEGUE -> Mth.clamp((t - 20F) / 30F, 0F, 1F);
+            case NaveEntity.ESPACIO -> 1F;
+            case NaveEntity.DESCENSO -> Mth.clamp((float) (nave.getY() - nave.suelo()) / 25F, 0F, 1F);
+            default -> 0F;
+        };
     }
 
     @Override

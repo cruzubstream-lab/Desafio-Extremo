@@ -47,10 +47,10 @@ public class CieloEspacio extends DimensionSpecialEffects {
     /** Que planeta se ve y a que distancia, segun la fase del viaje. */
     private record Vista(ResourceLocation tex, float dist, float giro, float yaw) {}
 
-    private static Vista vista(float pt) {
+    private static Vista vista(float pt, float camYaw) {
         Minecraft mc = Minecraft.getInstance();
         float giro = (mc.level == null ? 0 : (mc.level.getGameTime() + pt)) * 0.0006F;
-        float yaw = mc.player != null && mc.player.getVehicle() != null ? mc.player.getVehicle().getYRot() : 0F;
+        float yaw = camYaw;
         if (mc.player != null && mc.player.getVehicle() instanceof NaveEntity nave && nave.fase() == NaveEntity.ESPACIO) {
             float p = (nave.ptick() + pt) / NaveEntity.T_ESPACIO;
             boolean aVenus = nave.destino() == NaveEntity.DEST_VENUS;
@@ -75,7 +75,7 @@ public class CieloEspacio extends DimensionSpecialEffects {
 
         dibujarEstrellas(m);
         dibujarSol(m);
-        Vista v = vista(partialTick);
+        Vista v = vista(partialTick, camera.getYRot());
         if (v != null) dibujarPlaneta(m, v);
 
         RenderSystem.defaultBlendFunc();
