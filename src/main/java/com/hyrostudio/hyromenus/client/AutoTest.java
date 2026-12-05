@@ -357,7 +357,7 @@ public final class AutoTest {
             cmd(mc, "time set 6000");
             cmd(mc, "weather clear");
             cmd(mc, "kill @e[type=!player]");
-            cmd(mc, "tp @s ~ ~ ~ 180 12");
+            cmd(mc, "tp @s ~ ~ ~ 180 0");
         });
         at(s, 20, () -> {
             String[] mobs = {"zombie", "skeleton", "creeper", "spider", "villager", "cow", "pig", "slime", "witch", "enderman"};

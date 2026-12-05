@@ -33,7 +33,7 @@ public class CapaNavidad<T extends LivingEntity, M extends EntityModel<T>> exten
         // 1) mutacion: el mismo modelo otra vez con venas brillantes del color de la mutacion
         int color = ClienteMobs.color(e.getId());
         if (color != 0) {
-            float pulso = 0.65F + 0.35F * (float) Math.sin(age * 0.15F);
+            float pulso = 0.8F + 0.2F * (float) Math.sin(age * 0.15F);
             int a = (int) (pulso * 255) << 24;
             VertexConsumer vc = buf.getBuffer(RenderType.entityTranslucentEmissive(ClienteMobs.PATRON));
             modelo.renderToBuffer(ps, vc, luz, OverlayTexture.NO_OVERLAY, a | (color & 0xFFFFFF));
