@@ -106,12 +106,14 @@ public final class EventoManager {
         Bloqueos.actualizar(server);
         JsonObject info = EventoConfig.dia(dia);
         String titulo = info.has("titulo") ? info.get("titulo").getAsString() : "";
+        String sub = info.has("subtitulo") ? info.get("subtitulo").getAsString() : titulo;
+        String mensaje = info.has("mensaje") ? info.get("mensaje").getAsString() : "";
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            titulo(p, "§6§lDÍA " + dia, "§e" + titulo, 80);
-            p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 1F, 1F);
+            titulo(p, "§6§lDÍA " + dia, "§e" + sub, 100);
+            p.playNotifySound(dia == 1 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.RAID_HORN.value(), SoundSource.MASTER, 1F, 1F);
         }
-        server.getPlayerList().broadcastSystemMessage(Component.literal("§6§l━━ DÍA " + dia + " ━━ §e" + titulo
-                + "\n§7Empiezan las misiones globales, el PvP aleatorio y los cambios de dificultad. ¡Suerte!"), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal("§6§l━━ DÍA " + dia + " · " + titulo + " ━━"
+                + (mensaje.isEmpty() ? "" : "\n§f" + mensaje)), false);
         EventoSync.todos(server);
     }
 

@@ -181,9 +181,9 @@ public final class MenuConfig {
                 "minecraft:iron_sword", stacks(stack("minecraft:iron_ingot", 8)), false));
         m.add(newMission("esqueletos", "Huesos Rotos", "Mata 15 esqueletos", "kill", "minecraft:skeleton", 15,
                 "minecraft:bow", stacks(stack("minecraft:arrow", 32), stack("minecraft:bone_block", 4)), false));
-        m.add(newMission("minero", "Minero Experto", "Mina 3 menas de diamante", "mine", "#minecraft:diamond_ores", 3,
+        m.add(newMission("minero", "Minero Experto", "Mina 3 menas de diamante de pizarra profunda", "mine", "minecraft:deepslate_diamond_ore", 3,
                 "minecraft:diamond_pickaxe", stacks(stack("minecraft:emerald", 5)), false));
-        m.add(newMission("lenador", "Leñador", "Tala 64 troncos", "mine", "#minecraft:logs", 64,
+        m.add(newMission("lenador", "Leñador", "Tala 64 troncos de roble", "mine", "minecraft:oak_log", 64,
                 "minecraft:iron_axe", stacks(stack("minecraft:golden_apple", 1)), false));
         m.add(newMission("granjero", "Granjero", "Entrega 32 de trigo", "collect", "minecraft:wheat", 32,
                 "minecraft:wheat", stacks(stack("minecraft:bread", 16)), true));

@@ -20,7 +20,7 @@ import java.nio.file.Path;
 public final class EventoConfig {
     private EventoConfig() {}
 
-    static final int VERSION = 2;
+    static final int VERSION = 3;
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static JsonObject root = new JsonObject();
 
@@ -38,6 +38,7 @@ public final class EventoConfig {
             root = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
             if (!root.has("version") || root.get("version").getAsInt() < VERSION) {   // misiones globales mas dificiles
                 root.add("misiones_globales", defaults().getAsJsonArray("misiones_globales"));
+                root.add("dias", defaults().getAsJsonArray("dias"));
                 root.addProperty("version", VERSION);
                 Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
             }
@@ -112,8 +113,10 @@ public final class EventoConfig {
         return o;
     }
 
-    private static JsonObject diaInfo(int n, String titulo, String icono) {
+    private static JsonObject diaInfo(int n, String titulo, String icono, String subtitulo, String mensaje) {
         JsonObject o = new JsonObject();
+        o.addProperty("subtitulo", subtitulo);
+        o.addProperty("mensaje", mensaje);
         o.addProperty("dia", n);
         o.addProperty("titulo", titulo);
         o.addProperty("icono", icono);
@@ -136,13 +139,21 @@ public final class EventoConfig {
         r.addProperty("pvp_max_apagado", 40);
 
         JsonArray d = new JsonArray();
-        d.add(diaInfo(1, "El despertar", "minecraft:oak_log"));
-        d.add(diaInfo(2, "La forja", "minecraft:iron_pickaxe"));
-        d.add(diaInfo(3, "La armadura", "minecraft:diamond_chestplate"));
-        d.add(diaInfo(4, "Viaje a Venus", "desafionaves:nave_grande"));
-        d.add(diaInfo(5, "Las puertas del infierno", "minecraft:netherrack"));
-        d.add(diaInfo(6, "La caza de los oni", "minecraft:ender_eye"));
-        d.add(diaInfo(7, "El juicio final", "minecraft:netherite_sword"));
+        d.add(diaInfo(1, "El despertar", "minecraft:oak_log", "La aventura del Desafío Extremo ha comenzado",
+                "¡Bienvenidos al Desafío Extremo! Durante 7 días la antigua leyenda del fin del mundo pondrá a prueba a todos. "
+                        + "Cuida tus 3 vidas doradas, cumple las misiones y sobrevive. Que comience la aventura."));
+        d.add(diaInfo(2, "La forja", "minecraft:iron_pickaxe", "El hierro decidirá quién sobrevive",
+                "Las montañas rugen y los kami exigen acero. Quien no forje sus armas hoy, no verá el próximo amanecer."));
+        d.add(diaInfo(3, "La armadura", "minecraft:diamond_chestplate", "Los oni despiertan bajo tierra",
+                "Las profundidades tiemblan. Solo los guerreros con armadura resistirán lo que se avecina."));
+        d.add(diaInfo(4, "Viaje a Venus", "desafionaves:nave_grande", "Las estrellas se abren ante ustedes",
+                "Una puerta hacia el cielo se ha abierto. Venus espera a los valientes... y castiga a los descuidados."));
+        d.add(diaInfo(5, "Las puertas del infierno", "minecraft:netherrack", "El fuego del inframundo os llama",
+                "El Nether ha despertado. Las llamas devoran a los débiles; solo los más fuertes volverán."));
+        d.add(diaInfo(6, "La caza de los oni", "minecraft:ender_eye", "Los demonios caminan entre ustedes",
+                "Los oni ya no se esconden. Cazad o sed cazados: hoy no hay lugar seguro."));
+        d.add(diaInfo(7, "El juicio final", "minecraft:netherite_sword", "Solo una leyenda quedará en pie",
+                "Ha llegado el último día. Todo lo vivido os ha traído hasta aquí. Que la leyenda decida vuestro destino."));
         r.add("dias", d);
 
         JsonArray b = new JsonArray();
@@ -163,14 +174,14 @@ public final class EventoConfig {
         JsonArray g = new JsonArray();
         String D = "minecraft:";
         // ---- Dia 1
-        g.add(global(1, "Leñadores del alba", "mine", "#minecraft:logs", 96, D + "oak_log", st(D + "bread", 8)));
+        g.add(global(1, "Leñadores del alba", "mine", D + "oak_log", 96, D + "oak_log", st(D + "bread", 8)));
         g.add(global(1, "Primeras herramientas", "craft", D + "iron_pickaxe", 4, D + "iron_pickaxe", st(D + "iron_ingot", 3)));
         g.add(global(1, "Cazadores de zombis", "kill", D + "zombie", 15, D + "rotten_flesh", st(D + "cooked_beef", 6)));
         g.add(global(1, "Carbón para la noche", "mine", D + "coal_ore", 36, D + "coal", st(D + "torch", 32)));
         g.add(global(1, "Trigo para el pueblo", "collect", D + "wheat", 48, D + "wheat", st(D + "bread", 10)));
         g.add(global(1, "Huesos malditos", "kill", D + "skeleton", 18, D + "bone", st(D + "arrow", 24)));
         g.add(global(1, "Refugio de piedra", "mine", D + "stone", 192, D + "cobblestone", st(D + "iron_ingot", 4)));
-        g.add(global(1, "Lana del templo", "collect", "#minecraft:wool", 24, D + "white_wool", st(D + "white_bed", 1)));
+        g.add(global(1, "Lana del templo", "collect", D + "white_wool", 24, D + "white_wool", st(D + "white_bed", 1)));
         g.add(global(1, "Arañas en la oscuridad", "kill", D + "spider", 18, D + "string", st(D + "bow", 1)));
         g.add(global(1, "El primer horno", "craft", D + "blast_furnace", 4, D + "blast_furnace", st(D + "coal", 16)));
         // ---- Dia 2
@@ -185,14 +196,14 @@ public final class EventoConfig {
         g.add(global(2, "Zombis ahogados", "kill", D + "drowned", 12, D + "trident", st(D + "experience_bottle", 8)));
         g.add(global(2, "Pescadores de Kappa", "collect", D + "cod", 36, D + "cod", st(D + "fishing_rod", 1)));
         // ---- Dia 3
-        g.add(global(3, "Diamantes del Oni", "mine", "#minecraft:diamond_ores", 8, D + "diamond", st(D + "diamond", 2)));
+        g.add(global(3, "Diamantes del Oni", "mine", D + "deepslate_diamond_ore", 8, D + "diamond", st(D + "diamond", 2)));
         g.add(global(3, "Armadura del samurái", "craft", D + "diamond_chestplate", 2, D + "diamond_chestplate", st(D + "iron_helmet", 1)));
         g.add(global(3, "Endermen errantes", "kill", D + "enderman", 6, D + "ender_pearl", st(D + "ender_pearl", 2)));
-        g.add(global(3, "Lapislázuli místico", "mine", "#minecraft:lapis_ores", 24, D + "lapis_lazuli", st(D + "enchanting_table", 1)));
+        g.add(global(3, "Lapislázuli místico", "mine", D + "lapis_ore", 24, D + "lapis_lazuli", st(D + "enchanting_table", 1)));
         g.add(global(3, "Ofrenda de manzanas", "collect", D + "apple", 18, D + "apple", st(D + "golden_apple", 2)));
         g.add(global(3, "Asalto de saqueadores", "kill", D + "pillager", 6, D + "crossbow", st(D + "emerald", 6)));
         g.add(global(3, "Libros prohibidos", "craft", D + "bookshelf", 12, D + "bookshelf", st(D + "experience_bottle", 12)));
-        g.add(global(3, "Redstone del templo", "mine", "#minecraft:redstone_ores", 30, D + "redstone", st(D + "redstone_block", 2)));
+        g.add(global(3, "Redstone del templo", "mine", D + "redstone_ore", 30, D + "redstone", st(D + "redstone_block", 2)));
         g.add(global(3, "Cazadores de slimes", "kill", D + "slime", 18, D + "slime_ball", st(D + "lead", 2)));
         g.add(global(3, "Escaleras al cielo", "craft", D + "anvil", 4, D + "anvil", st(D + "iron_ingot", 6)));
         // ---- Dia 4 (Venus)
@@ -223,14 +234,14 @@ public final class EventoConfig {
         g.add(global(6, "Fortaleza de diamante", "craft", D + "diamond_leggings", 4, D + "diamond_leggings", st(D + "diamond_helmet", 1)));
         g.add(global(6, "Bloques de esmeralda", "collect", D + "emerald_block", 4, D + "emerald_block", st(D + "totem_of_undying", 1)));
         g.add(global(6, "Guardianes del mar", "kill", D + "guardian", 8, D + "prismarine_shard", st(D + "trident", 1)));
-        g.add(global(6, "Minería profunda", "mine", "#minecraft:diamond_ores", 16, D + "deepslate_diamond_ore", st(D + "diamond_block", 1)));
+        g.add(global(6, "Minería profunda", "mine", D + "deepslate_diamond_ore", 16, D + "deepslate_diamond_ore", st(D + "diamond_block", 1)));
         g.add(global(6, "Ravager furioso", "kill", D + "ravager", 4, D + "saddle", st(D + "totem_of_undying", 1)));
         g.add(global(6, "Manzanas doradas", "craft", D + "golden_apple", 8, D + "golden_apple", st(D + "enchanted_golden_apple", 1)));
         g.add(global(6, "Phantoms nocturnos", "kill", D + "phantom", 8, D + "phantom_membrane", st(D + "elytra", 1)));
         g.add(global(6, "Arsenal de flechas", "collect", D + "arrow", 256, D + "spectral_arrow", st(D + "spectral_arrow", 32)));
         // ---- Dia 7
         g.add(global(7, "El último refugio", "craft", D + "beacon", 1, D + "beacon", st(D + "netherite_scrap", 2)));
-        g.add(global(7, "Exterminio", "kill", "*", 150, D + "iron_sword", st(D + "diamond_block", 2)));
+        g.add(global(7, "Exterminio", "kill", D + "creeper", 40, D + "creeper_head", st(D + "diamond_block", 2)));
         g.add(global(7, "Corazón del Wither", "kill", D + "wither_skeleton", 16, D + "wither_skeleton_skull", st(D + "nether_star", 1)));
         g.add(global(7, "Tesoro final", "collect", D + "diamond", 32, D + "diamond", st(D + "enchanted_golden_apple", 2)));
         g.add(global(7, "Venusita legendaria", "collect", "desafionaves:venusita", 72, "desafionaves:bloque_venusita", st("desafionaves:espada_venusita", 1)));
