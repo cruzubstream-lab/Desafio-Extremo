@@ -163,7 +163,7 @@ public final class AutoTest {
         at(s, 30, () -> {
             if (mc.screen instanceof MissionsScreen ms) {
                 check(ms.debugMaxScroll() > 0, "La lista de misiones se puede desplazar (máx " + ms.debugMaxScroll() + ")");
-                ms.mouseScrolled(ms.width / 2.0, ms.height / 2.0, 0, -2);
+                ms.mouseScrolled(ms.width / 2.0, ms.height / 2.0, 0, -40);
             }
         });
         at(s, 2, () -> {
