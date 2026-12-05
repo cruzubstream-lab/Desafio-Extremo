@@ -506,17 +506,17 @@
       "dia": 5
     },
     {
-      "id": "dia6_escombros_antiguos",
-      "name": "Escombros antiguos",
-      "description": "Mina 4 escombros ancestrales",
+      "id": "dia6_cuarzo",
+      "name": "Cuarzo del Nether",
+      "description": "Mina 48 menas de cuarzo del Nether",
       "type": "mine",
-      "target": "minecraft:ancient_debris",
-      "amount": 4,
-      "icon": "minecraft:ancient_debris",
+      "target": "minecraft:nether_quartz_ore",
+      "amount": 48,
+      "icon": "minecraft:quartz",
       "rewards": [
         {
-          "item": "minecraft:netherite_scrap",
-          "count": 2
+          "item": "minecraft:diamond",
+          "count": 3
         }
       ],
       "commands": [],
@@ -578,13 +578,13 @@
       "dia": 6
     },
     {
-      "id": "dia7_lingote_legendario",
-      "name": "Lingote legendario",
-      "description": "Craftea un lingote de netherita",
+      "id": "dia7_manzanas_doradas",
+      "name": "Manzanas doradas",
+      "description": "Craftea 4 manzanas de oro",
       "type": "craft",
-      "target": "minecraft:netherite_ingot",
-      "amount": 1,
-      "icon": "minecraft:netherite_ingot",
+      "target": "minecraft:golden_apple",
+      "amount": 4,
+      "icon": "minecraft:golden_apple",
       "rewards": [
         {
           "item": "minecraft:totem_of_undying",
@@ -641,7 +641,7 @@
       "icon": "minecraft:diamond",
       "rewards": [
         {
-          "item": "minecraft:netherite_ingot",
+          "item": "minecraft:enchanted_golden_apple",
           "count": 1
         }
       ],
@@ -669,10 +669,11 @@
   ],
   "recipes": [],
   "misiones_por_dia_v1": true,
+  "misiones_por_dia_v2": true,
   "example_recipes_removed": true,
   "all_recipes_removed": true,
   "pvp_on": false,
-  "pvp_left": 2148,
+  "pvp_left": 1551,
   "lives_enabled": true,
   "missions_enabled": true,
   "pvp_auto": false,

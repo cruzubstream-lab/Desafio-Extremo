@@ -655,7 +655,7 @@
       "n": 69,
       "name": "Garras Afiladas V",
       "description": "Los monstruos hacen +75% de daño y tienen Fuerza III.",
-      "icon": "minecraft:netherite_sword",
+      "icon": "minecraft:diamond_sword",
       "effects": {
         "mob_damage": 0.75,
         "mob_effects": {

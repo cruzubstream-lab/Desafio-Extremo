@@ -1,6 +1,6 @@
 {
   "_ayuda": "Calendario de 7 días. Al activar un día (menú /calendario → Panel de staff) empiezan solas sus misiones globales, el PvP aleatorio y los 10 cambios de dificultad, calculado para sesiones de 'horas_sesion' horas. Misión global fallada = -1 corazón. Morir = recuperas los corazones pero pierdes 1 vida dorada (3 en total). Desbloqueos: tipo dimension/item, se abren solos al llegar a su 'dia' (99 = nunca).",
-  "version": 3,
+  "version": 4,
   "horas_sesion": 6,
   "vidas": 3,
   "globales_por_dia": 10,
@@ -56,7 +56,7 @@
       "mensaje": "Ha llegado el último día. Todo lo vivido os ha traído hasta aquí. Que la leyenda decida vuestro destino.",
       "dia": 7,
       "titulo": "El juicio final",
-      "icono": "minecraft:netherite_sword"
+      "icono": "minecraft:diamond_sword"
     }
   ],
   "desbloqueos": [
@@ -110,57 +110,93 @@
     },
     {
       "tipo": "item",
+      "id": "minecraft:ancient_debris",
+      "dia": 99,
+      "nombre": "Escombros ancestrales"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_scrap",
+      "dia": 99,
+      "nombre": "Fragmento de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_ingot",
+      "dia": 99,
+      "nombre": "Lingote de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_block",
+      "dia": 99,
+      "nombre": "Bloque de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_upgrade_smithing_template",
+      "dia": 99,
+      "nombre": "Plantilla de mejora de netherita"
+    },
+    {
+      "tipo": "item",
       "id": "minecraft:netherite_sword",
       "dia": 99,
-      "nombre": "netherite sword"
+      "nombre": "Espada de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_axe",
       "dia": 99,
-      "nombre": "netherite axe"
+      "nombre": "Hacha de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_pickaxe",
       "dia": 99,
-      "nombre": "netherite pickaxe"
+      "nombre": "Pico de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_shovel",
       "dia": 99,
-      "nombre": "netherite shovel"
+      "nombre": "Pala de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_hoe",
       "dia": 99,
-      "nombre": "netherite hoe"
+      "nombre": "Azada de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_helmet",
       "dia": 99,
-      "nombre": "netherite helmet"
+      "nombre": "Casco de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_chestplate",
       "dia": 99,
-      "nombre": "netherite chestplate"
+      "nombre": "Pechera de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_leggings",
       "dia": 99,
-      "nombre": "netherite leggings"
+      "nombre": "Grebas de netherita"
     },
     {
       "tipo": "item",
       "id": "minecraft:netherite_boots",
       "dia": 99,
-      "nombre": "netherite boots"
+      "nombre": "Botas de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:lodestone",
+      "dia": 99,
+      "nombre": "Magnetita"
     }
   ],
   "misiones_globales": [
@@ -1196,8 +1232,8 @@
       "corazon": true,
       "rewards": [
         {
-          "item": "minecraft:netherite_scrap",
-          "count": 2
+          "item": "minecraft:diamond",
+          "count": 4
         }
       ]
     },
@@ -1349,7 +1385,7 @@
       "corazon": true,
       "rewards": [
         {
-          "item": "minecraft:netherite_ingot",
+          "item": "minecraft:enchanted_golden_apple",
           "count": 1
         }
       ]
