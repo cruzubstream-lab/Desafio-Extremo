@@ -23,7 +23,7 @@ public final class DifficultyConfig {
     private DifficultyConfig() {}
 
     /** Sube este numero cuando cambien los cambios por defecto: las configs viejas se regeneran. */
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
     public static int minMinutes = 20;
@@ -99,6 +99,7 @@ public final class DifficultyConfig {
             Object val = kv[i + 1];
             if (val instanceof Boolean b) eff.addProperty(key, b);
             else if (val instanceof Number num) eff.addProperty(key, num);
+            else if (key.equals("mutacion")) eff.addProperty(key, (String) val);
             else if (val instanceof String s) { // efecto de pocion "minecraft:weakness:0"
                 int idx = s.lastIndexOf(':');
                 JsonObject map = eff.has(key) ? eff.getAsJsonObject(key) : new JsonObject();
@@ -132,11 +133,11 @@ public final class DifficultyConfig {
 
         JsonArray c = new JsonArray();
         // ---- Día 1
-        c.add(ch("Despertar de los Oni", "Los monstruos tienen +50% de vida.", "minecraft:zombie_head", "mob_health", 0.5));
+        c.add(ch("Despertar de los Oni", "Los monstruos tienen +50% de vida. Los zombis se transforman en Zombis Abisales (te ahogan 10 s) y las momias en Momias de Ceniza.", "minecraft:zombie_head", "mob_health", 0.5, "mutacion", "zombie,husk"));
         c.add(ch("Garras Afiladas", "Los monstruos hacen +40% de daño.", "minecraft:iron_sword", "mob_damage", 0.4));
         c.add(ch("Piel de Papel", "Recibes +25% de daño de todo.", "minecraft:paper", "player_damage", 0.25));
         c.add(ch("Caída Mortal", "El daño por caída se multiplica x2.5.", "minecraft:feather", "fall_damage", 1.5));
-        c.add(ch("Veneno de Tsuchigumo", "Las arañas te envenenan y son más rápidas.", "minecraft:spider_eye", "spider_poison", true, "mob_speed", 0.05));
+        c.add(ch("Veneno de Tsuchigumo", "Las arañas te envenenan y son más rápidas. Las arañas se transforman en Tsuchigumo (veneno fuerte y ceguera).", "minecraft:spider_eye", "spider_poison", true, "mob_speed", 0.05, "mutacion", "spider"));
         c.add(ch("Hambre del Gaki", "Pierdes hambre mucho más rápido.", "minecraft:rotten_flesh", "hunger_drain", 0.03));
         c.add(ch("Pasos Veloces", "Los monstruos son +15% más rápidos.", "minecraft:sugar", "mob_speed", 0.15));
         c.add(ch("Corazón Roto", "Pierdes 1 corazón máximo.", "minecraft:red_dye", "player_hearts", -1));
@@ -144,34 +145,34 @@ public final class DifficultyConfig {
         c.add(ch("Herramientas Frágiles", "Tus herramientas se gastan el triple.", "minecraft:wooden_pickaxe", "tool_wear", 2));
         // ---- Día 2
         c.add(ch("Horda Creciente", "30% de probabilidad de que un monstruo aparezca acompañado.", "minecraft:zombie_spawn_egg", "extra_spawn", 0.3));
-        c.add(ch("Mordida Hambrienta", "Los zombis te dan hambre y te prenden fuego.", "minecraft:rotten_flesh", "zombie_hunger", true, "mob_fire", true));
+        c.add(ch("Mordida Hambrienta", "Los zombis te dan hambre y te prenden fuego. Los ahogados se vuelven Kappa (te ahogan) y los aldeanos zombi se vuelven Aldeanos Malditos.", "minecraft:rotten_flesh", "zombie_hunger", true, "mob_fire", true, "mutacion", "drowned,zombie_villager"));
         c.add(ch("Armadura Oxidada", "Tu armadura protege 20% menos.", "minecraft:chainmail_chestplate", "armor", -0.2));
         c.add(ch("Comida Maldita", "25% de probabilidad de que la comida te envenene.", "minecraft:poisonous_potato", "food_poison", 0.25));
         c.add(ch("Fuerza Yōkai", "Los monstruos tienen Fuerza I.", "minecraft:blaze_powder", "mob_effects", "minecraft:strength:0"));
         c.add(ch("Vientos Huracanados", "Recibes +75% de empuje.", "minecraft:wind_charge", "knockback", 0.75));
-        c.add(ch("Sangre Fría", "Los monstruos tienen +50% de vida.", "minecraft:skeleton_skull", "mob_health", 0.5));
+        c.add(ch("Sangre Fría", "Los monstruos tienen +50% de vida. Los esqueletos se transforman en Esqueletos Glaciales (te congelan).", "minecraft:skeleton_skull", "mob_health", 0.5, "mutacion", "skeleton,stray"));
         c.add(ch("Minas Malditas", "30% de probabilidad de que una mena no suelte nada.", "minecraft:iron_ore", "ore_loss", 0.3));
         c.add(ch("Flechas Marchitas", "Las flechas de esqueleto causan Wither.", "minecraft:tipped_arrow", "skeleton_wither", true, "mob_damage", 0.15));
         c.add(ch("Corazón Roto II", "Pierdes otro corazón máximo.", "minecraft:red_dye", "player_hearts", -1));
         // ---- Día 3
         c.add(ch("Sin Descanso", "Ya no puedes dormir.", "minecraft:red_bed", "no_sleep", true));
         c.add(ch("Llamas del Infierno", "El fuego y la lava hacen el triple de daño.", "minecraft:lava_bucket", "fire_damage", 2.0));
-        c.add(ch("Monstruos Ignífugos", "Los monstruos ya no mueren con el sol.", "minecraft:magma_cream", "mobs_fireproof", true));
+        c.add(ch("Monstruos Ignífugos", "Los monstruos ya no mueren con el sol. Los blazes se vuelven Blazes Solares y los cubos de magma, Magma Fundido.", "minecraft:magma_cream", "mobs_fireproof", true, "mutacion", "blaze,magma_cube"));
         c.add(ch("Garras Afiladas II", "Los monstruos hacen +40% de daño.", "minecraft:iron_sword", "mob_damage", 0.4));
         c.add(ch("Agua Ácida", "El agua te quema: 1 corazón cada 2 segundos.", "minecraft:water_bucket", "water_damage", 2.0));
         c.add(ch("Debilidad del Alma", "Tienes Debilidad I permanente.", "minecraft:fermented_spider_eye", "player_effects", "minecraft:weakness:0"));
         c.add(ch("Sabiduría Perdida", "Ganas 50% menos experiencia.", "minecraft:experience_bottle", "xp", -0.5));
         c.add(ch("Horda Creciente II", "+30% de probabilidad de monstruos acompañados.", "minecraft:zombie_spawn_egg", "extra_spawn", 0.3));
-        c.add(ch("Tormenta de Raijin", "Caen rayos cerca de ti al azar.", "minecraft:lightning_rod", "lightning", 0.1));
+        c.add(ch("Tormenta de Raijin", "Caen rayos cerca de ti al azar. Los creepers se vuelven Radiactivos (nube tóxica al explotar).", "minecraft:lightning_rod", "lightning", 0.1, "mutacion", "creeper"));
         c.add(ch("Piel de Papel II", "Recibes +25% de daño de todo.", "minecraft:paper", "player_damage", 0.25));
         // ---- Día 4
         c.add(ch("Velocidad Kitsune", "Los monstruos son +20% más rápidos.", "minecraft:rabbit_foot", "mob_speed", 0.2));
         c.add(ch("Golpes Ardientes", "Los monstruos te prenden fuego y te hacen +20% de daño.", "minecraft:fire_charge", "mob_fire", true, "mob_damage", 0.2));
-        c.add(ch("Maldición del Tengu", "Al azar sufres ceguera, náusea, oscuridad o lentitud.", "minecraft:black_dye", "curse", 0.25));
+        c.add(ch("Maldición del Tengu", "Al azar sufres ceguera, náusea, oscuridad o lentitud. Los endermen se vuelven del Vacío (te teletransportan) y los phantoms, Pesadillas.", "minecraft:black_dye", "curse", 0.25, "mutacion", "enderman,phantom"));
         c.add(ch("Corazón Roto III", "Pierdes otro corazón máximo.", "minecraft:red_dye", "player_hearts", -1));
         c.add(ch("Fatiga del Minero", "Tienes Fatiga de minería I permanente.", "minecraft:stone_pickaxe", "player_effects", "minecraft:mining_fatigue:0"));
         c.add(ch("Tierra Maldita", "20% de probabilidad de que un bloque no suelte nada.", "minecraft:dirt", "drop_loss", 0.2));
-        c.add(ch("Resistencia Yōkai", "Los monstruos tienen Resistencia I.", "minecraft:shield", "mob_effects", "minecraft:resistance:0"));
+        c.add(ch("Resistencia Yōkai", "Los monstruos tienen Resistencia I. Los saqueadores se vuelven Ronin Malditos y los vindicadores, Verdugos Oni.", "minecraft:shield", "mob_effects", "minecraft:resistance:0", "mutacion", "pillager,vindicator"));
         c.add(ch("Hambre del Gaki II", "El hambre te consume todavía más rápido.", "minecraft:rotten_flesh", "hunger_drain", 0.03));
         c.add(ch("Sangre Fría II", "Los monstruos tienen +60% de vida.", "minecraft:skeleton_skull", "mob_health", 0.6));
         c.add(ch("Sin Regeneración", "Ya no regeneras vida con la comida.", "minecraft:golden_apple", "no_regen", true));
@@ -181,14 +182,14 @@ public final class DifficultyConfig {
         c.add(ch("Armadura Oxidada II", "Tu armadura protege otro 20% menos.", "minecraft:chainmail_chestplate", "armor", -0.2));
         c.add(ch("Horda Creciente III", "+30% de probabilidad de monstruos acompañados.", "minecraft:zombie_spawn_egg", "extra_spawn", 0.3));
         c.add(ch("Caída Mortal II", "El daño por caída aumenta todavía más.", "minecraft:feather", "fall_damage", 1.5));
-        c.add(ch("Comida Maldita II", "+30% de probabilidad de comida envenenada.", "minecraft:poisonous_potato", "food_poison", 0.3));
-        c.add(ch("Ojos del Oni", "Los monstruos te ven desde lejísimos y son más rápidos.", "minecraft:ender_eye", "mob_follow", 1.0, "mob_speed", 0.1));
+        c.add(ch("Comida Maldita II", "+30% de probabilidad de comida envenenada. Los slimes se vuelven Corrosivos (dañan tu armadura).", "minecraft:poisonous_potato", "food_poison", 0.3, "mutacion", "slime"));
+        c.add(ch("Ojos del Oni", "Los monstruos te ven desde lejísimos y son más rápidos. Las arañas de cueva se vuelven Sombrías y las brujas, Yamauba (te hacen flotar).", "minecraft:ender_eye", "mob_follow", 1.0, "mob_speed", 0.1, "mutacion", "cave_spider,witch"));
         c.add(ch("Piel de Papel III", "Recibes +30% de daño de todo.", "minecraft:paper", "player_damage", 0.3));
         c.add(ch("Tormenta de Raijin II", "Caen muchos más rayos.", "minecraft:lightning_rod", "lightning", 0.15));
         c.add(ch("Corazón Roto IV", "Pierdes 2 corazones máximos.", "minecraft:red_dye", "player_hearts", -2));
         // ---- Día 6
         c.add(ch("Sol Maldito", "El sol te quema si no llevas casco.", "minecraft:sunflower", "sun_burn", true));
-        c.add(ch("Fuerza Yōkai II", "Los monstruos tienen Fuerza II.", "minecraft:blaze_powder", "mob_effects", "minecraft:strength:1"));
+        c.add(ch("Fuerza Yōkai II", "Los monstruos tienen Fuerza II. Los piglins se transforman en Oni Infernales (te prenden fuego).", "minecraft:blaze_powder", "mob_effects", "minecraft:strength:1", "mutacion", "piglin,zombified_piglin,piglin_brute"));
         c.add(ch("Lentitud del Espíritu", "Tienes Lentitud I permanente.", "minecraft:cobweb", "player_effects", "minecraft:slowness:0"));
         c.add(ch("Sangre Fría III", "Los monstruos tienen +75% de vida.", "minecraft:skeleton_skull", "mob_health", 0.75));
         c.add(ch("Minas Malditas II", "+35% de probabilidad de menas vacías.", "minecraft:iron_ore", "ore_loss", 0.35));

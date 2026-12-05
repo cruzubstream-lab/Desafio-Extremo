@@ -308,6 +308,7 @@ public final class DifficultyManager {
         if (fx.mobsFireproof) {
             mob.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 0, false, false));
         }
+        com.hyrostudio.hyromenus.mobs.Mutaciones.aplicar(mob, fx.mutaciones, fresh);
     }
 
     @SubscribeEvent

@@ -16,6 +16,8 @@ public class Effects {
     public boolean noRegen, noSleep, sunBurn, mobsFireproof, eternalNight, spiderPoison, zombieHunger, skeletonWither, mobFire;
     public final Map<String, Integer> playerEffects = new HashMap<>();
     public final Map<String, Integer> mobEffects = new HashMap<>();
+    /** Tipos de mob transformados (mutaciones), p. ej. "minecraft:zombie". */
+    public final java.util.Set<String> mutaciones = new java.util.HashSet<>();
 
     public static Effects compute(Iterable<Integer> active) {
         Effects e = new Effects();
@@ -40,6 +42,13 @@ public class Effects {
             }
             if (!v.isJsonPrimitive()) continue;
             JsonPrimitive prim = v.getAsJsonPrimitive();
+            if (k.equals("mutacion") && prim.isString()) {
+                for (String m : prim.getAsString().split(",")) {
+                    String t = m.trim();
+                    if (!t.isEmpty()) mutaciones.add(t.contains(":") ? t : "minecraft:" + t);
+                }
+                continue;
+            }
             if (prim.isBoolean()) {
                 boolean b = prim.getAsBoolean();
                 switch (k) {

@@ -18,6 +18,8 @@ public final class Network {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(SyncPayload.TYPE, SyncPayload.STREAM_CODEC, Network::onSync);
         registrar.playToClient(EventoPayload.TYPE, EventoPayload.STREAM_CODEC, Network::onEvento);
+        registrar.playToClient(MutacionPayload.TYPE, MutacionPayload.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.hyrostudio.hyromenus.client.navidad.ClienteMobs.mutacion(p.id(), p.color())));
         registrar.playToServer(ActionPayload.TYPE, ActionPayload.STREAM_CODEC, Network::onAction);
         registrar.playToClient(LivesPayload.TYPE, LivesPayload.STREAM_CODEC, Network::onLives);
         registrar.playToClient(PvpPayload.TYPE, PvpPayload.STREAM_CODEC, Network::onPvp);

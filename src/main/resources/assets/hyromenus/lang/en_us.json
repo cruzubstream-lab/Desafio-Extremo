@@ -1,5 +1,6 @@
 {
   "key.categories.hyromenus": "HyroMenus",
   "key.hyromenus.open": "Open menu (Missions, Changes, Recipes)",
-  "item.hyromenus.corazon_hardcore": "Hardcore Heart"
+  "item.hyromenus.corazon_hardcore": "Hardcore Heart",
+  "effect.hyromenus.ahogo": "Drowning"
 }

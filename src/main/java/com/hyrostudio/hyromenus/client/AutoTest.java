@@ -350,6 +350,47 @@ public final class AutoTest {
             check(!ClientEvento.bool("pvp"), "PvP desactivado");
             shot(mc, "e09_pvp_off");
         });
+        // ---- gorros de Navidad en todos los mobs y mutaciones
+        at(s, 10, () -> {
+            mc.setScreen(null);
+            cmd(mc, "evento desactivar");
+            cmd(mc, "time set 6000");
+            cmd(mc, "weather clear");
+            cmd(mc, "kill @e[type=!player]");
+            cmd(mc, "tp @s ~ ~ ~ 180 12");
+        });
+        at(s, 20, () -> {
+            String[] mobs = {"zombie", "skeleton", "creeper", "spider", "villager", "cow", "pig", "slime", "witch", "enderman"};
+            for (int i = 0; i < mobs.length; i++) {
+                int x = (i % 5) * 2 - 4, z = 5 + (i / 5) * 3;
+                cmd(mc, "summon minecraft:" + mobs[i] + " ^" + x + " ^ ^" + z + " {NoAI:1b,PersistenceRequired:1b" + (mobs[i].equals("slime") ? ",Size:1" : "") + "}");
+            }
+        });
+        at(s, 60, () -> shot(mc, "n01_gorros_navidad"));
+        at(s, 10, () -> {
+            cmd(mc, "kill @e[type=!player]");
+            cmd(mc, "cambios activar 1");
+        });
+        at(s, 40, () -> {
+            mc.setScreen(null);
+            cmd(mc, "summon minecraft:zombie ^-1 ^ ^4 {NoAI:1b,PersistenceRequired:1b}");
+            cmd(mc, "summon minecraft:husk ^1.5 ^ ^4 {NoAI:1b,PersistenceRequired:1b}");
+        });
+        at(s, 40, () -> {
+            boolean mutado = false;
+            for (var e : mc.level.entitiesForRendering()) {
+                if (e instanceof net.minecraft.world.entity.monster.Zombie && com.hyrostudio.hyromenus.client.navidad.ClienteMobs.color(e.getId()) != 0) mutado = true;
+            }
+            check(mutado, "El zombi se transformó en Zombi Abisal");
+            shot(mc, "n02_zombi_abisal");
+            cmd(mc, "effect give @s hyromenus:ahogo 10");
+        });
+        at(s, 60, () -> {
+            check(mc.player.getAirSupply() < mc.player.getMaxAirSupply(), "Ahogo: se queda sin aire fuera del agua (aire " + mc.player.getAirSupply() + ")");
+            shot(mc, "n03_ahogo");
+            cmd(mc, "effect clear @s");
+            cmd(mc, "kill @e[type=!player]");
+        });
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");
