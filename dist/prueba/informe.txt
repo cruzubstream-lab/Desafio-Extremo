@@ -1,4 +1,4 @@
-RESULTADO: 3 FALLO(S)
+RESULTADO: TODO BIEN
 OK     Captura 01_naves_en_la_plataforma
 OK     Captura 02_naves_de_lado
 OK     La nave grande existe
@@ -18,8 +18,15 @@ OK     Captura 10_llegando_a_venus
 OK     Entró en Venus
 OK     Captura 11_entrada_atmosferica
 OK     Aterrizó en Venus
-FALLO  La cámara volvió a primera persona
+OK     La cámara volvió a primera persona
 OK     Captura 12_nave_en_venus
 OK     Captura 13_paisaje_de_venus
-FALLO  Se volvió a subir en Venus
-FALLO  Tiempo agotado esperando: regreso espacio
+OK     Captura 13b_mobs_y_lluvia_acida
+OK     Captura 13c_ruina_venusiana
+OK     Captura 13d_nave_estrellada
+OK     Se volvió a subir en Venus
+OK     Captura 14_regresando_a_la_tierra
+OK     Volvió a la Tierra
+OK     Combustible al volver: 50% (es 50)
+OK     Aterrizó en su plataforma
+OK     Captura 15_de_vuelta_en_la_tierra
