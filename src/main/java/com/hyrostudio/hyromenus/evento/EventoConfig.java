@@ -20,18 +20,17 @@ import java.nio.file.Path;
 public final class EventoConfig {
     private EventoConfig() {}
 
-    static final int VERSION = 4;
+    static final int VERSION = 5;
 
-    /** Todo lo de netherita queda bloqueado (dia 99 = nunca). */
+    /** Armas, armaduras y herramientas de netherita bloqueadas (dia 99 = nunca). Los lingotes si se pueden usar para otras cosas. */
+    static final String[] LIBRES = {"ancient_debris", "netherite_scrap", "netherite_ingot", "netherite_block",
+            "netherite_upgrade_smithing_template", "lodestone"};
     static final String[][] NETHERITA = {
-            {"ancient_debris", "Escombros ancestrales"}, {"netherite_scrap", "Fragmento de netherita"},
-            {"netherite_ingot", "Lingote de netherita"}, {"netherite_block", "Bloque de netherita"},
-            {"netherite_upgrade_smithing_template", "Plantilla de mejora de netherita"},
             {"netherite_sword", "Espada de netherita"}, {"netherite_axe", "Hacha de netherita"},
             {"netherite_pickaxe", "Pico de netherita"}, {"netherite_shovel", "Pala de netherita"},
             {"netherite_hoe", "Azada de netherita"}, {"netherite_helmet", "Casco de netherita"},
             {"netherite_chestplate", "Pechera de netherita"}, {"netherite_leggings", "Grebas de netherita"},
-            {"netherite_boots", "Botas de netherita"}, {"lodestone", "Magnetita"}};
+            {"netherite_boots", "Botas de netherita"}};
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static JsonObject root = new JsonObject();
 
@@ -53,6 +52,10 @@ public final class EventoConfig {
                 JsonArray bl = root.has("desbloqueos") ? root.getAsJsonArray("desbloqueos") : new JsonArray();
                 java.util.Set<String> ya = new java.util.HashSet<>();
                 for (var e : bl) ya.add(e.getAsJsonObject().get("id").getAsString());
+                for (int i = bl.size() - 1; i >= 0; i--) {
+                    String id = bl.get(i).getAsJsonObject().get("id").getAsString();
+                    for (String l : LIBRES) if (id.equals("minecraft:" + l)) bl.remove(i);
+                }
                 for (String[] n : NETHERITA) if (!ya.contains("minecraft:" + n[0])) bl.add(desb("item", "minecraft:" + n[0], 99, n[1]));
                 root.add("desbloqueos", bl);
                 root.addProperty("version", VERSION);

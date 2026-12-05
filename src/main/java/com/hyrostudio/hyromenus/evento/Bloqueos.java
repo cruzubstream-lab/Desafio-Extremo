@@ -158,7 +158,7 @@ public final class Bloqueos {
                 if (permanente(inv.items.get(i))) { inv.items.set(i, ItemStack.EMPTY); quitado = true; }
             }
             if (permanente(inv.offhand.get(0))) { inv.offhand.set(0, ItemStack.EMPTY); quitado = true; }
-            if (quitado) p.displayClientMessage(Component.literal("§cLa netherita y los objetos bloqueados no se pueden tener."), true);
+            if (quitado) p.displayClientMessage(Component.literal("§cLas armas, armaduras y herramientas de netherita están prohibidas."), true);
         }
         // armadura bloqueada: se quita
         if (p.tickCount % 20 == 0) {

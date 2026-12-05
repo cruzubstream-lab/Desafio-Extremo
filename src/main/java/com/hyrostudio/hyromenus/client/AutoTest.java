@@ -399,12 +399,14 @@ public final class AutoTest {
             cmd(mc, "give @s minecraft:ancient_debris 2");
         });
         at(s, 60, () -> {
-            boolean hay = false;
+            boolean espada = false, lingote = false, escombro = false;
             for (var st : mc.player.getInventory().items) {
-                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getPath().contains("netherite")
-                        || st.is(net.minecraft.world.item.Items.ANCIENT_DEBRIS)) hay = true;
+                if (st.is(net.minecraft.world.item.Items.NETHERITE_SWORD)) espada = true;
+                if (st.is(net.minecraft.world.item.Items.NETHERITE_INGOT)) lingote = true;
+                if (st.is(net.minecraft.world.item.Items.ANCIENT_DEBRIS)) escombro = true;
             }
-            check(!hay, "La netherita no se puede tener (se quita del inventario)");
+            check(!espada, "Armas/armaduras/herramientas de netherita prohibidas (la espada se quita)");
+            check(lingote && escombro, "Lingotes y escombros de netherita SÍ se pueden tener");
             shot(mc, "x01_netherita_bloqueada");
         });
         // ---- misiones diarias por dia y mision fijada en pantalla
