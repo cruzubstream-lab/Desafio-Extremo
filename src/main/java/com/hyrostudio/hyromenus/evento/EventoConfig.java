@@ -20,6 +20,7 @@ import java.nio.file.Path;
 public final class EventoConfig {
     private EventoConfig() {}
 
+    static final int VERSION = 2;
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static JsonObject root = new JsonObject();
 
@@ -35,6 +36,11 @@ public final class EventoConfig {
                 Files.writeString(f, GSON.toJson(defaults()), StandardCharsets.UTF_8);
             }
             root = JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
+            if (!root.has("version") || root.get("version").getAsInt() < VERSION) {   // misiones globales mas dificiles
+                root.add("misiones_globales", defaults().getAsJsonArray("misiones_globales"));
+                root.addProperty("version", VERSION);
+                Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
+            }
             return globales().size() + " misiones globales y " + desbloqueos().size() + " desbloqueos cargados.";
         } catch (Exception e) {
             HyroMenus.LOGGER.error("[Evento] error en hyromenus-evento.json", e);
@@ -89,7 +95,7 @@ public final class EventoConfig {
         o.addProperty("amount", cantidad);
         o.addProperty("icon", icono);
         o.addProperty("dia", dia);
-        o.addProperty("minutos", 20);
+        o.addProperty("minutos", 15);
         o.addProperty("corazon", true);
         JsonArray r = new JsonArray();
         for (JsonObject p : premios) r.add(p);
@@ -120,6 +126,7 @@ public final class EventoConfig {
                 + "globales, el PvP aleatorio y los 10 cambios de dificultad, calculado para sesiones de 'horas_sesion' horas. "
                 + "Misión global fallada = -1 corazón. Morir = recuperas los corazones pero pierdes 1 vida dorada (3 en total). "
                 + "Desbloqueos: tipo dimension/item, se abren solos al llegar a su 'dia' (99 = nunca).");
+        r.addProperty("version", VERSION);
         r.addProperty("horas_sesion", 6);
         r.addProperty("vidas", 3);
         r.addProperty("globales_por_dia", 10);
@@ -156,82 +163,82 @@ public final class EventoConfig {
         JsonArray g = new JsonArray();
         String D = "minecraft:";
         // ---- Dia 1
-        g.add(global(1, "Leñadores del alba", "mine", "#minecraft:logs", 32, D + "oak_log", st(D + "bread", 8)));
-        g.add(global(1, "Primeras herramientas", "craft", D + "stone_pickaxe", 1, D + "stone_pickaxe", st(D + "iron_ingot", 3)));
-        g.add(global(1, "Cazadores de zombis", "kill", D + "zombie", 5, D + "rotten_flesh", st(D + "cooked_beef", 6)));
-        g.add(global(1, "Carbón para la noche", "mine", D + "coal_ore", 12, D + "coal", st(D + "torch", 32)));
-        g.add(global(1, "Trigo para el pueblo", "collect", D + "wheat", 16, D + "wheat", st(D + "bread", 10)));
-        g.add(global(1, "Huesos malditos", "kill", D + "skeleton", 6, D + "bone", st(D + "arrow", 24)));
-        g.add(global(1, "Refugio de piedra", "mine", D + "stone", 64, D + "cobblestone", st(D + "iron_ingot", 4)));
-        g.add(global(1, "Lana del templo", "collect", "#minecraft:wool", 8, D + "white_wool", st(D + "white_bed", 1)));
-        g.add(global(1, "Arañas en la oscuridad", "kill", D + "spider", 6, D + "string", st(D + "bow", 1)));
-        g.add(global(1, "El primer horno", "craft", D + "furnace", 2, D + "furnace", st(D + "coal", 16)));
+        g.add(global(1, "Leñadores del alba", "mine", "#minecraft:logs", 96, D + "oak_log", st(D + "bread", 8)));
+        g.add(global(1, "Primeras herramientas", "craft", D + "iron_pickaxe", 4, D + "iron_pickaxe", st(D + "iron_ingot", 3)));
+        g.add(global(1, "Cazadores de zombis", "kill", D + "zombie", 15, D + "rotten_flesh", st(D + "cooked_beef", 6)));
+        g.add(global(1, "Carbón para la noche", "mine", D + "coal_ore", 36, D + "coal", st(D + "torch", 32)));
+        g.add(global(1, "Trigo para el pueblo", "collect", D + "wheat", 48, D + "wheat", st(D + "bread", 10)));
+        g.add(global(1, "Huesos malditos", "kill", D + "skeleton", 18, D + "bone", st(D + "arrow", 24)));
+        g.add(global(1, "Refugio de piedra", "mine", D + "stone", 192, D + "cobblestone", st(D + "iron_ingot", 4)));
+        g.add(global(1, "Lana del templo", "collect", "#minecraft:wool", 24, D + "white_wool", st(D + "white_bed", 1)));
+        g.add(global(1, "Arañas en la oscuridad", "kill", D + "spider", 18, D + "string", st(D + "bow", 1)));
+        g.add(global(1, "El primer horno", "craft", D + "blast_furnace", 4, D + "blast_furnace", st(D + "coal", 16)));
         // ---- Dia 2
-        g.add(global(2, "Hierro del dragón", "mine", D + "iron_ore", 16, D + "raw_iron", st(D + "iron_ingot", 8)));
-        g.add(global(2, "Escudos de guerra", "craft", D + "shield", 2, D + "shield", st(D + "golden_apple", 1)));
-        g.add(global(2, "Creepers silenciosos", "kill", D + "creeper", 5, D + "gunpowder", st(D + "tnt", 2)));
-        g.add(global(2, "Cuero de los antiguos", "collect", D + "leather", 10, D + "leather", st(D + "saddle", 1)));
-        g.add(global(2, "Mineros del cobre", "mine", D + "copper_ore", 20, D + "raw_copper", st(D + "lantern", 4)));
-        g.add(global(2, "Brujas del pantano", "kill", D + "witch", 2, D + "glass_bottle", st(D + "potion", 2)));
-        g.add(global(2, "Flechas sagradas", "craft", D + "arrow", 64, D + "arrow", st(D + "crossbow", 1)));
-        g.add(global(2, "Oro de los kami", "mine", D + "gold_ore", 10, D + "raw_gold", st(D + "golden_carrot", 8)));
-        g.add(global(2, "Zombis ahogados", "kill", D + "drowned", 4, D + "trident", st(D + "experience_bottle", 8)));
-        g.add(global(2, "Pescadores de Kappa", "collect", D + "cod", 12, D + "cod", st(D + "fishing_rod", 1)));
+        g.add(global(2, "Hierro del dragón", "mine", D + "iron_ore", 48, D + "raw_iron", st(D + "iron_ingot", 8)));
+        g.add(global(2, "Escudos de guerra", "craft", D + "shield", 6, D + "shield", st(D + "golden_apple", 1)));
+        g.add(global(2, "Creepers silenciosos", "kill", D + "creeper", 15, D + "gunpowder", st(D + "tnt", 2)));
+        g.add(global(2, "Cuero de los antiguos", "collect", D + "leather", 30, D + "leather", st(D + "saddle", 1)));
+        g.add(global(2, "Mineros del cobre", "mine", D + "copper_ore", 60, D + "raw_copper", st(D + "lantern", 4)));
+        g.add(global(2, "Brujas del pantano", "kill", D + "witch", 4, D + "glass_bottle", st(D + "potion", 2)));
+        g.add(global(2, "Flechas sagradas", "craft", D + "arrow", 192, D + "arrow", st(D + "crossbow", 1)));
+        g.add(global(2, "Oro de los kami", "mine", D + "gold_ore", 30, D + "raw_gold", st(D + "golden_carrot", 8)));
+        g.add(global(2, "Zombis ahogados", "kill", D + "drowned", 12, D + "trident", st(D + "experience_bottle", 8)));
+        g.add(global(2, "Pescadores de Kappa", "collect", D + "cod", 36, D + "cod", st(D + "fishing_rod", 1)));
         // ---- Dia 3
-        g.add(global(3, "Diamantes del Oni", "mine", "#minecraft:diamond_ores", 4, D + "diamond", st(D + "diamond", 2)));
-        g.add(global(3, "Armadura del samurái", "craft", D + "iron_chestplate", 1, D + "iron_chestplate", st(D + "iron_helmet", 1)));
-        g.add(global(3, "Endermen errantes", "kill", D + "enderman", 3, D + "ender_pearl", st(D + "ender_pearl", 2)));
-        g.add(global(3, "Lapislázuli místico", "mine", "#minecraft:lapis_ores", 8, D + "lapis_lazuli", st(D + "enchanting_table", 1)));
-        g.add(global(3, "Ofrenda de manzanas", "collect", D + "apple", 6, D + "apple", st(D + "golden_apple", 2)));
-        g.add(global(3, "Asalto de saqueadores", "kill", D + "pillager", 3, D + "crossbow", st(D + "emerald", 6)));
-        g.add(global(3, "Libros prohibidos", "craft", D + "bookshelf", 4, D + "bookshelf", st(D + "experience_bottle", 12)));
-        g.add(global(3, "Redstone del templo", "mine", "#minecraft:redstone_ores", 10, D + "redstone", st(D + "redstone_block", 2)));
-        g.add(global(3, "Cazadores de slimes", "kill", D + "slime", 6, D + "slime_ball", st(D + "lead", 2)));
-        g.add(global(3, "Escaleras al cielo", "craft", D + "ladder", 32, D + "ladder", st(D + "iron_ingot", 6)));
+        g.add(global(3, "Diamantes del Oni", "mine", "#minecraft:diamond_ores", 8, D + "diamond", st(D + "diamond", 2)));
+        g.add(global(3, "Armadura del samurái", "craft", D + "diamond_chestplate", 2, D + "diamond_chestplate", st(D + "iron_helmet", 1)));
+        g.add(global(3, "Endermen errantes", "kill", D + "enderman", 6, D + "ender_pearl", st(D + "ender_pearl", 2)));
+        g.add(global(3, "Lapislázuli místico", "mine", "#minecraft:lapis_ores", 24, D + "lapis_lazuli", st(D + "enchanting_table", 1)));
+        g.add(global(3, "Ofrenda de manzanas", "collect", D + "apple", 18, D + "apple", st(D + "golden_apple", 2)));
+        g.add(global(3, "Asalto de saqueadores", "kill", D + "pillager", 6, D + "crossbow", st(D + "emerald", 6)));
+        g.add(global(3, "Libros prohibidos", "craft", D + "bookshelf", 12, D + "bookshelf", st(D + "experience_bottle", 12)));
+        g.add(global(3, "Redstone del templo", "mine", "#minecraft:redstone_ores", 30, D + "redstone", st(D + "redstone_block", 2)));
+        g.add(global(3, "Cazadores de slimes", "kill", D + "slime", 18, D + "slime_ball", st(D + "lead", 2)));
+        g.add(global(3, "Escaleras al cielo", "craft", D + "anvil", 4, D + "anvil", st(D + "iron_ingot", 6)));
         // ---- Dia 4 (Venus)
-        g.add(global(4, "Rumbo a Venus", "craft", "desafionaves:combustible", 4, "desafionaves:combustible", st("desafionaves:combustible", 2)));
-        g.add(global(4, "Venusita brillante", "mine", "desafionaves:mena_venusita", 6, "desafionaves:venusita", st(D + "diamond", 3)));
-        g.add(global(4, "Escorpiones de azufre", "kill", "desafionaves:escorpion_azufre", 5, "desafionaves:huevo_escorpion", st("desafionaves:venusita", 4)));
-        g.add(global(4, "Medusas del cielo naranja", "kill", "desafionaves:medusa_acida", 3, "desafionaves:huevo_medusa", st("desafionaves:pistola_plasma", 1)));
-        g.add(global(4, "Frutas de fuego", "collect", "desafionaves:fruta_ignea", 6, "desafionaves:fruta_ignea", st(D + "golden_apple", 2)));
-        g.add(global(4, "Madera de otro mundo", "mine", "desafionaves:tronco_venus", 24, "desafionaves:tronco_venus", st("desafionaves:lampara_venus", 4)));
-        g.add(global(4, "Traje completo", "craft", "desafionaves:casco_espacial", 1, "desafionaves:casco_espacial", st("desafionaves:venusita", 6)));
-        g.add(global(4, "Plataformas de lanzamiento", "craft", "desafionaves:plataforma", 8, "desafionaves:plataforma", st(D + "iron_block", 2)));
-        g.add(global(4, "Zombis del desierto", "kill", D + "husk", 8, D + "sand", st(D + "experience_bottle", 10)));
-        g.add(global(4, "Esmeraldas del mercader", "collect", D + "emerald", 10, D + "emerald", st(D + "diamond", 2)));
+        g.add(global(4, "Rumbo a Venus", "craft", "desafionaves:combustible", 12, "desafionaves:combustible", st("desafionaves:combustible", 2)));
+        g.add(global(4, "Venusita brillante", "mine", "desafionaves:mena_venusita", 18, "desafionaves:venusita", st(D + "diamond", 3)));
+        g.add(global(4, "Escorpiones de azufre", "kill", "desafionaves:escorpion_azufre", 15, "desafionaves:huevo_escorpion", st("desafionaves:venusita", 4)));
+        g.add(global(4, "Medusas del cielo naranja", "kill", "desafionaves:medusa_acida", 6, "desafionaves:huevo_medusa", st("desafionaves:pistola_plasma", 1)));
+        g.add(global(4, "Frutas de fuego", "collect", "desafionaves:fruta_ignea", 18, "desafionaves:fruta_ignea", st(D + "golden_apple", 2)));
+        g.add(global(4, "Madera de otro mundo", "mine", "desafionaves:tronco_venus", 72, "desafionaves:tronco_venus", st("desafionaves:lampara_venus", 4)));
+        g.add(global(4, "Traje completo", "craft", "desafionaves:casco_espacial", 2, "desafionaves:casco_espacial", st("desafionaves:venusita", 6)));
+        g.add(global(4, "Plataformas de lanzamiento", "craft", "desafionaves:plataforma", 24, "desafionaves:plataforma", st(D + "iron_block", 2)));
+        g.add(global(4, "Zombis del desierto", "kill", D + "husk", 24, D + "sand", st(D + "experience_bottle", 10)));
+        g.add(global(4, "Esmeraldas del mercader", "collect", D + "emerald", 30, D + "emerald", st(D + "diamond", 2)));
         // ---- Dia 5 (Nether)
-        g.add(global(5, "Puerta al infierno", "mine", D + "obsidian", 10, D + "obsidian", st(D + "flint_and_steel", 1)));
-        g.add(global(5, "Varas de blaze", "kill", D + "blaze", 4, D + "blaze_rod", st(D + "blaze_rod", 3)));
-        g.add(global(5, "Cuarzo del Nether", "mine", D + "nether_quartz_ore", 24, D + "quartz", st(D + "experience_bottle", 12)));
-        g.add(global(5, "Lágrimas de ghast", "collect", D + "ghast_tear", 2, D + "ghast_tear", st(D + "golden_apple", 3)));
-        g.add(global(5, "Esqueletos marchitos", "kill", D + "wither_skeleton", 3, D + "wither_skeleton_skull", st(D + "diamond", 4)));
-        g.add(global(5, "Verrugas malditas", "collect", D + "nether_wart", 16, D + "nether_wart", st(D + "brewing_stand", 1)));
-        g.add(global(5, "Piglins hostiles", "kill", D + "piglin", 6, D + "gold_ingot", st(D + "gold_block", 2)));
-        g.add(global(5, "Pociones de guerra", "craft", D + "brewing_stand", 2, D + "brewing_stand", st(D + "blaze_powder", 8)));
-        g.add(global(5, "Hongos carmesí", "mine", D + "crimson_stem", 24, D + "crimson_stem", st(D + "shroomlight", 6)));
-        g.add(global(5, "Cubos de magma", "kill", D + "magma_cube", 6, D + "magma_cream", st(D + "fire_charge", 8)));
+        g.add(global(5, "Puerta al infierno", "mine", D + "obsidian", 30, D + "obsidian", st(D + "flint_and_steel", 1)));
+        g.add(global(5, "Varas de blaze", "kill", D + "blaze", 8, D + "blaze_rod", st(D + "blaze_rod", 3)));
+        g.add(global(5, "Cuarzo del Nether", "mine", D + "nether_quartz_ore", 72, D + "quartz", st(D + "experience_bottle", 12)));
+        g.add(global(5, "Lágrimas de ghast", "collect", D + "ghast_tear", 4, D + "ghast_tear", st(D + "golden_apple", 3)));
+        g.add(global(5, "Esqueletos marchitos", "kill", D + "wither_skeleton", 6, D + "wither_skeleton_skull", st(D + "diamond", 4)));
+        g.add(global(5, "Verrugas malditas", "collect", D + "nether_wart", 48, D + "nether_wart", st(D + "brewing_stand", 1)));
+        g.add(global(5, "Piglins hostiles", "kill", D + "piglin", 18, D + "gold_ingot", st(D + "gold_block", 2)));
+        g.add(global(5, "Pociones de guerra", "craft", D + "brewing_stand", 4, D + "brewing_stand", st(D + "blaze_powder", 8)));
+        g.add(global(5, "Hongos carmesí", "mine", D + "crimson_stem", 72, D + "crimson_stem", st(D + "shroomlight", 6)));
+        g.add(global(5, "Cubos de magma", "kill", D + "magma_cube", 18, D + "magma_cream", st(D + "fire_charge", 8)));
         // ---- Dia 6
-        g.add(global(6, "Ojos del oni", "craft", D + "ender_eye", 6, D + "ender_eye", st(D + "ender_pearl", 4)));
-        g.add(global(6, "Caza de endermen", "kill", D + "enderman", 8, D + "ender_pearl", st(D + "diamond", 4)));
-        g.add(global(6, "Fortaleza de diamante", "craft", D + "diamond_chestplate", 1, D + "diamond_chestplate", st(D + "diamond_helmet", 1)));
-        g.add(global(6, "Bloques de esmeralda", "collect", D + "emerald_block", 2, D + "emerald_block", st(D + "totem_of_undying", 1)));
-        g.add(global(6, "Guardianes del mar", "kill", D + "guardian", 4, D + "prismarine_shard", st(D + "trident", 1)));
-        g.add(global(6, "Minería profunda", "mine", "#minecraft:diamond_ores", 8, D + "deepslate_diamond_ore", st(D + "diamond_block", 1)));
-        g.add(global(6, "Ravager furioso", "kill", D + "ravager", 1, D + "saddle", st(D + "totem_of_undying", 1)));
-        g.add(global(6, "Manzanas doradas", "craft", D + "golden_apple", 4, D + "golden_apple", st(D + "enchanted_golden_apple", 1)));
-        g.add(global(6, "Phantoms nocturnos", "kill", D + "phantom", 4, D + "phantom_membrane", st(D + "elytra", 1)));
-        g.add(global(6, "Arsenal de flechas", "collect", D + "arrow", 128, D + "spectral_arrow", st(D + "spectral_arrow", 32)));
+        g.add(global(6, "Ojos del oni", "craft", D + "ender_eye", 12, D + "ender_eye", st(D + "ender_pearl", 4)));
+        g.add(global(6, "Caza de endermen", "kill", D + "enderman", 16, D + "ender_pearl", st(D + "diamond", 4)));
+        g.add(global(6, "Fortaleza de diamante", "craft", D + "diamond_leggings", 4, D + "diamond_leggings", st(D + "diamond_helmet", 1)));
+        g.add(global(6, "Bloques de esmeralda", "collect", D + "emerald_block", 4, D + "emerald_block", st(D + "totem_of_undying", 1)));
+        g.add(global(6, "Guardianes del mar", "kill", D + "guardian", 8, D + "prismarine_shard", st(D + "trident", 1)));
+        g.add(global(6, "Minería profunda", "mine", "#minecraft:diamond_ores", 16, D + "deepslate_diamond_ore", st(D + "diamond_block", 1)));
+        g.add(global(6, "Ravager furioso", "kill", D + "ravager", 4, D + "saddle", st(D + "totem_of_undying", 1)));
+        g.add(global(6, "Manzanas doradas", "craft", D + "golden_apple", 8, D + "golden_apple", st(D + "enchanted_golden_apple", 1)));
+        g.add(global(6, "Phantoms nocturnos", "kill", D + "phantom", 8, D + "phantom_membrane", st(D + "elytra", 1)));
+        g.add(global(6, "Arsenal de flechas", "collect", D + "arrow", 256, D + "spectral_arrow", st(D + "spectral_arrow", 32)));
         // ---- Dia 7
         g.add(global(7, "El último refugio", "craft", D + "beacon", 1, D + "beacon", st(D + "netherite_scrap", 2)));
-        g.add(global(7, "Exterminio", "kill", "*", 50, D + "iron_sword", st(D + "diamond_block", 2)));
-        g.add(global(7, "Corazón del Wither", "kill", D + "wither_skeleton", 8, D + "wither_skeleton_skull", st(D + "nether_star", 1)));
-        g.add(global(7, "Tesoro final", "collect", D + "diamond", 16, D + "diamond", st(D + "enchanted_golden_apple", 2)));
-        g.add(global(7, "Venusita legendaria", "collect", "desafionaves:venusita", 24, "desafionaves:bloque_venusita", st("desafionaves:espada_venusita", 1)));
-        g.add(global(7, "Escuadrón oni", "kill", D + "vindicator", 4, D + "iron_axe", st(D + "totem_of_undying", 1)));
-        g.add(global(7, "Muralla eterna", "mine", D + "deepslate", 128, D + "cobbled_deepslate", st(D + "experience_bottle", 24)));
-        g.add(global(7, "Ofrenda dorada", "collect", D + "gold_block", 4, D + "gold_block", st(D + "enchanted_golden_apple", 1)));
-        g.add(global(7, "Sombras del End", "kill", D + "enderman", 12, D + "ender_eye", st(D + "dragon_breath", 4)));
-        g.add(global(7, "La leyenda", "craft", D + "diamond_sword", 2, D + "diamond_sword", st(D + "netherite_ingot", 1)));
+        g.add(global(7, "Exterminio", "kill", "*", 150, D + "iron_sword", st(D + "diamond_block", 2)));
+        g.add(global(7, "Corazón del Wither", "kill", D + "wither_skeleton", 16, D + "wither_skeleton_skull", st(D + "nether_star", 1)));
+        g.add(global(7, "Tesoro final", "collect", D + "diamond", 32, D + "diamond", st(D + "enchanted_golden_apple", 2)));
+        g.add(global(7, "Venusita legendaria", "collect", "desafionaves:venusita", 72, "desafionaves:bloque_venusita", st("desafionaves:espada_venusita", 1)));
+        g.add(global(7, "Escuadrón oni", "kill", D + "vindicator", 8, D + "iron_axe", st(D + "totem_of_undying", 1)));
+        g.add(global(7, "Muralla eterna", "mine", D + "deepslate", 256, D + "cobbled_deepslate", st(D + "experience_bottle", 24)));
+        g.add(global(7, "Ofrenda dorada", "collect", D + "gold_block", 8, D + "gold_block", st(D + "enchanted_golden_apple", 1)));
+        g.add(global(7, "Sombras del End", "kill", D + "enderman", 24, D + "ender_eye", st(D + "dragon_breath", 4)));
+        g.add(global(7, "La leyenda", "craft", D + "diamond_sword", 8, D + "diamond_sword", st(D + "netherite_ingot", 1)));
         r.add("misiones_globales", g);
         return r;
     }
