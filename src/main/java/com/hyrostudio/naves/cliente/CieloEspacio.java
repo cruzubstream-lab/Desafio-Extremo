@@ -160,29 +160,54 @@ public class CieloEspacio extends DimensionSpecialEffects {
         return new Vec3(x * radio, y2 * radio, z2 * radio);
     }
 
+    private static final java.util.Map<ResourceLocation, int[][]> COLORES = new java.util.HashMap<>();
+    private static final int MW = 256, MH = 128;
+
+    /** Colores del planeta leidos de la imagen (se pintan en los vertices; no depende de texturas). */
+    private static int[][] colores(ResourceLocation tex) {
+        return COLORES.computeIfAbsent(tex, t -> {
+            int[][] c = new int[MH + 1][MW + 1];
+            try {
+                var res = Minecraft.getInstance().getResourceManager().getResource(t);
+                if (res.isPresent()) {
+                    try (var in = res.get().open(); com.mojang.blaze3d.platform.NativeImage img = com.mojang.blaze3d.platform.NativeImage.read(in)) {
+                        for (int i = 0; i <= MH; i++) {
+                            for (int j = 0; j <= MW; j++) {
+                                int x = Math.min(img.getWidth() - 1, j * img.getWidth() / MW);
+                                int y = Math.min(img.getHeight() - 1, i * img.getHeight() / MH);
+                                int abgr = img.getPixelRGBA(x, y);
+                                c[i][j] = ((abgr & 0xFF) << 16) | (abgr & 0xFF00) | ((abgr >> 16) & 0xFF);
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                NavesMod.LOGGER.error("[Naves] no se pudo leer {}", t, e);
+            }
+            return c;
+        });
+    }
+
     private void dibujarPlaneta(Matrix4f m, Vista v) {
-        // el planeta queda delante y abajo de la nave (como visto desde la cabina en orbita)
         double ry = Math.toRadians(v.yaw());
         Vec3 dir = new Vec3(-Math.sin(ry) * 0.85, -1.0, Math.cos(ry) * 0.85).normalize();
         Vec3 centro = dir.scale(R + v.dist());
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        RenderSystem.setShaderTexture(0, v.tex());
+        int[][] col = colores(v.tex());
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
         RenderSystem.defaultBlendFunc();
-        BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        for (int i = 0; i < LAT; i++) {
-            double la1 = Math.PI / 2 - Math.PI * i / LAT, la2 = Math.PI / 2 - Math.PI * (i + 1) / LAT;
-            for (int j = 0; j < LON; j++) {
-                double lo1 = 2 * Math.PI * j / LON, lo2 = 2 * Math.PI * (j + 1) / LON;
+        BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        for (int i = 0; i < MH; i++) {
+            double la1 = Math.PI / 2 - Math.PI * i / MH, la2 = Math.PI / 2 - Math.PI * (i + 1) / MH;
+            for (int j = 0; j < MW; j++) {
+                double lo1 = 2 * Math.PI * j / MW, lo2 = 2 * Math.PI * (j + 1) / MW;
                 Vec3 a = punto(la1, lo1, R, v.giro()), b = punto(la2, lo1, R, v.giro()),
                         c = punto(la2, lo2, R, v.giro()), d = punto(la1, lo2, R, v.giro());
                 Vec3 mid = a.add(c).scale(0.5);
-                Vec3 pos = mid.add(centro);
-                if (mid.normalize().dot(pos.scale(-1).normalize()) < -0.02) continue; // cara oculta
-                float u1 = (float) j / LON, u2 = (float) (j + 1) / LON, v1 = (float) i / LAT, v2 = (float) (i + 1) / LAT;
-                vt(bb, m, a, centro, u1, v1);
-                vt(bb, m, b, centro, u1, v2);
-                vt(bb, m, c, centro, u2, v2);
-                vt(bb, m, d, centro, u2, v1);
+                if (mid.normalize().dot(mid.add(centro).scale(-1).normalize()) < -0.02) continue;
+                vc(bb, m, a, centro, col[i][j]);
+                vc(bb, m, b, centro, col[i + 1][j]);
+                vc(bb, m, c, centro, col[i + 1][j + 1]);
+                vc(bb, m, d, centro, col[i][j + 1]);
             }
         }
         dibujar(bb);
@@ -213,6 +238,15 @@ public class CieloEspacio extends DimensionSpecialEffects {
         }
         dibujar(bb);
         RenderSystem.defaultBlendFunc();
+    }
+
+    private static void vc(BufferBuilder bb, Matrix4f m, Vec3 p, Vec3 centro, int rgb) {
+        Vec3 n = p.normalize();
+        double luz = 0.10 + 0.95 * Math.max(0, n.dot(SOL));
+        Vec3 w = p.add(centro);
+        int r = (int) Math.min(255, ((rgb >> 16) & 255) * luz), g = (int) Math.min(255, ((rgb >> 8) & 255) * luz),
+                b = (int) Math.min(255, (rgb & 255) * luz);
+        bb.addVertex(m, (float) w.x, (float) w.y, (float) w.z).setColor(r, g, b, 255);
     }
 
     private static void vt(BufferBuilder bb, Matrix4f m, Vec3 p, Vec3 centro, float u, float v) {

@@ -29,6 +29,14 @@ final class Estructuras {
         RandomizableContainer.setBlockEntityLootTable(l, r, p, botin);
     }
 
+    /** Ajusta la posicion al primer bloque solido de abajo (o sale de dentro del terreno). */
+    static BlockPos alSuelo(WorldGenLevel l, BlockPos o) {
+        BlockPos p = o;
+        for (int i = 0; i < 40 && !l.isEmptyBlock(p) && p.getY() < l.getMaxBuildHeight() - 2; i++) p = p.above();
+        for (int i = 0; i < 60 && l.isEmptyBlock(p.below()) && p.getY() > l.getMinBuildHeight() + 2; i++) p = p.below();
+        return p;
+    }
+
     /** true si el suelo es firme (sin lava) en un cuadrado de radio r. */
     static boolean sueloFirme(WorldGenLevel l, BlockPos o, int r) {
         for (int dx = -r; dx <= r; dx += r) {

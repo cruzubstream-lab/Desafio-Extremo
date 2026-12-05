@@ -139,7 +139,7 @@
               "if_true": {
                 "type": "minecraft:noise_threshold",
                 "noise": "minecraft:surface",
-                "min_threshold": -0.2,
+                "min_threshold": -0.38,
                 "max_threshold": 0.25
               },
               "then_run": {
@@ -155,7 +155,7 @@
                 "type": "minecraft:noise_threshold",
                 "noise": "minecraft:surface",
                 "min_threshold": -0.45,
-                "max_threshold": -0.2
+                "max_threshold": -0.38
               },
               "then_run": {
                 "type": "minecraft:block",

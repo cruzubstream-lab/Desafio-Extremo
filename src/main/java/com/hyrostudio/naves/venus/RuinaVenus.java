@@ -19,7 +19,7 @@ public class RuinaVenus extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         WorldGenLevel l = ctx.level();
-        BlockPos o = ctx.origin();
+        BlockPos o = Estructuras.alSuelo(ctx.level(), ctx.origin());
         RandomSource r = ctx.random();
         if (!Estructuras.sueloFirme(l, o, 6)) return false;
         BlockState roca = Venus.ROCA.get().defaultBlockState();

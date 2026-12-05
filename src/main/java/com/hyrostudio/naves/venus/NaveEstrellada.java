@@ -19,7 +19,7 @@ public class NaveEstrellada extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         WorldGenLevel l = ctx.level();
-        BlockPos o = ctx.origin();
+        BlockPos o = Estructuras.alSuelo(ctx.level(), ctx.origin());
         RandomSource r = ctx.random();
         if (!Estructuras.sueloFirme(l, o, 5)) return false;
         BlockState casco = Blocks.BLACK_CONCRETE.defaultBlockState();

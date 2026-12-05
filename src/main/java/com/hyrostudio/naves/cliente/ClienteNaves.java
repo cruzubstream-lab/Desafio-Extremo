@@ -15,6 +15,8 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
@@ -67,8 +69,24 @@ public final class ClienteNaves {
         }
     }
 
+    private static final java.util.Set<net.minecraft.resources.ResourceLocation> OCULTAR_EN_VUELO = java.util.Set.of(
+            VanillaGuiLayers.HOTBAR, VanillaGuiLayers.PLAYER_HEALTH, VanillaGuiLayers.ARMOR_LEVEL, VanillaGuiLayers.FOOD_LEVEL,
+            VanillaGuiLayers.AIR_LEVEL, VanillaGuiLayers.VEHICLE_HEALTH, VanillaGuiLayers.EXPERIENCE_BAR,
+            VanillaGuiLayers.EXPERIENCE_LEVEL, VanillaGuiLayers.JUMP_METER, VanillaGuiLayers.SELECTED_ITEM_NAME,
+            VanillaGuiLayers.CROSSHAIR, VanillaGuiLayers.EFFECTS);
+
     @EventBusSubscriber(modid = NavesMod.MODID, value = Dist.CLIENT)
     public static final class Juego {
+        /** Durante el vuelo no se ve la barra de objetos, vida, hambre, experiencia ni la mira. */
+        @SubscribeEvent
+        public static void ocultarHud(RenderGuiLayerEvent.Pre e) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player != null && mc.player.getVehicle() instanceof NaveEntity nave && nave.volando()
+                    && OCULTAR_EN_VUELO.contains(e.getName())) {
+                e.setCanceled(true);
+            }
+        }
+
         @SubscribeEvent
         public static void tick(ClientTickEvent.Post e) {
             Minecraft mc = Minecraft.getInstance();
