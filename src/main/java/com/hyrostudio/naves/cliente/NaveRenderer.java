@@ -19,7 +19,7 @@ public class NaveRenderer extends EntityRenderer<NaveEntity> {
 
     public NaveRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);
-        this.shadowRadius = 2.0F;
+        this.shadowRadius = 0F; // sin sombra redonda: con shaders la sombra sale con la forma real de la nave
     }
 
     @Override
