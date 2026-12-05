@@ -106,5 +106,6 @@ public class NavesMod {
         ENTITIES.register(modBus);
         TABS.register(modBus);
         com.hyrostudio.naves.venus.Venus.registrar(modBus);
+        com.hyrostudio.naves.japon.Japon.registrar(modBus);
     }
 }
