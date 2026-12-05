@@ -182,7 +182,7 @@ public final class AutoTestNaves {
         });
         for (String[] e : est) {
             int x = Integer.parseInt(e[1]), z = Integer.parseInt(e[2]);
-            paso(l, "ver " + e[0], () -> true, 20, () -> cmd("tp @s " + (x + 14) + " " + ((int) mc().player.getY() + 10) + " " + (z + 16) + " 140 25"));
+            paso(l, "ver " + e[0], () -> true, 20, () -> cmd("tp @s " + (x + 19) + " " + ((int) mc().player.getY() + 6) + " " + (z + 22) + " 139 12"));
             paso(l, "foto " + e[0], () -> true, 70, () -> {
                 boolean cofre = false;
                 BlockPos c = new BlockPos(x, (int) mc().player.getY() - 10, z);
