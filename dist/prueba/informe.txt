@@ -1,4 +1,4 @@
-RESULTADO: TODO BIEN
+RESULTADO: 1 FALLO(S)
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
@@ -18,7 +18,7 @@ OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
 OK     La lista de misiones se puede desplazar (máx 318.0)
-OK     La rueda baja con animación (a mitad de camino: 240)
+FALLO  La rueda baja con animación (a mitad de camino: 0)
 OK     Captura 07a_desplazando
 OK     Llegó abajo del todo (318)
 OK     Captura 07b_abajo
