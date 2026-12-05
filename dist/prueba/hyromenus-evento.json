@@ -1,6 +1,6 @@
 {
   "_ayuda": "Calendario de 7 días. Al activar un día (menú /calendario → Panel de staff) empiezan solas sus misiones globales, el PvP aleatorio y los 10 cambios de dificultad, calculado para sesiones de 'horas_sesion' horas. Misión global fallada = -1 corazón. Morir = recuperas los corazones pero pierdes 1 vida dorada (3 en total). Desbloqueos: tipo dimension/item, se abren solos al llegar a su 'dia' (99 = nunca).",
-  "version": 2,
+  "version": 3,
   "horas_sesion": 6,
   "vidas": 3,
   "globales_por_dia": 10,
@@ -10,36 +10,50 @@
   "pvp_max_apagado": 40,
   "dias": [
     {
+      "subtitulo": "La aventura del Desafío Extremo ha comenzado",
+      "mensaje": "¡Bienvenidos al Desafío Extremo! Durante 7 días la antigua leyenda del fin del mundo pondrá a prueba a todos. Cuida tus 3 vidas doradas, cumple las misiones y sobrevive. Que comience la aventura.",
       "dia": 1,
       "titulo": "El despertar",
       "icono": "minecraft:oak_log"
     },
     {
+      "subtitulo": "El hierro decidirá quién sobrevive",
+      "mensaje": "Las montañas rugen y los kami exigen acero. Quien no forje sus armas hoy, no verá el próximo amanecer.",
       "dia": 2,
       "titulo": "La forja",
       "icono": "minecraft:iron_pickaxe"
     },
     {
+      "subtitulo": "Los oni despiertan bajo tierra",
+      "mensaje": "Las profundidades tiemblan. Solo los guerreros con armadura resistirán lo que se avecina.",
       "dia": 3,
       "titulo": "La armadura",
       "icono": "minecraft:diamond_chestplate"
     },
     {
+      "subtitulo": "Las estrellas se abren ante ustedes",
+      "mensaje": "Una puerta hacia el cielo se ha abierto. Venus espera a los valientes... y castiga a los descuidados.",
       "dia": 4,
       "titulo": "Viaje a Venus",
       "icono": "desafionaves:nave_grande"
     },
     {
+      "subtitulo": "El fuego del inframundo os llama",
+      "mensaje": "El Nether ha despertado. Las llamas devoran a los débiles; solo los más fuertes volverán.",
       "dia": 5,
       "titulo": "Las puertas del infierno",
       "icono": "minecraft:netherrack"
     },
     {
+      "subtitulo": "Los demonios caminan entre ustedes",
+      "mensaje": "Los oni ya no se esconden. Cazad o sed cazados: hoy no hay lugar seguro.",
       "dia": 6,
       "titulo": "La caza de los oni",
       "icono": "minecraft:ender_eye"
     },
     {
+      "subtitulo": "Solo una leyenda quedará en pie",
+      "mensaje": "Ha llegado el último día. Todo lo vivido os ha traído hasta aquí. Que la leyenda decida vuestro destino.",
       "dia": 7,
       "titulo": "El juicio final",
       "icono": "minecraft:netherite_sword"
@@ -154,7 +168,7 @@
       "id": "g1_le_adores_del_alba",
       "name": "Leñadores del alba",
       "type": "mine",
-      "target": "#minecraft:logs",
+      "target": "minecraft:oak_log",
       "amount": 96,
       "icon": "minecraft:oak_log",
       "dia": 1,
@@ -273,7 +287,7 @@
       "id": "g1_lana_del_templo",
       "name": "Lana del templo",
       "type": "collect",
-      "target": "#minecraft:wool",
+      "target": "minecraft:white_wool",
       "amount": 24,
       "icon": "minecraft:white_wool",
       "dia": 1,
@@ -494,7 +508,7 @@
       "id": "g3_diamantes_del_oni",
       "name": "Diamantes del Oni",
       "type": "mine",
-      "target": "#minecraft:diamond_ores",
+      "target": "minecraft:deepslate_diamond_ore",
       "amount": 8,
       "icon": "minecraft:diamond",
       "dia": 3,
@@ -545,7 +559,7 @@
       "id": "g3_lapisl_zuli_m_stico",
       "name": "Lapislázuli místico",
       "type": "mine",
-      "target": "#minecraft:lapis_ores",
+      "target": "minecraft:lapis_ore",
       "amount": 24,
       "icon": "minecraft:lapis_lazuli",
       "dia": 3,
@@ -613,7 +627,7 @@
       "id": "g3_redstone_del_templo",
       "name": "Redstone del templo",
       "type": "mine",
-      "target": "#minecraft:redstone_ores",
+      "target": "minecraft:redstone_ore",
       "amount": 30,
       "icon": "minecraft:redstone",
       "dia": 3,
@@ -1089,7 +1103,7 @@
       "id": "g6_miner_a_profunda",
       "name": "Minería profunda",
       "type": "mine",
-      "target": "#minecraft:diamond_ores",
+      "target": "minecraft:deepslate_diamond_ore",
       "amount": 16,
       "icon": "minecraft:deepslate_diamond_ore",
       "dia": 6,
@@ -1191,9 +1205,9 @@
       "id": "g7_exterminio",
       "name": "Exterminio",
       "type": "kill",
-      "target": "*",
-      "amount": 150,
-      "icon": "minecraft:iron_sword",
+      "target": "minecraft:creeper",
+      "amount": 40,
+      "icon": "minecraft:creeper_head",
       "dia": 7,
       "minutos": 15,
       "corazon": true,

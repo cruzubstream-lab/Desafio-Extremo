@@ -1,24 +1,24 @@
-[05Dec2026 13:06:43.238] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.172, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.172, --fml.neoFormVersion, 20240808.144430, --username, HyroTester, --quickPlayMultiplayer, localhost:25565, --width, 1280, --height, 720]
-[05Dec2026 13:06:43.245] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
-[05Dec2026 13:06:43.250] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
-[05Dec2026 13:06:43.343] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/Desafio-Extremo/Desafio-Extremo/run-test/config/fml.toml is not correct. Correcting
-[05Dec2026 13:06:43.345] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
-[05Dec2026 13:06:43.345] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
-[05Dec2026 13:06:43.346] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
-[05Dec2026 13:06:43.346] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
-[05Dec2026 13:06:43.346] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
-[05Dec2026 13:06:43.347] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
-[05Dec2026 13:06:43.347] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
-[05Dec2026 13:06:43.347] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
-[05Dec2026 13:06:43.348] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
-[05Dec2026 13:06:43.348] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
-[05Dec2026 13:06:43.348] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
-[05Dec2026 13:06:43.348] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
-[05Dec2026 13:06:43.383] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
-[05Dec2026 13:06:43.433] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
-[05Dec2026 13:06:43.444] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/Desafio-Extremo/Desafio-Extremo/run-test/config/fml.toml is not correct. Correcting
-[05Dec2026 13:06:43.731] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
-[05Dec2026 13:06:43.734] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+[05Dec2026 13:13:28.323] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.172, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.172, --fml.neoFormVersion, 20240808.144430, --username, HyroTester, --quickPlayMultiplayer, localhost:25565, --width, 1280, --height, 720]
+[05Dec2026 13:13:28.327] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[05Dec2026 13:13:28.329] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[05Dec2026 13:13:28.410] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/Desafio-Extremo/Desafio-Extremo/run-test/config/fml.toml is not correct. Correcting
+[05Dec2026 13:13:28.411] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [disableConfigWatcher] was corrected from null to false
+[05Dec2026 13:13:28.412] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[05Dec2026 13:13:28.412] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[05Dec2026 13:13:28.413] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[05Dec2026 13:13:28.413] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[05Dec2026 13:13:28.413] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[05Dec2026 13:13:28.414] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[05Dec2026 13:13:28.414] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[05Dec2026 13:13:28.415] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[05Dec2026 13:13:28.415] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[05Dec2026 13:13:28.415] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[05Dec2026 13:13:28.416] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[05Dec2026 13:13:28.452] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[05Dec2026 13:13:28.495] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+[05Dec2026 13:13:28.504] [main/WARN] [net.neoforged.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/Desafio-Extremo/Desafio-Extremo/run-test/config/fml.toml is not correct. Correcting
+[05Dec2026 13:13:28.758] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[05Dec2026 13:13:28.760] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
@@ -26,22 +26,22 @@
 		HyroTeams 1.0.0 (hyroteams)
 		Minecraft 1.21.1 (minecraft)
 		NeoForge 21.1.172 (neoforge)
-[05Dec2026 13:06:44.409] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.172, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --username, HyroTester, --quickPlayMultiplayer, localhost:25565, --width, 1280, --height, 720]
-[05Dec2026 13:06:46.452] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 425 milliseconds
-[05Dec2026 13:06:46.711] [pool-6-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
-[05Dec2026 13:06:52.244] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[05Dec2026 13:06:52.247] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[05Dec2026 13:06:52.252] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[05Dec2026 13:06:52.256] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[05Dec2026 13:06:52.258] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[05Dec2026 13:06:52.525] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/build/moddev/artifacts/neoforge-21.1.172.jar%23178!/assets/.mcassetsroot' uses unexpected schema
-[05Dec2026 13:06:52.525] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/build/moddev/artifacts/neoforge-21.1.172.jar%23178!/data/.mcassetsroot' uses unexpected schema
-[05Dec2026 13:06:52.551] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[05Dec2026 13:06:52.565] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: HyroTester
-[05Dec2026 13:06:52.707] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
-[05Dec2026 13:06:54.130] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
-[05Dec2026 13:06:55.013] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: []
-[05Dec2026 13:06:55.146] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator
+[05Dec2026 13:13:29.371] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.172, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --username, HyroTester, --quickPlayMultiplayer, localhost:25565, --width, 1280, --height, 720]
+[05Dec2026 13:13:31.541] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 416 milliseconds
+[05Dec2026 13:13:31.746] [pool-6-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[05Dec2026 13:13:37.600] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05Dec2026 13:13:37.606] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05Dec2026 13:13:37.614] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[05Dec2026 13:13:37.621] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[05Dec2026 13:13:37.625] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[05Dec2026 13:13:37.860] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/build/moddev/artifacts/neoforge-21.1.172.jar%23178!/assets/.mcassetsroot' uses unexpected schema
+[05Dec2026 13:13:37.861] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/build/moddev/artifacts/neoforge-21.1.172.jar%23178!/data/.mcassetsroot' uses unexpected schema
+[05Dec2026 13:13:37.884] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[05Dec2026 13:13:37.897] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: HyroTester
+[05Dec2026 13:13:38.081] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[05Dec2026 13:13:39.382] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
+[05Dec2026 13:13:40.138] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: []
+[05Dec2026 13:13:40.280] [Render thread/ERROR] [com.mojang.text2speech.Narrator/]: Error while loading the narrator
 com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
 	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar%23110!/:?]
 	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?]
@@ -163,12 +163,12 @@ Native library (linux-x86-64/libflite.so) not found in resource path (/home/runn
 		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
 		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
 		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
-[05Dec2026 13:06:55.181] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/hyroteams, mod/hyromenus, mod/neoforge
-[05Dec2026 13:06:55.435] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
-[05Dec2026 13:06:55.914] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
-[05Dec2026 13:06:58.093] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
-[05Dec2026 13:06:58.093] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
-[05Dec2026 13:06:58.122] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+[05Dec2026 13:13:40.310] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/hyroteams, mod/hyromenus, mod/neoforge
+[05Dec2026 13:13:40.513] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[05Dec2026 13:13:40.976] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[05Dec2026 13:13:43.017] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[05Dec2026 13:13:43.018] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[05Dec2026 13:13:43.056] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
 java.lang.IllegalStateException: Failed to open OpenAL device
 	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[neoforge-21.1.172.jar%23178!/:?]
 	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[neoforge-21.1.172.jar%23178!/:?]
@@ -205,173 +205,173 @@ java.lang.IllegalStateException: Failed to open OpenAL device
 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
 	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
 	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
-[05Dec2026 13:06:58.312] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
-[05Dec2026 13:06:58.333] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
-[05Dec2026 13:06:58.334] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
-[05Dec2026 13:06:58.336] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
-[05Dec2026 13:06:58.337] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
-[05Dec2026 13:06:58.345] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
-[05Dec2026 13:06:58.346] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
-[05Dec2026 13:06:58.346] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
-[05Dec2026 13:06:58.347] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
-[05Dec2026 13:06:58.549] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
-[05Dec2026 13:06:58.552] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
-[05Dec2026 13:06:58.552] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
-[05Dec2026 13:06:58.553] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
-[05Dec2026 13:06:58.553] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
-[05Dec2026 13:06:58.628] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
-[05Dec2026 13:06:58.809] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
-[05Dec2026 13:06:58.851] [Render thread/INFO] [net.minecraft.client.gui.screens.ConnectScreen/]: Connecting to localhost, 25565
-[05Dec2026 13:07:02.787] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
-[05Dec2026 13:07:08.921] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 1000
-[05Dec2026 13:07:08.925] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the weather to clear
-[05Dec2026 13:07:08.932] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Todos los cambios de dificultad fueron quitados.
-[05Dec2026 13:07:08.933] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No items were found on player HyroTester
-[05Dec2026 13:07:08.936] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Resistance to HyroTester
-[05Dec2026 13:07:08.937] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Saturation to HyroTester
-[05Dec2026 13:07:13.905] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK El servidor mandó los datos del menú
-[05Dec2026 13:07:13.906] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK El jugador de prueba es OP
-[05Dec2026 13:07:13.931] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 01_menu_principal
-[05Dec2026 13:07:17.430] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 7 misiones de ejemplo (hay 7)
-[05Dec2026 13:07:17.435] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 02_misiones
-[05Dec2026 13:07:20.921] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 70 cambios configurados (OP ve 70)
-[05Dec2026 13:07:20.922] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 0 cambios activos al empezar
-[05Dec2026 13:07:20.924] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 03_cambios_sin_activar
-[05Dec2026 13:07:21.486] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]                                         \n⚠ NUEVO CAMBIO DE DIFICULTAD ⚠\nDespertar de los Oni\nLos monstruos tienen +50% de vida.\n                                        
-[05Dec2026 13:07:21.489] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]                                         \n⚠ NUEVO CAMBIO DE DIFICULTAD ⚠\nCorazón Roto\nPierdes 1 corazón máximo.\n                                        
-[05Dec2026 13:07:22.878] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 04_aviso_en_pantalla
-[05Dec2026 13:07:24.853] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Corazón Roto: vida máxima 18 (es 18.0)
-[05Dec2026 13:07:24.854] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 2 cambios activos (hay 2)
-[05Dec2026 13:07:27.894] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 05_cambios_activos
-[05Dec2026 13:07:31.452] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 06_editor_mision
-[05Dec2026 13:07:33.873] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Misión nueva creada por el OP desde el editor
-[05Dec2026 13:07:34.411] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 32 [Wheat] to HyroTester
-[05Dec2026 13:07:34.446] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 4 advancements
-[05Dec2026 13:07:37.361] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Granjero: progreso 32/32 (32)
-[05Dec2026 13:07:39.370] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Recompensa recibida: 16 de pan
-[05Dec2026 13:07:39.371] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK El trigo se entregó (queda 0)
-[05Dec2026 13:07:40.844] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Todas las recetas se borraron (quedan 0)
-[05Dec2026 13:07:42.876] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK La lista de misiones se puede desplazar (máx 318.0)
-[05Dec2026 13:07:42.982] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK La rueda baja con animación (a mitad de camino: 240)
-[05Dec2026 13:07:42.983] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 07a_desplazando
-[05Dec2026 13:07:44.988] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Llegó abajo del todo (318)
-[05Dec2026 13:07:44.990] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 07b_abajo
-[05Dec2026 13:07:45.498] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Strength to HyroTester
-[05Dec2026 13:07:45.507] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Zombie
-[05Dec2026 13:07:47.461] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Zombi de prueba apareció
-[05Dec2026 13:07:47.493] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester has made the advancement [Monster Hunter]
-[05Dec2026 13:07:47.558] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 43 advancements
-[05Dec2026 13:07:50.958] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Matar: progreso del cazador de zombies (1/10)
-[05Dec2026 13:07:53.998] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 08_misiones_despues
-[05Dec2026 13:07:54.598] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Cambios automáticos ACTIVADOS. Próximo en 23 min.
-[05Dec2026 13:07:54.598] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]                                         \n⚠ NUEVO CAMBIO DE DIFICULTAD ⚠\nGarras Afiladas\nLos monstruos hacen +40% de daño.\n                                        
-[05Dec2026 13:07:55.972] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 09_chat_y_titulo
-[05Dec2026 13:07:57.445] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Siguiente cambio activado (activos: 3)
-[05Dec2026 13:07:57.446] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Modo automático encendido
-[05Dec2026 13:08:00.524] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 10_menu_final
-[05Dec2026 13:08:00.972] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Empieza con 3 vidas (tiene 3)
-[05Dec2026 13:08:01.976] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 11_vidas_hud
-[05Dec2026 13:08:02.477] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ❤ Perdiste una vida. Te quedan 2 vidas.
-[05Dec2026 13:08:02.479] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester was killed
-[05Dec2026 13:08:02.480] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed HyroTester
-[05Dec2026 13:08:07.463] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Al morir pierde una vida (quedan 2)
-[05Dec2026 13:08:08.971] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 12_dos_vidas
-[05Dec2026 13:08:09.504] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tus vidas ahora: 1
-[05Dec2026 13:08:09.505] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Vidas actualizadas (1 jugador(es)).
-[05Dec2026 13:08:09.505] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ☠ HyroTester perdió todas sus vidas y quedó eliminado.
-[05Dec2026 13:08:09.506] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester was killed
-[05Dec2026 13:08:09.506] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed HyroTester
-[05Dec2026 13:08:14.475] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Sin vidas (tiene 0)
-[05Dec2026 13:08:14.475] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Con 0 vidas queda eliminado (espectador)
-[05Dec2026 13:08:15.949] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 13_eliminado
-[05Dec2026 13:08:16.482] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tus vidas ahora: 3
-[05Dec2026 13:08:16.483] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Vidas actualizadas (1 jugador(es)).
-[05Dec2026 13:08:18.459] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Un admin lo revive con /vidas dar (vidas 3)
-[05Dec2026 13:08:18.994] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Sistema de vidas desactivado
-[05Dec2026 13:08:18.995] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Misiones DESACTIVADAS
-[05Dec2026 13:08:20.971] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: vidas OFF
-[05Dec2026 13:08:20.972] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: misiones OFF
-[05Dec2026 13:08:20.972] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: cambios automáticos OFF
-[05Dec2026 13:08:24.010] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 14_menu_admin_off
-[05Dec2026 13:08:24.552] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ❤ Sistema de vidas ACTIVADO
-[05Dec2026 13:08:24.553] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Misiones ACTIVADAS — pulsa G para verlas
-[05Dec2026 13:08:26.459] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botones admin: todo ON otra vez
-[05Dec2026 13:08:29.450] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 15_menu_admin_on
-[05Dec2026 13:08:30.026] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Removed 16 item(s) from player HyroTester
-[05Dec2026 13:08:30.027] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 2 [Hardcore Heart] to HyroTester
-[05Dec2026 13:08:30.964] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Tengo el Corazón Hardcore en la mano
-[05Dec2026 13:08:32.597] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ❤ ¡Has ganado 1 corazón extra! (ahora tienes 10 corazones)
-[05Dec2026 13:08:32.629] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 63 advancements
-[05Dec2026 13:08:34.204] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Al comerlo: +1 corazón (18 → 20)
-[05Dec2026 13:08:34.205] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Se gastó 1 corazón
-[05Dec2026 13:08:34.707] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 19_corazon_extra
-[05Dec2026 13:08:35.007] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester ahora tiene 0 corazones extra.
-[05Dec2026 13:08:35.946] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /corazones poner 0: vuelve a 18
-[05Dec2026 13:08:35.978] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Removed 1 item(s) from player HyroTester
-[05Dec2026 13:08:36.464] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK PvP automático encendido por defecto
-[05Dec2026 13:08:36.999] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ⚔ EL PVP SE HA ACTIVADO ⚔ ¡Cuidado con los demás jugadores!
-[05Dec2026 13:08:36.999] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP activado ahora (sigue en automático: cambiará solo en un tiempo al azar).
-[05Dec2026 13:08:38.976] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /pvp on: el PvP se activa
-[05Dec2026 13:08:39.947] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 16_pvp_activado
-[05Dec2026 13:08:40.481] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ✔ EL PVP SE HA DESACTIVADO Por ahora estás a salvo
-[05Dec2026 13:08:40.482] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP desactivado ahora (sigue en automático: cambiará solo en un tiempo al azar).
-[05Dec2026 13:08:42.459] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /pvp siguiente: el PvP se desactiva
-[05Dec2026 13:08:43.465] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 17_pvp_desactivado
-[05Dec2026 13:08:43.998] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP automático desactivado. PvP ahora: OFF
-[05Dec2026 13:08:45.974] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: PvP automático OFF
-[05Dec2026 13:08:49.031] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 18_menu_pvp_off
-[05Dec2026 13:08:49.577] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP automático ACTIVADO — el PvP se encenderá y apagará solo en momentos al azar
-[05Dec2026 13:08:51.469] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: PvP automático ON otra vez
-[05Dec2026 13:08:54.006] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /calendario abre el calendario
-[05Dec2026 13:08:54.008] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e01_calendario_sin_empezar
-[05Dec2026 13:08:54.047] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ━━ DÍA 1 ━━ El despertar\nEmpiezan las misiones globales, el PvP aleatorio y los cambios de dificultad. ¡Suerte!
-[05Dec2026 13:08:55.472] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e02_dia_1_titulo
-[05Dec2026 13:08:56.978] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Día 1 activado (cliente ve día 1)
-[05Dec2026 13:08:57.010] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Nueva misión global: Leñadores del alba\nMina 96 troncos  (15 min)\nRecompensa: 8x Bread +1 ❤\nCastigo: -1 ❤ si no la completas
-[05Dec2026 13:08:59.958] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Misión global iniciada
-[05Dec2026 13:08:59.990] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ⚔ EL PVP SE HA ACTIVADO ⚔ ¡Cuidado con los demás jugadores!
-[05Dec2026 13:09:02.975] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK PvP activado
-[05Dec2026 13:09:02.976] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e03_hud_global_y_pvp
-[05Dec2026 13:09:04.999] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e04_calendario_dia_1
-[05Dec2026 13:09:06.986] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Panel de staff abierto
-[05Dec2026 13:09:06.988] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e05_panel_staff
-[05Dec2026 13:09:08.994] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Misiones globales: 70
-[05Dec2026 13:09:08.995] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e06_globales
-[05Dec2026 13:09:10.998] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Menú de bloqueos
-[05Dec2026 13:09:10.999] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e07_bloqueos
-[05Dec2026 13:09:12.964] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e08_editor_global
-[05Dec2026 13:09:12.995] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ✔ EL PVP SE HA DESACTIVADO Por ahora estás a salvo
-[05Dec2026 13:09:14.971] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK PvP desactivado
-[05Dec2026 13:09:14.972] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e09_pvp_off
-[05Dec2026 13:09:18.928] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Equipo creado: (Team Mafia)
-[05Dec2026 13:09:22.586] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK El servidor mandó los datos de equipos
-[05Dec2026 13:09:22.587] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Al empezar no tengo equipo
-[05Dec2026 13:09:22.587] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK El color Naranja (6) está en uso por Mafia
-[05Dec2026 13:09:22.590] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t01_crear_equipo
-[05Dec2026 13:09:24.551] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK No deja usar un color ocupado (Ese color ya lo usa el equipo Mafia. Elige otro.)
-[05Dec2026 13:09:26.558] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Equipo creado con cualquier letra: Los Ñandúes ☆
-[05Dec2026 13:09:26.559] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Color Verde (14) asignado
-[05Dec2026 13:09:28.581] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK No deja repetir el nombre de otro equipo
-[05Dec2026 13:09:29.123] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Los Ñandúes ☆) HyroTester: Buenas
-[05Dec2026 13:09:29.124] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Los Ñandúes ☆) HyroTester: ¿Listos para el Desafío Extremo?
-[05Dec2026 13:09:29.391] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Pepe añadido a (Team Los Ñandúes ☆)
-[05Dec2026 13:09:29.558] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Kenji99 añadido a (Team Los Ñandúes ☆)
-[05Dec2026 13:09:30.999] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Chat privado del equipo
-[05Dec2026 13:09:30.999] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK 3 miembros en el equipo (hay 3)
-[05Dec2026 13:09:33.584] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t02_principal
-[05Dec2026 13:09:35.551] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Cambiar a un color ocupado: rechazado
-[05Dec2026 13:09:37.499] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Color cambiado a Violeta (29)
-[05Dec2026 13:09:39.565] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Renombrado con letras japonesas
-[05Dec2026 13:09:42.110] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t03_gestion_colores
-[05Dec2026 13:09:45.062] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t04_invitar
-[05Dec2026 13:09:45.501] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Sobre la cabeza: el nick "HyroTester" en el color del equipo
-[05Dec2026 13:09:45.501] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK En el TAB NO sale el equipo
-[05Dec2026 13:09:45.501] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK No se usa el scoreboard de vanilla
-[05Dec2026 13:09:45.530] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Mafia) 1 miembro(s): JuanP3
-[05Dec2026 13:09:45.530] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Los Kitsune 狐) 3 miembro(s): HyroTester, Pepe, Kenji99
-[05Dec2026 13:09:47.005] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t05_chat_lista
-[05Dec2026 13:09:49.519] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t06_nombre_cabeza
-[05Dec2026 13:09:50.287] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] El equipo Los Kitsune 狐 fue disuelto.
-[05Dec2026 13:09:51.760] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Equipo disuelto
-[05Dec2026 13:09:51.761] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK La etiqueta desaparece al quedarse sin equipo
-[05Dec2026 13:09:52.797] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[05Dec2026 13:13:43.356] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[05Dec2026 13:13:43.379] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[05Dec2026 13:13:43.380] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[05Dec2026 13:13:43.381] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[05Dec2026 13:13:43.383] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[05Dec2026 13:13:43.391] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[05Dec2026 13:13:43.391] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[05Dec2026 13:13:43.392] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[05Dec2026 13:13:43.393] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[05Dec2026 13:13:43.655] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[05Dec2026 13:13:43.661] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[05Dec2026 13:13:43.662] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[05Dec2026 13:13:43.665] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[05Dec2026 13:13:43.666] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[05Dec2026 13:13:43.751] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[05Dec2026 13:13:43.920] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[05Dec2026 13:13:43.974] [Render thread/INFO] [net.minecraft.client.gui.screens.ConnectScreen/]: Connecting to localhost, 25565
+[05Dec2026 13:13:47.135] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[05Dec2026 13:13:52.816] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 1000
+[05Dec2026 13:13:52.820] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the weather to clear
+[05Dec2026 13:13:52.823] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Todos los cambios de dificultad fueron quitados.
+[05Dec2026 13:13:52.823] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No items were found on player HyroTester
+[05Dec2026 13:13:52.824] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Resistance to HyroTester
+[05Dec2026 13:13:52.825] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Saturation to HyroTester
+[05Dec2026 13:13:57.800] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK El servidor mandó los datos del menú
+[05Dec2026 13:13:57.801] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK El jugador de prueba es OP
+[05Dec2026 13:13:57.816] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 01_menu_principal
+[05Dec2026 13:14:01.305] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 7 misiones de ejemplo (hay 7)
+[05Dec2026 13:14:01.310] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 02_misiones
+[05Dec2026 13:14:04.786] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 70 cambios configurados (OP ve 70)
+[05Dec2026 13:14:04.787] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 0 cambios activos al empezar
+[05Dec2026 13:14:04.788] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 03_cambios_sin_activar
+[05Dec2026 13:14:05.392] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]                                         \n⚠ NUEVO CAMBIO DE DIFICULTAD ⚠\nDespertar de los Oni\nLos monstruos tienen +50% de vida.\n                                        
+[05Dec2026 13:14:05.395] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]                                         \n⚠ NUEVO CAMBIO DE DIFICULTAD ⚠\nCorazón Roto\nPierdes 1 corazón máximo.\n                                        
+[05Dec2026 13:14:06.771] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 04_aviso_en_pantalla
+[05Dec2026 13:14:08.783] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Corazón Roto: vida máxima 18 (es 18.0)
+[05Dec2026 13:14:08.784] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK 2 cambios activos (hay 2)
+[05Dec2026 13:14:11.892] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 05_cambios_activos
+[05Dec2026 13:14:15.285] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 06_editor_mision
+[05Dec2026 13:14:17.784] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Misión nueva creada por el OP desde el editor
+[05Dec2026 13:14:18.320] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 32 [Wheat] to HyroTester
+[05Dec2026 13:14:18.321] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 4 advancements
+[05Dec2026 13:14:21.265] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Granjero: progreso 32/32 (32)
+[05Dec2026 13:14:23.272] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Recompensa recibida: 16 de pan
+[05Dec2026 13:14:23.273] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK El trigo se entregó (queda 0)
+[05Dec2026 13:14:24.778] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Todas las recetas se borraron (quedan 0)
+[05Dec2026 13:14:26.847] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK La lista de misiones se puede desplazar (máx 318.0)
+[05Dec2026 13:14:26.961] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK La rueda baja con animación (a mitad de camino: 240)
+[05Dec2026 13:14:26.963] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 07a_desplazando
+[05Dec2026 13:14:28.894] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Llegó abajo del todo (318)
+[05Dec2026 13:14:28.895] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 07b_abajo
+[05Dec2026 13:14:29.459] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Applied effect Strength to HyroTester
+[05Dec2026 13:14:29.465] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Zombie
+[05Dec2026 13:14:31.382] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Zombi de prueba apareció
+[05Dec2026 13:14:31.414] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester has made the advancement [Monster Hunter]
+[05Dec2026 13:14:31.482] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 43 advancements
+[05Dec2026 13:14:34.897] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Matar: progreso del cazador de zombies (1/10)
+[05Dec2026 13:14:37.920] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 08_misiones_despues
+[05Dec2026 13:14:38.401] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Cambios automáticos ACTIVADOS. Próximo en 29 min.
+[05Dec2026 13:14:38.401] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]                                         \n⚠ NUEVO CAMBIO DE DIFICULTAD ⚠\nGarras Afiladas\nLos monstruos hacen +40% de daño.\n                                        
+[05Dec2026 13:14:39.875] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 09_chat_y_titulo
+[05Dec2026 13:14:41.380] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Siguiente cambio activado (activos: 3)
+[05Dec2026 13:14:41.380] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Modo automático encendido
+[05Dec2026 13:14:44.405] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 10_menu_final
+[05Dec2026 13:14:44.928] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Empieza con 3 vidas (tiene 3)
+[05Dec2026 13:14:45.865] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 11_vidas_hud
+[05Dec2026 13:14:46.399] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ❤ Perdiste una vida. Te quedan 2 vidas.
+[05Dec2026 13:14:46.401] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester was killed
+[05Dec2026 13:14:46.401] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed HyroTester
+[05Dec2026 13:14:51.369] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Al morir pierde una vida (quedan 2)
+[05Dec2026 13:14:52.876] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 12_dos_vidas
+[05Dec2026 13:14:53.409] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tus vidas ahora: 1
+[05Dec2026 13:14:53.410] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Vidas actualizadas (1 jugador(es)).
+[05Dec2026 13:14:53.410] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ☠ HyroTester perdió todas sus vidas y quedó eliminado.
+[05Dec2026 13:14:53.411] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester was killed
+[05Dec2026 13:14:53.411] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Killed HyroTester
+[05Dec2026 13:14:58.391] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Sin vidas (tiene 0)
+[05Dec2026 13:14:58.391] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Con 0 vidas queda eliminado (espectador)
+[05Dec2026 13:14:59.898] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 13_eliminado
+[05Dec2026 13:15:00.399] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Tus vidas ahora: 3
+[05Dec2026 13:15:00.399] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Vidas actualizadas (1 jugador(es)).
+[05Dec2026 13:15:02.381] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Un admin lo revive con /vidas dar (vidas 3)
+[05Dec2026 13:15:02.915] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Sistema de vidas desactivado
+[05Dec2026 13:15:02.915] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Misiones DESACTIVADAS
+[05Dec2026 13:15:04.890] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: vidas OFF
+[05Dec2026 13:15:04.891] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: misiones OFF
+[05Dec2026 13:15:04.891] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: cambios automáticos OFF
+[05Dec2026 13:15:07.902] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 14_menu_admin_off
+[05Dec2026 13:15:08.551] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ❤ Sistema de vidas ACTIVADO
+[05Dec2026 13:15:08.551] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Misiones ACTIVADAS — pulsa G para verlas
+[05Dec2026 13:15:10.414] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botones admin: todo ON otra vez
+[05Dec2026 13:15:13.367] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 15_menu_admin_on
+[05Dec2026 13:15:13.932] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No items were found on player HyroTester
+[05Dec2026 13:15:13.933] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gave 2 [Hardcore Heart] to HyroTester
+[05Dec2026 13:15:14.870] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Tengo el Corazón Hardcore en la mano
+[05Dec2026 13:15:16.528] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ❤ ¡Has ganado 1 corazón extra! (ahora tienes 10 corazones)
+[05Dec2026 13:15:16.561] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 63 advancements
+[05Dec2026 13:15:18.137] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Al comerlo: +1 corazón (18 → 20)
+[05Dec2026 13:15:18.137] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Se gastó 1 corazón
+[05Dec2026 13:15:18.640] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 19_corazon_extra
+[05Dec2026 13:15:18.905] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] HyroTester ahora tiene 0 corazones extra.
+[05Dec2026 13:15:19.877] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /corazones poner 0: vuelve a 18
+[05Dec2026 13:15:19.909] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Removed 1 item(s) from player HyroTester
+[05Dec2026 13:15:20.379] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK PvP automático encendido por defecto
+[05Dec2026 13:15:20.914] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ⚔ EL PVP SE HA ACTIVADO ⚔ ¡Cuidado con los demás jugadores!
+[05Dec2026 13:15:20.915] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP activado ahora (sigue en automático: cambiará solo en un tiempo al azar).
+[05Dec2026 13:15:22.890] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /pvp on: el PvP se activa
+[05Dec2026 13:15:23.895] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 16_pvp_activado
+[05Dec2026 13:15:24.428] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ✔ EL PVP SE HA DESACTIVADO Por ahora estás a salvo
+[05Dec2026 13:15:24.428] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP desactivado ahora (sigue en automático: cambiará solo en un tiempo al azar).
+[05Dec2026 13:15:26.370] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /pvp siguiente: el PvP se desactiva
+[05Dec2026 13:15:27.375] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 17_pvp_desactivado
+[05Dec2026 13:15:27.908] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP automático desactivado. PvP ahora: OFF
+[05Dec2026 13:15:29.884] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: PvP automático OFF
+[05Dec2026 13:15:32.940] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura 18_menu_pvp_off
+[05Dec2026 13:15:33.598] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] PvP automático ACTIVADO — el PvP se encenderá y apagará solo en momentos al azar
+[05Dec2026 13:15:35.440] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Botón admin: PvP automático ON otra vez
+[05Dec2026 13:15:37.882] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK /calendario abre el calendario
+[05Dec2026 13:15:37.883] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e01_calendario_sin_empezar
+[05Dec2026 13:15:37.914] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ━━ DÍA 1 · El despertar ━━\n¡Bienvenidos al Desafío Extremo! Durante 7 días la antigua leyenda del fin del mundo pondrá a prueba a todos. Cuida tus 3 vidas doradas, cumple las misiones y sobrevive. Que comience la aventura.
+[05Dec2026 13:15:39.395] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e02_dia_1_titulo
+[05Dec2026 13:15:40.866] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Día 1 activado (cliente ve día 1)
+[05Dec2026 13:15:40.899] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Nueva misión global: Leñadores del alba\nMina 96 Oak Log  (15 min)\nRecompensa: 8x Bread +1 ❤\nCastigo: -1 ❤ si no la completas
+[05Dec2026 13:15:43.878] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Misión global iniciada
+[05Dec2026 13:15:43.910] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ⚔ EL PVP SE HA ACTIVADO ⚔ ¡Cuidado con los demás jugadores!
+[05Dec2026 13:15:46.890] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK PvP activado
+[05Dec2026 13:15:46.891] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e03_hud_global_y_pvp
+[05Dec2026 13:15:48.888] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e04_calendario_dia_1
+[05Dec2026 13:15:50.958] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Panel de staff abierto
+[05Dec2026 13:15:50.959] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e05_panel_staff
+[05Dec2026 13:15:52.892] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Misiones globales: 70
+[05Dec2026 13:15:52.893] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e06_globales
+[05Dec2026 13:15:54.918] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Menú de bloqueos
+[05Dec2026 13:15:54.919] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e07_bloqueos
+[05Dec2026 13:15:56.904] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e08_editor_global
+[05Dec2026 13:15:56.937] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ✔ EL PVP SE HA DESACTIVADO Por ahora estás a salvo
+[05Dec2026 13:15:58.879] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK PvP desactivado
+[05Dec2026 13:15:58.880] [Render thread/INFO] [com.hyrostudio.hyromenus.HyroMenus/]: [AutoTest] OK Captura e09_pvp_off
+[05Dec2026 13:16:02.693] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Equipo creado: (Team Mafia)
+[05Dec2026 13:16:06.498] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK El servidor mandó los datos de equipos
+[05Dec2026 13:16:06.498] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Al empezar no tengo equipo
+[05Dec2026 13:16:06.498] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK El color Naranja (6) está en uso por Mafia
+[05Dec2026 13:16:06.501] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t01_crear_equipo
+[05Dec2026 13:16:08.482] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK No deja usar un color ocupado (Ese color ya lo usa el equipo Mafia. Elige otro.)
+[05Dec2026 13:16:10.432] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Equipo creado con cualquier letra: Los Ñandúes ☆
+[05Dec2026 13:16:10.433] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Color Verde (14) asignado
+[05Dec2026 13:16:12.473] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK No deja repetir el nombre de otro equipo
+[05Dec2026 13:16:13.010] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Los Ñandúes ☆) HyroTester: Buenas
+[05Dec2026 13:16:13.011] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Los Ñandúes ☆) HyroTester: ¿Listos para el Desafío Extremo?
+[05Dec2026 13:16:13.144] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Pepe añadido a (Team Los Ñandúes ☆)
+[05Dec2026 13:16:13.245] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Kenji99 añadido a (Team Los Ñandúes ☆)
+[05Dec2026 13:16:14.921] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Chat privado del equipo
+[05Dec2026 13:16:14.921] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK 3 miembros en el equipo (hay 3)
+[05Dec2026 13:16:17.481] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t02_principal
+[05Dec2026 13:16:19.476] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Cambiar a un color ocupado: rechazado
+[05Dec2026 13:16:21.492] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Color cambiado a Violeta (29)
+[05Dec2026 13:16:23.440] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Renombrado con letras japonesas
+[05Dec2026 13:16:25.967] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t03_gestion_colores
+[05Dec2026 13:16:28.977] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t04_invitar
+[05Dec2026 13:16:29.508] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Sobre la cabeza: el nick "HyroTester" en el color del equipo
+[05Dec2026 13:16:29.508] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK En el TAB NO sale el equipo
+[05Dec2026 13:16:29.509] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK No se usa el scoreboard de vanilla
+[05Dec2026 13:16:29.539] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Mafia) 1 miembro(s): JuanP3
+[05Dec2026 13:16:29.539] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] (Team Los Kitsune 狐) 3 miembro(s): HyroTester, Pepe, Kenji99
+[05Dec2026 13:16:30.946] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t05_chat_lista
+[05Dec2026 13:16:33.423] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Captura t06_nombre_cabeza
+[05Dec2026 13:16:34.224] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] El equipo Los Kitsune 狐 fue disuelto.
+[05Dec2026 13:16:35.665] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK Equipo disuelto
+[05Dec2026 13:16:35.666] [Render thread/INFO] [com.hyrostudio.hyroteams.HyroTeams/]: [TeamsAutoTest] OK La etiqueta desaparece al quedarse sin equipo
+[05Dec2026 13:16:36.702] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!

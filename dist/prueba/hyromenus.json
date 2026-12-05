@@ -47,9 +47,9 @@
     {
       "id": "minero",
       "name": "Minero Experto",
-      "description": "Mina 3 menas de diamante",
+      "description": "Mina 3 menas de diamante de pizarra profunda",
       "type": "mine",
-      "target": "#minecraft:diamond_ores",
+      "target": "minecraft:deepslate_diamond_ore",
       "amount": 3,
       "icon": "minecraft:diamond_pickaxe",
       "rewards": [
@@ -64,9 +64,9 @@
     {
       "id": "lenador",
       "name": "Leñador",
-      "description": "Tala 64 troncos",
+      "description": "Tala 64 troncos de roble",
       "type": "mine",
-      "target": "#minecraft:logs",
+      "target": "minecraft:oak_log",
       "amount": 64,
       "icon": "minecraft:iron_axe",
       "rewards": [
@@ -151,7 +151,7 @@
   "example_recipes_removed": true,
   "all_recipes_removed": true,
   "pvp_on": false,
-  "pvp_left": 870,
+  "pvp_left": 1680,
   "lives_enabled": true,
   "missions_enabled": true,
   "pvp_auto": true,
