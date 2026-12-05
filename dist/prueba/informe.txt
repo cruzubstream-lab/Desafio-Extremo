@@ -30,3 +30,11 @@ OK     Volvió a la Tierra
 OK     Combustible al volver: 50% (es 50)
 OK     Aterrizó en su plataforma
 OK     Captura 15_de_vuelta_en_la_tierra
+OK     Estructura casa_leyenda generada con cofre de botín
+OK     Captura 16_casa_leyenda
+OK     Estructura santuario generada con cofre de botín
+OK     Captura 16_santuario
+OK     Estructura pagoda generada con cofre de botín
+OK     Captura 16_pagoda
+OK     Estructura templo_oni generada con cofre de botín
+OK     Captura 16_templo_oni
