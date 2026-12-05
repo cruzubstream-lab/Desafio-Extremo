@@ -109,11 +109,6 @@ public class NaveEntity extends Entity {
     }
 
     @Override
-    public Entity getControllingPassenger() {
-        return null;
-    }
-
-    @Override
     public boolean isPickable() {
         return !isRemoved();
     }
