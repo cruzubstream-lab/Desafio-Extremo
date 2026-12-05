@@ -31,5 +31,11 @@
   "item.desafionaves.huevo_escorpion": "Huevo de escorpión de azufre",
   "item.desafionaves.huevo_medusa": "Huevo de medusa ácida",
   "entity.desafionaves.escorpion_azufre": "Escorpión de azufre",
-  "entity.desafionaves.medusa_acida": "Medusa ácida"
+  "entity.desafionaves.medusa_acida": "Medusa ácida",
+  "item.desafionaves.huevo_golem": "Huevo de gólem de basalto",
+  "item.desafionaves.huevo_ave": "Huevo de ave de ceniza",
+  "item.desafionaves.huevo_gusano": "Huevo de gusano de azufre",
+  "entity.desafionaves.golem_basalto": "Gólem de basalto",
+  "entity.desafionaves.ave_ceniza": "Ave de ceniza",
+  "entity.desafionaves.gusano_azufre": "Gusano de azufre"
 }

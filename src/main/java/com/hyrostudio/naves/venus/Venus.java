@@ -120,6 +120,22 @@ public final class Venus {
             () -> EntityType.Builder.<MedusaAcida>of(MedusaAcida::new, MobCategory.MONSTER).sized(1.0F, 2.0F).fireImmune()
                     .clientTrackingRange(8).build("medusa_acida"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<GolemBasalto>> GOLEM = ENTITIES.register("golem_basalto",
+            () -> EntityType.Builder.<GolemBasalto>of(GolemBasalto::new, MobCategory.MONSTER).sized(1.6F, 2.6F).fireImmune()
+                    .clientTrackingRange(10).build("golem_basalto"));
+    public static final DeferredHolder<EntityType<?>, EntityType<AveCeniza>> AVE = ENTITIES.register("ave_ceniza",
+            () -> EntityType.Builder.<AveCeniza>of(AveCeniza::new, MobCategory.MONSTER).sized(1.2F, 0.6F).fireImmune()
+                    .clientTrackingRange(10).build("ave_ceniza"));
+    public static final DeferredHolder<EntityType<?>, EntityType<GusanoAzufre>> GUSANO = ENTITIES.register("gusano_azufre",
+            () -> EntityType.Builder.<GusanoAzufre>of(GusanoAzufre::new, MobCategory.MONSTER).sized(0.6F, 0.45F).fireImmune()
+                    .clientTrackingRange(8).build("gusano_azufre"));
+
+    public static final DeferredItem<Item> HUEVO_GOLEM = ITEMS.register("huevo_golem",
+            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(GOLEM, 0x2E2B2D, 0xFF6A1A, new Item.Properties()));
+    public static final DeferredItem<Item> HUEVO_AVE = ITEMS.register("huevo_ave",
+            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(AVE, 0x5C5A57, 0xFFB347, new Item.Properties()));
+    public static final DeferredItem<Item> HUEVO_GUSANO = ITEMS.register("huevo_gusano",
+            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(GUSANO, 0xE8D33A, 0x8A6B12, new Item.Properties()));
     public static final DeferredItem<Item> HUEVO_ESCORPION = ITEMS.register("huevo_escorpion",
             () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(ESCORPION, 0xD9A62E, 0x5A3C12, new Item.Properties()));
     public static final DeferredItem<Item> HUEVO_MEDUSA = ITEMS.register("huevo_medusa",

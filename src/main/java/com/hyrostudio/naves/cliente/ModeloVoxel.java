@@ -27,6 +27,8 @@ public final class ModeloVoxel {
 
     public final List<Caja> cajas = new ArrayList<>();
     public final Map<Integer, float[]> pivotes = new HashMap<>();
+    /** Donde va el gorro de Navidad: x, y, z (bloques) y ancho de la cabeza. Null = sin gorro. */
+    public float[] gorro = null;
 
     private static final Map<String, ModeloVoxel> CACHE = new HashMap<>();
 
@@ -53,6 +55,11 @@ public final class ModeloVoxel {
                 if (root.has("pivots")) {
                     for (Map.Entry<String, JsonElement> p : root.getAsJsonObject("pivots").entrySet()) {
                         JsonArray a = p.getValue().getAsJsonArray();
+                        if (p.getKey().equals("gorro")) {
+                            m.gorro = new float[]{a.get(0).getAsFloat() * v, a.get(1).getAsFloat() * v, a.get(2).getAsFloat() * v, a.get(3).getAsFloat() * v};
+                            continue;
+                        }
+                        if (!p.getKey().chars().allMatch(Character::isDigit)) continue;
                         m.pivotes.put(Integer.parseInt(p.getKey()),
                                 new float[]{a.get(0).getAsFloat() * v, a.get(1).getAsFloat() * v, a.get(2).getAsFloat() * v});
                     }

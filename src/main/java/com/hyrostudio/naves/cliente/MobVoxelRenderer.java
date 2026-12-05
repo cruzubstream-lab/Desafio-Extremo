@@ -55,6 +55,28 @@ public class MobVoxelRenderer<T extends Mob> extends EntityRenderer<T> {
             m.render(ps.last(), vc, light, overlay, 1F, g);
             ps.popPose();
         }
+        // alas (9 y 10): aleteo; brazos (11 y 12): balanceo al caminar
+        for (int g = 9; g <= 12; g++) {
+            float[] p = m.pivote(g);
+            if (p == null) continue;
+            ps.pushPose();
+            ps.translate(p[0], p[1], p[2]);
+            if (g <= 10) ps.mulPose(Axis.ZP.rotationDegrees((g == 9 ? 1 : -1) * Mth.sin(t * 0.45F) * 32F));
+            else ps.mulPose(Axis.XP.rotationDegrees((g == 11 ? 1 : -1) * Mth.sin(pos * 1.1F) * 28F * vel
+                    + (e.isAggressive() ? -20F : 0F) + (e.swinging ? -50F * Mth.sin(e.getAttackAnim(pt) * Mth.PI) : 0F)));
+            ps.translate(-p[0], -p[1], -p[2]);
+            m.render(ps.last(), vc, light, overlay, 1F, g);
+            ps.popPose();
+        }
+        // gorro de Navidad en la cabeza
+        if (m.gorro != null && !e.isInvisible()) {
+            ps.pushPose();
+            ps.translate(m.gorro[0], m.gorro[1], m.gorro[2]);
+            ps.mulPose(Axis.YP.rotationDegrees(180F));
+            int var = GorroNavidad.variante(e.getUUID());
+            GorroNavidad.gorro(ps.last(), buf.getBuffer(RenderType.entityCutoutNoCull(GorroNavidad.TEXTURA)), light, overlay, m.gorro[3], var);
+            ps.popPose();
+        }
         // cola (3) y tentaculos (4): balanceo desde el pivote
         for (int g = 3; g <= 4; g++) {
             float[] p = m.pivote(g);

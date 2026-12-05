@@ -47,6 +47,24 @@
         "weight": 20,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "desafionaves:golem_basalto",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "desafionaves:ave_ceniza",
+        "weight": 18,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "desafionaves:gusano_azufre",
+        "weight": 35,
+        "minCount": 3,
+        "maxCount": 5
       }
     ],
     "creature": [],

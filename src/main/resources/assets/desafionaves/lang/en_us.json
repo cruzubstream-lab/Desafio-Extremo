@@ -31,5 +31,11 @@
   "item.desafionaves.huevo_escorpion": "Huevo de escorpión de azufre",
   "item.desafionaves.huevo_medusa": "Huevo de medusa ácida",
   "entity.desafionaves.escorpion_azufre": "Escorpión de azufre",
-  "entity.desafionaves.medusa_acida": "Medusa ácida"
+  "entity.desafionaves.medusa_acida": "Medusa ácida",
+  "item.desafionaves.huevo_golem": "Basalt Golem Spawn Egg",
+  "item.desafionaves.huevo_ave": "Ash Bird Spawn Egg",
+  "item.desafionaves.huevo_gusano": "Sulfur Worm Spawn Egg",
+  "entity.desafionaves.golem_basalto": "Basalt Golem",
+  "entity.desafionaves.ave_ceniza": "Ash Bird",
+  "entity.desafionaves.gusano_azufre": "Sulfur Worm"
 }

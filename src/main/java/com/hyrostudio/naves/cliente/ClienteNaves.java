@@ -51,6 +51,9 @@ public final class ClienteNaves {
             e.registerEntityRenderer(NavesMod.NAVE_GRANDE.get(), NaveRenderer::new);
             e.registerEntityRenderer(Venus.ESCORPION.get(), c -> new MobVoxelRenderer<>(c, "escorpion", 1.0F, 0.8F, false));
             e.registerEntityRenderer(Venus.MEDUSA.get(), c -> new MobVoxelRenderer<>(c, "medusa", 1.0F, 0.6F, true));
+            e.registerEntityRenderer(Venus.GOLEM.get(), c -> new MobVoxelRenderer<>(c, "golem", 1.0F, 0F, false));
+            e.registerEntityRenderer(Venus.AVE.get(), c -> new MobVoxelRenderer<>(c, "ave", 1.0F, 0F, true));
+            e.registerEntityRenderer(Venus.GUSANO.get(), c -> new MobVoxelRenderer<>(c, "gusano", 1.0F, 0F, false));
         }
 
         @SubscribeEvent

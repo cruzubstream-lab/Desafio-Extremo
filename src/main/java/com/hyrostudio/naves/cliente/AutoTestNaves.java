@@ -126,6 +126,9 @@ public final class AutoTestNaves {
             cmd("lluviaacida on");
             cmd("summon desafionaves:escorpion_azufre ~3 ~ ~6 {NoAI:1b}");
             cmd("summon desafionaves:medusa_acida ~-3 ~2 ~7 {NoAI:1b}");
+            cmd("summon desafionaves:golem_basalto ~-1 ~ ~10 {NoAI:1b,Rotation:[200f,0f]}");
+            cmd("summon desafionaves:ave_ceniza ~-6 ~3 ~8 {NoAI:1b,Rotation:[210f,0f]}");
+            cmd("summon desafionaves:gusano_azufre ~1 ~ ~4 {NoAI:1b,Rotation:[210f,0f]}");
             cmd("give @s desafionaves:espada_venusita");
         });
         paso(l, "foto mobs", () -> true, 80, () -> foto("13b_mobs_y_lluvia_acida"));
@@ -133,6 +136,9 @@ public final class AutoTestNaves {
             cmd("lluviaacida off");
             cmd("kill @e[type=desafionaves:escorpion_azufre]");
             cmd("kill @e[type=desafionaves:medusa_acida]");
+            cmd("kill @e[type=desafionaves:golem_basalto]");
+            cmd("kill @e[type=desafionaves:ave_ceniza]");
+            cmd("kill @e[type=desafionaves:gusano_azufre]");
             cmd("place feature desafionaves:ruina_venus ~18 ~ ~4");
             cmd("place feature desafionaves:nave_estrellada ~-18 ~ ~6");
             cmd("place feature desafionaves:arbol_venus ~6 ~ ~-8");
