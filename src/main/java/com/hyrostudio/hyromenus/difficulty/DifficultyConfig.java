@@ -207,7 +207,7 @@ public final class DifficultyConfig {
         c.add(ch("Tierra Maldita II", "+25% de probabilidad de bloques vacíos.", "minecraft:dirt", "drop_loss", 0.25));
         c.add(ch("Armadura Oxidada III", "Tu armadura protege otro 25% menos.", "minecraft:chainmail_chestplate", "armor", -0.25));
         c.add(ch("Sangre Fría IV", "Los monstruos tienen el doble de vida.", "minecraft:wither_skeleton_skull", "mob_health", 1.0));
-        c.add(ch("Garras Afiladas V", "Los monstruos hacen +75% de daño y tienen Fuerza III.", "minecraft:netherite_sword", "mob_damage", 0.75, "mob_effects", "minecraft:strength:2"));
+        c.add(ch("Garras Afiladas V", "Los monstruos hacen +75% de daño y tienen Fuerza III.", "minecraft:diamond_sword", "mob_damage", 0.75, "mob_effects", "minecraft:strength:2"));
         c.add(ch("Noche Eterna", "El sol no vuelve a salir.", "minecraft:clock", "eternal_night", true));
         r.add("cambios", c);
         return r;

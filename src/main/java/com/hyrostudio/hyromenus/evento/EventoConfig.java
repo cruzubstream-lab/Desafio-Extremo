@@ -20,7 +20,18 @@ import java.nio.file.Path;
 public final class EventoConfig {
     private EventoConfig() {}
 
-    static final int VERSION = 3;
+    static final int VERSION = 4;
+
+    /** Todo lo de netherita queda bloqueado (dia 99 = nunca). */
+    static final String[][] NETHERITA = {
+            {"ancient_debris", "Escombros ancestrales"}, {"netherite_scrap", "Fragmento de netherita"},
+            {"netherite_ingot", "Lingote de netherita"}, {"netherite_block", "Bloque de netherita"},
+            {"netherite_upgrade_smithing_template", "Plantilla de mejora de netherita"},
+            {"netherite_sword", "Espada de netherita"}, {"netherite_axe", "Hacha de netherita"},
+            {"netherite_pickaxe", "Pico de netherita"}, {"netherite_shovel", "Pala de netherita"},
+            {"netherite_hoe", "Azada de netherita"}, {"netherite_helmet", "Casco de netherita"},
+            {"netherite_chestplate", "Pechera de netherita"}, {"netherite_leggings", "Grebas de netherita"},
+            {"netherite_boots", "Botas de netherita"}, {"lodestone", "Magnetita"}};
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     private static JsonObject root = new JsonObject();
 
@@ -39,6 +50,11 @@ public final class EventoConfig {
             if (!root.has("version") || root.get("version").getAsInt() < VERSION) {   // misiones globales mas dificiles
                 root.add("misiones_globales", defaults().getAsJsonArray("misiones_globales"));
                 root.add("dias", defaults().getAsJsonArray("dias"));
+                JsonArray bl = root.has("desbloqueos") ? root.getAsJsonArray("desbloqueos") : new JsonArray();
+                java.util.Set<String> ya = new java.util.HashSet<>();
+                for (var e : bl) ya.add(e.getAsJsonObject().get("id").getAsString());
+                for (String[] n : NETHERITA) if (!ya.contains("minecraft:" + n[0])) bl.add(desb("item", "minecraft:" + n[0], 99, n[1]));
+                root.add("desbloqueos", bl);
                 root.addProperty("version", VERSION);
                 Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
             }
@@ -152,7 +168,7 @@ public final class EventoConfig {
                 "El Nether ha despertado. Las llamas devoran a los débiles; solo los más fuertes volverán."));
         d.add(diaInfo(6, "La caza de los oni", "minecraft:ender_eye", "Los demonios caminan entre ustedes",
                 "Los oni ya no se esconden. Cazad o sed cazados: hoy no hay lugar seguro."));
-        d.add(diaInfo(7, "El juicio final", "minecraft:netherite_sword", "Solo una leyenda quedará en pie",
+        d.add(diaInfo(7, "El juicio final", "minecraft:diamond_sword", "Solo una leyenda quedará en pie",
                 "Ha llegado el último día. Todo lo vivido os ha traído hasta aquí. Que la leyenda decida vuestro destino."));
         r.add("dias", d);
 
@@ -165,10 +181,7 @@ public final class EventoConfig {
         b.add(desb("item", "desafionaves:nave_grande", 4, "Nave grande"));
         b.add(desb("item", "desafionaves:plataforma", 4, "Plataforma de despegue"));
         b.add(desb("item", "desafionaves:combustible", 4, "Bidón de combustible"));
-        for (String n : new String[]{"netherite_sword", "netherite_axe", "netherite_pickaxe", "netherite_shovel", "netherite_hoe",
-                "netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots"}) {
-            b.add(desb("item", "minecraft:" + n, 99, n.replace('_', ' ')));
-        }
+        for (String[] n : NETHERITA) b.add(desb("item", "minecraft:" + n[0], 99, n[1]));
         r.add("desbloqueos", b);
 
         JsonArray g = new JsonArray();
@@ -240,7 +253,7 @@ public final class EventoConfig {
         g.add(global(6, "Phantoms nocturnos", "kill", D + "phantom", 8, D + "phantom_membrane", st(D + "elytra", 1)));
         g.add(global(6, "Arsenal de flechas", "collect", D + "arrow", 256, D + "spectral_arrow", st(D + "spectral_arrow", 32)));
         // ---- Dia 7
-        g.add(global(7, "El último refugio", "craft", D + "beacon", 1, D + "beacon", st(D + "netherite_scrap", 2)));
+        g.add(global(7, "El último refugio", "craft", D + "beacon", 1, D + "beacon", st(D + "diamond", 4)));
         g.add(global(7, "Exterminio", "kill", D + "creeper", 40, D + "creeper_head", st(D + "diamond_block", 2)));
         g.add(global(7, "Corazón del Wither", "kill", D + "wither_skeleton", 16, D + "wither_skeleton_skull", st(D + "nether_star", 1)));
         g.add(global(7, "Tesoro final", "collect", D + "diamond", 32, D + "diamond", st(D + "enchanted_golden_apple", 2)));
@@ -249,7 +262,7 @@ public final class EventoConfig {
         g.add(global(7, "Muralla eterna", "mine", D + "deepslate", 256, D + "cobbled_deepslate", st(D + "experience_bottle", 24)));
         g.add(global(7, "Ofrenda dorada", "collect", D + "gold_block", 8, D + "gold_block", st(D + "enchanted_golden_apple", 1)));
         g.add(global(7, "Sombras del End", "kill", D + "enderman", 24, D + "ender_eye", st(D + "dragon_breath", 4)));
-        g.add(global(7, "La leyenda", "craft", D + "diamond_sword", 8, D + "diamond_sword", st(D + "netherite_ingot", 1)));
+        g.add(global(7, "La leyenda", "craft", D + "diamond_sword", 8, D + "diamond_sword", st(D + "enchanted_golden_apple", 1)));
         r.add("misiones_globales", g);
         return r;
     }

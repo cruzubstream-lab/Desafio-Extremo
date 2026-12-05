@@ -37,6 +37,12 @@ public final class Bloqueos {
     public static final ResourceLocation STORAGE = ResourceLocation.fromNamespaceAndPath("desafio", "bloqueos");
     private static final Map<String, String> DIMS = new HashMap<>();
     private static final Map<String, String> ITEMS = new HashMap<>();
+    /** Bloqueados para todo el evento (dia 99): ni se pueden tener, ni recoger, ni minar. */
+    private static final java.util.Set<String> PERMANENTES = new java.util.HashSet<>();
+
+    static boolean permanente(ItemStack st) {
+        return !st.isEmpty() && PERMANENTES.contains(BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
+    }
 
     public static int diaAlcanzado(MinecraftServer server) {
         int max = 0;
@@ -47,6 +53,7 @@ public final class Bloqueos {
     public static void actualizar(MinecraftServer server) {
         DIMS.clear();
         ITEMS.clear();
+        PERMANENTES.clear();
         int dia = diaAlcanzado(server);
         for (JsonElement el : EventoConfig.desbloqueos()) {
             JsonObject o = el.getAsJsonObject();
@@ -54,7 +61,10 @@ public final class Bloqueos {
             if (d <= dia) continue;
             String motivo = d >= 99 ? "Bloqueado durante el evento" : "Se desbloquea el día " + d;
             if ("dimension".equals(ServerLogic.str(o, "tipo", ""))) DIMS.put(ServerLogic.str(o, "id", ""), motivo);
-            else ITEMS.put(ServerLogic.str(o, "id", ""), motivo);
+            else {
+                ITEMS.put(ServerLogic.str(o, "id", ""), motivo);
+                if (d >= 99) PERMANENTES.add(ServerLogic.str(o, "id", ""));
+            }
         }
         CompoundTag root = new CompoundTag();
         CompoundTag dims = new CompoundTag();
@@ -108,16 +118,47 @@ public final class Bloqueos {
         if (bloquearUso(e.getEntity(), e.getEntity().getMainHandItem())) e.setCanceled(true);
     }
 
+    /** No se pueden romper bloques bloqueados (p. ej. escombros ancestrales). */
+    @SubscribeEvent
+    public static void onRomper(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || exento(p) || ITEMS.isEmpty()) return;
+        ItemStack como = new ItemStack(e.getState().getBlock().asItem());
+        if (permanente(como)) {
+            e.setCanceled(true);
+            p.displayClientMessage(Component.literal("§cEse bloque está bloqueado."), true);
+        }
+    }
+
+    /** No se pueden recoger objetos bloqueados del suelo. */
+    @SubscribeEvent
+    public static void onRecoger(net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent.Pre e) {
+        if (!(e.getPlayer() instanceof ServerPlayer p) || exento(p) || ITEMS.isEmpty()) return;
+        if (permanente(e.getItemEntity().getItem())) e.setCanPickup(net.neoforged.neoforge.common.util.TriState.FALSE);
+    }
+
     @SubscribeEvent
     public static void onTick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || exento(p) || ITEMS.isEmpty()) return;
         // no se puede sacar el resultado de un crafteo bloqueado
-        if (p.containerMenu instanceof CraftingMenu || p.containerMenu instanceof InventoryMenu) {
-            Slot res = p.containerMenu.getSlot(0);
+        int salida = p.containerMenu instanceof CraftingMenu || p.containerMenu instanceof InventoryMenu ? 0
+                : p.containerMenu instanceof net.minecraft.world.inventory.SmithingMenu ? 3
+                : p.containerMenu instanceof net.minecraft.world.inventory.AbstractFurnaceMenu ? 2 : -1;
+        if (salida >= 0) {
+            Slot res = p.containerMenu.getSlot(salida);
             if (motivoItem(res.getItem()) != null) {
                 res.set(ItemStack.EMPTY);
                 if (p.tickCount % 40 == 0) p.displayClientMessage(Component.literal("§cEse crafteo está bloqueado por ahora."), true);
             }
+        }
+        // objetos bloqueados en el inventario: desaparecen (no se pueden tener)
+        if (p.tickCount % 20 == 0) {
+            var inv = p.getInventory();
+            boolean quitado = false;
+            for (int i = 0; i < inv.items.size(); i++) {
+                if (permanente(inv.items.get(i))) { inv.items.set(i, ItemStack.EMPTY); quitado = true; }
+            }
+            if (permanente(inv.offhand.get(0))) { inv.offhand.set(0, ItemStack.EMPTY); quitado = true; }
+            if (quitado) p.displayClientMessage(Component.literal("§cLa netherita y los objetos bloqueados no se pueden tener."), true);
         }
         // armadura bloqueada: se quita
         if (p.tickCount % 20 == 0) {
@@ -125,7 +166,7 @@ public final class Bloqueos {
                 ItemStack st = p.getItemBySlot(s);
                 if (motivoItem(st) != null) {
                     p.setItemSlot(s, ItemStack.EMPTY);
-                    if (!p.getInventory().add(st)) p.drop(st, false);
+                    if (!permanente(st) && !p.getInventory().add(st)) p.drop(st, false);
                     p.displayClientMessage(Component.literal("§cEsa armadura está bloqueada por ahora."), true);
                 }
             }

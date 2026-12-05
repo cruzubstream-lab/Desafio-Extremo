@@ -49,9 +49,15 @@ public final class MenuConfig {
                 save();
             }
             // Una sola vez: misiones diarias propias de cada dia del evento
-            if (!root.has("misiones_por_dia_v1")) {
-                for (JsonElement e : misionesPorDia()) missions().add(e);
+            if (!root.has("misiones_por_dia_v2")) {       // v2: sin nada de netherita
+                JsonArray ms = missions();
+                for (int i = ms.size() - 1; i >= 0; i--) {
+                    String id = ms.get(i).getAsJsonObject().has("id") ? ms.get(i).getAsJsonObject().get("id").getAsString() : "";
+                    if (id.matches("dia[1-7]_.*")) ms.remove(i);
+                }
+                for (JsonElement e : misionesPorDia()) ms.add(e);
                 root.addProperty("misiones_por_dia_v1", true);
+                root.addProperty("misiones_por_dia_v2", true);
                 save();
             }
             String msg = missions().size() + " misiones y " + recipes().size() + " recetas cargadas.";
@@ -196,14 +202,14 @@ public final class MenuConfig {
         a.add(dia(newMission("dia5_varas_de_fuego", "Varas de fuego", "Entrega 8 varas de blaze", "collect", "minecraft:blaze_rod", 8, "minecraft:blaze_rod", stacks(stack("minecraft:brewing_stand", 1), stack("minecraft:nether_wart", 16)), false), 5));
         a.add(dia(newMission("dia5_oro_del_inframundo", "Oro del inframundo", "Mina 32 menas de oro del Nether", "mine", "minecraft:nether_gold_ore", 32, "minecraft:nether_gold_ore", stacks(stack("minecraft:golden_apple", 3)), false), 5));
         a.add(dia(newMission("dia5_cazador_de_ghasts", "Cazador de ghasts", "Mata 3 ghasts", "kill", "minecraft:ghast", 3, "minecraft:ghast_spawn_egg", stacks(stack("minecraft:diamond", 4)), false), 5));
-        a.add(dia(newMission("dia6_escombros_antiguos", "Escombros antiguos", "Mina 4 escombros ancestrales", "mine", "minecraft:ancient_debris", 4, "minecraft:ancient_debris", stacks(stack("minecraft:netherite_scrap", 2)), false), 6));
+        a.add(dia(newMission("dia6_cuarzo", "Cuarzo del Nether", "Mina 48 menas de cuarzo del Nether", "mine", "minecraft:nether_quartz_ore", 48, "minecraft:quartz", stacks(stack("minecraft:diamond", 3)), false), 6));
         a.add(dia(newMission("dia6_ojos_de_ender", "Ojos de ender", "Craftea 6 ojos de ender", "craft", "minecraft:ender_eye", 6, "minecraft:ender_eye", stacks(stack("minecraft:ender_pearl", 6)), false), 6));
         a.add(dia(newMission("dia6_esqueletos_marchitos", "Esqueletos marchitos", "Mata 10 esqueletos wither", "kill", "minecraft:wither_skeleton", 10, "minecraft:wither_skeleton_spawn_egg", stacks(stack("minecraft:diamond", 5)), false), 6));
         a.add(dia(newMission("dia6_encantador", "Encantador", "Craftea una mesa de encantamientos", "craft", "minecraft:enchanting_table", 1, "minecraft:enchanting_table", stacks(stack("minecraft:lapis_lazuli", 32)), false), 6));
-        a.add(dia(newMission("dia7_lingote_legendario", "Lingote legendario", "Craftea un lingote de netherita", "craft", "minecraft:netherite_ingot", 1, "minecraft:netherite_ingot", stacks(stack("minecraft:totem_of_undying", 1)), false), 7));
+        a.add(dia(newMission("dia7_manzanas_doradas", "Manzanas doradas", "Craftea 4 manzanas de oro", "craft", "minecraft:golden_apple", 4, "minecraft:golden_apple", stacks(stack("minecraft:totem_of_undying", 1)), false), 7));
         a.add(dia(newMission("dia7_exterminador", "Exterminador", "Mata 50 mobs de cualquier tipo", "kill", "*", 50, "minecraft:iron_sword", stacks(stack("minecraft:enchanted_golden_apple", 1)), false), 7));
         a.add(dia(newMission("dia7_endermen", "Endermen", "Mata 15 endermen", "kill", "minecraft:enderman", 15, "minecraft:enderman_spawn_egg", stacks(stack("minecraft:ender_eye", 4)), false), 7));
-        a.add(dia(newMission("dia7_tesoro_final", "Tesoro final", "Entrega 16 diamantes", "collect", "minecraft:diamond", 16, "minecraft:diamond", stacks(stack("minecraft:netherite_ingot", 1)), false), 7));
+        a.add(dia(newMission("dia7_tesoro_final", "Tesoro final", "Entrega 16 diamantes", "collect", "minecraft:diamond", 16, "minecraft:diamond", stacks(stack("minecraft:enchanted_golden_apple", 1)), false), 7));
         return a;
     }
 

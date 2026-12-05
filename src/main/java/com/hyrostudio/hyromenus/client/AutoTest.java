@@ -391,6 +391,22 @@ public final class AutoTest {
             cmd(mc, "effect clear @s");
             cmd(mc, "kill @e[type=!player]");
         });
+        // ---- netherita bloqueada del todo
+        at(s, 10, () -> {
+            cmd(mc, "gamemode survival");
+            cmd(mc, "give @s minecraft:netherite_sword");
+            cmd(mc, "give @s minecraft:netherite_ingot 3");
+            cmd(mc, "give @s minecraft:ancient_debris 2");
+        });
+        at(s, 60, () -> {
+            boolean hay = false;
+            for (var st : mc.player.getInventory().items) {
+                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getPath().contains("netherite")
+                        || st.is(net.minecraft.world.item.Items.ANCIENT_DEBRIS)) hay = true;
+            }
+            check(!hay, "La netherita no se puede tener (se quita del inventario)");
+            shot(mc, "x01_netherita_bloqueada");
+        });
         // ---- misiones diarias por dia y mision fijada en pantalla
         at(s, 10, () -> {
             cmd(mc, "evento activar 1");
