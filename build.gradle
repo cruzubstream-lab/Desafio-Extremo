@@ -1,0 +1,54 @@
+buildscript {
+    repositories {
+        gradlePluginPortal()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+    dependencies {
+        // ModDevGradle (herramienta oficial de NeoForge para compilar mods)
+        classpath 'net.neoforged.moddev:net.neoforged.moddev.gradle.plugin:2.0.+'
+    }
+}
+
+apply plugin: 'java-library'
+apply plugin: 'net.neoforged.moddev'
+
+version = '1.0.0'
+group = 'com.hyrostudio.naves'
+
+base {
+    archivesName = 'desafionaves-neoforge-1.21.1'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.172'
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        // Prueba automatica: entra a un servidor local, abre los menus y saca capturas (ver AutoTest.java)
+        autotest {
+            client()
+            gameDirectory = project.file('run-test')
+            systemProperty 'hyromenus.autotest', 'true'
+            programArguments.addAll('--username', 'HyroTester', '--quickPlayMultiplayer', 'localhost:25565',
+                    '--width', '1280', '--height', '720')
+        }
+    }
+
+    mods {
+        desafionaves {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

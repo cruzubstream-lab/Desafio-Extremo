@@ -1,0 +1,13 @@
+{
+  "type": "desafionaves:espacio",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "desafionaves:espacio",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

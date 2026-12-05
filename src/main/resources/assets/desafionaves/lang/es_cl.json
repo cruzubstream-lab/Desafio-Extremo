@@ -1,0 +1,15 @@
+{
+  "item.desafionaves.nave_pequena": "Nave pequeña (1 persona)",
+  "item.desafionaves.nave_mediana": "Nave mediana (3 personas)",
+  "item.desafionaves.nave_grande": "Nave grande (5 personas)",
+  "item.desafionaves.combustible": "Bidón de combustible",
+  "block.desafionaves.plataforma": "Plataforma de despegue",
+  "entity.desafionaves.nave_pequena": "Nave pequeña",
+  "entity.desafionaves.nave_mediana": "Nave mediana",
+  "entity.desafionaves.nave_grande": "Nave grande",
+  "key.categories.desafionaves": "Desafío Extremo: Naves",
+  "key.desafionaves.panel": "Panel de vuelo de la nave",
+  "itemGroup.desafionaves.naves": "Naves espaciales",
+  "biome.desafionaves.venus": "Venus",
+  "biome.desafionaves.espacio": "Espacio"
+}

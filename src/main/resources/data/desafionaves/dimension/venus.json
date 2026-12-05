@@ -1,0 +1,11 @@
+{
+  "type": "desafionaves:venus",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "desafionaves:venus",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "desafionaves:venus"
+    }
+  }
+}

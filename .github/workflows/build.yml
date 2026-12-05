@@ -1,0 +1,99 @@
+name: Compilar y probar naves
+
+on:
+  push:
+    paths-ignore:
+      - 'dist/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar
+        run: chmod +x gradlew && ./gradlew build --no-daemon
+
+      # ------------------------------------------------ servidor de prueba
+      - name: Instalar servidor NeoForge 1.21.1 de prueba
+        run: |
+          mkdir -p srv && cd srv
+          curl -sSfL -o installer.jar https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-installer.jar
+          java -jar installer.jar --installServer > install.log 2>&1
+          mkdir -p mods && cp ../build/libs/*.jar mods/
+          echo "eula=true" > eula.txt
+          printf 'online-mode=false\nenforce-secure-profile=false\nspawn-protection=0\ndifficulty=easy\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-monsters=false\nmotd=Naves prueba\n' > server.properties
+          UUID=$(python3 -c "import hashlib,uuid;b=bytearray(hashlib.md5(b'OfflinePlayer:HyroTester').digest());b[6]=(b[6]&0x0f)|0x30;b[8]=(b[8]&0x3f)|0x80;print(uuid.UUID(bytes=bytes(b)))")
+          echo "[{\"uuid\":\"$UUID\",\"name\":\"HyroTester\",\"level\":4,\"bypassesPlayerLimit\":false}]" > ops.json
+          echo "-Xmx2G" > user_jvm_args.txt
+
+      - name: Arrancar servidor
+        run: |
+          cd srv
+          mkfifo consola
+          (tail -f consola | ./run.sh nogui > server.log 2>&1) &
+          sleep 1; exec 3>consola
+          for i in $(seq 1 180); do grep -q 'Done (' server.log && break; sleep 2; done
+          grep 'Done (' server.log || (tail -50 server.log; exit 1)
+
+      - name: Jugador de prueba (cliente real con pantalla virtual)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils imagemagick x11-apps > /dev/null
+          mkdir -p run-test/config run-test/screenshots diag
+          # sin ventana de carga temprana (se cuelga en pantallas virtuales) y opciones ligeras
+          printf 'earlyWindowControl = false\n' > run-test/config/fml.toml
+          printf 'onboardAccessibility:false\nnarrator:0\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\nguiScale:2\npauseOnLostFocus:false\njoinedFirstServer:true\nskipMultiplayerWarning:true\ntutorialStep:none\nsoundCategory_master:0.0\n' > run-test/options.txt
+          export LIBGL_ALWAYS_SOFTWARE=1
+          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
+          export DISPLAY=:99
+          (./gradlew runAutotest --no-daemon > cliente.log 2>&1; echo "cliente terminó") &
+          for i in $(seq 1 60); do
+            sleep 20
+            import -window root diag/pantalla_$(printf '%02d' $i).png 2>/dev/null || true
+            if grep -q "AutoTest.*\(Captura 10_menu_final\)" run-test/logs/latest.log 2>/dev/null; then echo "prueba terminada"; fi
+            if ! pgrep -f "runAutotest|DevLaunch" > /dev/null; then echo "cliente cerrado"; break; fi
+            if [ $i -eq 15 ]; then for p in $(pgrep -f DevLaunch); do jstack $p > diag/hilos.txt 2>&1 || true; done; fi
+          done
+          pkill -f DevLaunch || true
+          grep -a "AutoTest\|Connecting\|ERROR" cliente.log | cut -c1-300 | tail -60 || true
+
+      - name: Comandos en la consola del servidor y apagar
+        if: always()
+        run: |
+          cd srv
+          echo "list" > consola; sleep 3
+          echo "stop" > consola
+          for i in $(seq 1 60); do pgrep -f 'neoforge' > /dev/null || break; sleep 2; done
+          tail -40 server.log
+
+      - name: Guardar jar, informe y capturas en dist/
+        if: always()
+        run: |
+          mkdir -p dist/prueba
+          rm -rf dist/*.jar dist/prueba && mkdir -p dist/prueba
+          cp build/libs/*.jar dist/ || true
+          cp run-test/screenshots/*.png dist/prueba/ 2>/dev/null || true
+          cp run-test/hyromenus-autotest.txt dist/prueba/informe.txt 2>/dev/null || echo "No se generó el informe (el cliente no llegó a terminar)" > dist/prueba/informe.txt
+          cp srv/server.log dist/prueba/servidor.log || true
+          cp run-test/logs/latest.log dist/prueba/cliente.log 2>/dev/null || cp cliente.log dist/prueba/cliente.log || true
+          true
+          mkdir -p dist/prueba/diagnostico && rm -f dist/prueba/diagnostico/*
+          ls diag/pantalla_*.png 2>/dev/null | awk 'NR%3==0' | head -12 | xargs -r -I{} cp {} dist/prueba/diagnostico/ || true
+          cp diag/hilos.txt dist/prueba/diagnostico/ 2>/dev/null || true
+          cat dist/prueba/informe.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git commit -m "Jar compilado + resultado de la prueba" || exit 0
+          git push

@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved - HyroStudio"
+
+[[mods]]
+modId="desafionaves"
+version="1.0.0"
+displayName="Desafío Extremo: Naves y Venus"
+authors="HyroStudio"
+description='''
+Naves espaciales (1, 3 y 5 personas), plataforma de despegue, combustible y viaje a Venus con animación de despegue, espacio y aterrizaje.
+'''
+
+[[mixins]]
+config="desafionaves.mixins.json"
+
+[[dependencies.desafionaves]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.desafionaves]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

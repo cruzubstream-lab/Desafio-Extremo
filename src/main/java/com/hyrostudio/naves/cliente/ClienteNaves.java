@@ -1,0 +1,88 @@
+package com.hyrostudio.naves.cliente;
+
+import com.hyrostudio.naves.NaveEntity;
+import com.hyrostudio.naves.NavesMod;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import org.lwjgl.glfw.GLFW;
+
+/** Registro de todo lo del cliente: render de naves, cielo del espacio, HUD, tecla del panel y camara. */
+public final class ClienteNaves {
+    private ClienteNaves() {}
+
+    public static final KeyMapping PANEL = new KeyMapping("key.desafionaves.panel", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.desafionaves");
+
+    private static CameraType camaraAntes = null;
+
+    /** Multiplicador de la distancia de la camara en 3a persona (lo usa CameraMixin). */
+    public static float factorZoom() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.player.getVehicle() instanceof NaveEntity nave && nave.volando()) {
+            return switch (nave.tipo) {
+                case GRANDE -> 4.2F;
+                case MEDIANA -> 3.2F;
+                case PEQUENA -> 2.3F;
+            };
+        }
+        return 1F;
+    }
+
+    @EventBusSubscriber(modid = NavesMod.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static final class ModBus {
+        @SubscribeEvent
+        public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+            e.registerEntityRenderer(NavesMod.NAVE_PEQUENA.get(), NaveRenderer::new);
+            e.registerEntityRenderer(NavesMod.NAVE_MEDIANA.get(), NaveRenderer::new);
+            e.registerEntityRenderer(NavesMod.NAVE_GRANDE.get(), NaveRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void cielos(RegisterDimensionSpecialEffectsEvent e) {
+            e.register(NavesMod.id("espacio"), new CieloEspacio());
+        }
+
+        @SubscribeEvent
+        public static void hud(RegisterGuiLayersEvent e) {
+            e.registerAboveAll(NavesMod.id("hud_nave"), HudNave::render);
+        }
+
+        @SubscribeEvent
+        public static void teclas(RegisterKeyMappingsEvent e) {
+            e.register(PANEL);
+        }
+    }
+
+    @EventBusSubscriber(modid = NavesMod.MODID, value = Dist.CLIENT)
+    public static final class Juego {
+        @SubscribeEvent
+        public static void tick(ClientTickEvent.Post e) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null) return;
+            NaveEntity nave = mc.player.getVehicle() instanceof NaveEntity n ? n : null;
+            while (PANEL.consumeClick()) {
+                if (nave != null && mc.screen == null) mc.setScreen(new PanelNave(nave));
+            }
+            // camara en tercera persona durante el vuelo (y se devuelve la de antes al aterrizar)
+            boolean volando = nave != null && nave.volando();
+            if (volando) {
+                if (camaraAntes == null) camaraAntes = mc.options.getCameraType();
+                if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            } else if (camaraAntes != null) {
+                mc.options.setCameraType(camaraAntes);
+                camaraAntes = null;
+            }
+        }
+    }
+}

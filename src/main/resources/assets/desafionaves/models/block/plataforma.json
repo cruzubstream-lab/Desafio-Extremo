@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "desafionaves:block/plataforma_top",
+    "bottom": "desafionaves:block/plataforma_side",
+    "side": "desafionaves:block/plataforma_side"
+  }
+}
