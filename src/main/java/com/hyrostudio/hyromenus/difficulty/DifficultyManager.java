@@ -154,6 +154,24 @@ public final class DifficultyManager {
 
     // ================================================================== programador automatico
 
+    /** Lo llama el calendario: al activar un dia empiezan los 10 cambios automaticos de ese dia. */
+    public static void iniciarDia(MinecraftServer server) {
+        DifficultyState state = DifficultyState.get(server);
+        state.auto = true;
+        state.day = today();
+        state.today = 0;
+        schedule(state);
+        state.setDirty();
+        ServerLogic.syncAll(server);
+    }
+
+    public static void pararDia(MinecraftServer server) {
+        DifficultyState state = DifficultyState.get(server);
+        state.auto = false;
+        state.setDirty();
+        ServerLogic.syncAll(server);
+    }
+
     private static void schedule(DifficultyState state) {
         int min = DifficultyConfig.minMinutes, max = DifficultyConfig.maxMinutes;
         int minutes = min + (max > min ? RNG.nextInt(max - min + 1) : 0);

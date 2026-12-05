@@ -194,6 +194,54 @@ public final class AutoTest {
             mc.setScreen(new MainMenuScreen());
         });
         at(s, 60, () -> shot(mc, "10_menu_final"));
+        // ---- sistema del evento: calendario, dia, global, PvP, panel de staff
+        at(s, 10, () -> { mc.setScreen(null); cmd(mc, "calendario"); });
+        at(s, 40, () -> {
+            check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.CalendarioScreen, "/calendario abre el calendario");
+            shot(mc, "11_calendario_sin_empezar");
+            mc.setScreen(null);
+            cmd(mc, "evento activar 1");
+        });
+        at(s, 30, () -> shot(mc, "12_dia_1_titulo"));
+        at(s, 30, () -> {
+            check(ClientEvento.num("dia", 0) == 1, "Día 1 activado (cliente ve día " + ClientEvento.num("dia", 0) + ")");
+            cmd(mc, "evento global siguiente");
+        });
+        at(s, 60, () -> {
+            check(ClientEvento.global() != null, "Misión global iniciada");
+            cmd(mc, "evento pvp on");
+        });
+        at(s, 60, () -> {
+            check(ClientEvento.bool("pvp"), "PvP activado");
+            shot(mc, "13_hud_global_y_pvp");
+            cmd(mc, "calendario");
+        });
+        at(s, 40, () -> { shot(mc, "14_calendario_dia_1"); cmd(mc, "evento panel"); });
+        at(s, 40, () -> {
+            check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffScreen, "Panel de staff abierto");
+            shot(mc, "15_panel_staff");
+            com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "globales");
+        });
+        at(s, 40, () -> {
+            check(ClientEvento.arr("globales").size() >= 70, "Misiones globales: " + ClientEvento.arr("globales").size());
+            shot(mc, "16_globales");
+            com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "bloqueos");
+        });
+        at(s, 40, () -> {
+            check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.BloqueosScreen && ClientEvento.arr("desbloqueos").size() > 0, "Menú de bloqueos");
+            shot(mc, "17_bloqueos");
+            mc.setScreen(new com.hyrostudio.hyromenus.client.screen.GlobalEditorScreen(null, null, 1));
+        });
+        at(s, 40, () -> {
+            shot(mc, "18_editor_global");
+            mc.setScreen(null);
+            cmd(mc, "evento pvp off");
+            cmd(mc, "evento global cancelar");
+        });
+        at(s, 40, () -> {
+            check(!ClientEvento.bool("pvp"), "PvP desactivado");
+            shot(mc, "19_pvp_off");
+        });
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");

@@ -114,6 +114,12 @@ public final class ServerLogic {
         }
     }
 
+    /** Misiones con "dia" solo cuentan el dia del evento que toca (0 o sin dia = siempre). */
+    public static boolean deHoy(ServerPlayer player, JsonObject m) {
+        int dia = num(m, "dia", 0);
+        return dia <= 0 || dia == com.hyrostudio.hyromenus.evento.EventoState.get(player.server).diaActual;
+    }
+
     // ------------------------------------------------------------------ progreso
 
     private static void addProgress(ServerPlayer player, String type, Predicate<String> matches, int add) {
@@ -122,6 +128,7 @@ public final class ServerLogic {
         for (JsonElement e : MenuConfig.missions()) {
             JsonObject m = e.getAsJsonObject();
             if (!type.equals(str(m, "type", ""))) continue;
+            if (!deHoy(player, m)) continue;
             String id = str(m, "id", "");
             if (data.isClaimed(id)) continue;
             if (!matches.test(str(m, "target", "*"))) continue;
@@ -147,13 +154,17 @@ public final class ServerLogic {
             case ACTION_CRAFT -> craft(player, id);
             case ACTION_SAVE_MISSION -> saveMission(player, id);
             case ACTION_DELETE_MISSION -> deleteMission(player, id);
-            default -> sync(player, "", true);
+            default -> {
+                if (action >= 10) com.hyrostudio.hyromenus.evento.EventoAcciones.manejar(player, action, id);
+                else sync(player, "", true);
+            }
         }
     }
 
     private static void claim(ServerPlayer player, String id) {
         JsonObject m = MenuConfig.find(MenuConfig.missions(), id);
         if (m == null) { sync(player, "Esa misión ya no existe.", false); return; }
+        if (!deHoy(player, m)) { sync(player, "Esa misión no es de hoy.", false); return; }
         PlayerQuestData data = player.getData(ModAttachments.QUEST_DATA);
         boolean repeatable = m.has("repeatable") && m.get("repeatable").getAsBoolean();
         if (data.isClaimed(id)) { sync(player, "Ya reclamaste esta misión.", false); return; }
@@ -193,6 +204,8 @@ public final class ServerLogic {
         JsonArray missions = new JsonArray();
         for (JsonElement e : MenuConfig.missions()) {
             JsonObject m = e.getAsJsonObject().deepCopy();
+            if (!deHoy(player, m) && !player.hasPermissions(2)) continue;
+            m.addProperty("hoy", deHoy(player, m));
             String id = str(m, "id", "");
             int amount = Math.max(1, num(m, "amount", 1));
             String target = str(m, "target", "*");
@@ -316,11 +329,11 @@ public final class ServerLogic {
 
     // ------------------------------------------------------------------ utilidades
 
-    static String str(JsonObject o, String k, String def) {
+    public static String str(JsonObject o, String k, String def) {
         return o.has(k) && o.get(k).isJsonPrimitive() ? o.get(k).getAsString() : def;
     }
 
-    static int num(JsonObject o, String k, int def) {
+    public static int num(JsonObject o, String k, int def) {
         try { return o.has(k) ? o.get(k).getAsInt() : def; } catch (Exception e) { return def; }
     }
 
@@ -330,12 +343,12 @@ public final class ServerLogic {
         return rl == null ? Items.AIR : BuiltInRegistries.ITEM.get(rl);
     }
 
-    static ItemStack stackOf(JsonObject o) {
+    public static ItemStack stackOf(JsonObject o) {
         Item it = item(str(o, "item", ""));
         return it == Items.AIR ? ItemStack.EMPTY : new ItemStack(it, Math.max(1, num(o, "count", 1)));
     }
 
-    static boolean matchEntity(String target, Entity e) {
+    public static boolean matchEntity(String target, Entity e) {
         if ("*".equals(target)) return true;
         if (target.startsWith("#")) {
             ResourceLocation rl = ResourceLocation.tryParse(target.substring(1));
@@ -344,13 +357,13 @@ public final class ServerLogic {
         return BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals(target);
     }
 
-    static boolean isBlockTarget(String target) {
+    public static boolean isBlockTarget(String target) {
         if ("*".equals(target) || target.startsWith("#")) return true;
         ResourceLocation rl = ResourceLocation.tryParse(target);
         return rl != null && BuiltInRegistries.BLOCK.containsKey(rl);
     }
 
-    static boolean matchBlock(String target, BlockState state) {
+    public static boolean matchBlock(String target, BlockState state) {
         if ("*".equals(target)) return true;
         if (target.startsWith("#")) {
             ResourceLocation rl = ResourceLocation.tryParse(target.substring(1));
@@ -359,7 +372,7 @@ public final class ServerLogic {
         return BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(target);
     }
 
-    static boolean matchItem(String target, ItemStack stack) {
+    public static boolean matchItem(String target, ItemStack stack) {
         if (stack.isEmpty()) return false;
         if ("*".equals(target)) return true;
         if (target.startsWith("#")) {
@@ -390,13 +403,13 @@ public final class ServerLogic {
         return map;
     }
 
-    static int countMatching(ServerPlayer player, Predicate<ItemStack> pred) {
+    public static int countMatching(ServerPlayer player, Predicate<ItemStack> pred) {
         int n = 0;
         for (ItemStack s : player.getInventory().items) if (pred.test(s)) n += s.getCount();
         return n;
     }
 
-    static void removeMatching(ServerPlayer player, Predicate<ItemStack> pred, int amount) {
+    public static void removeMatching(ServerPlayer player, Predicate<ItemStack> pred, int amount) {
         int left = amount;
         for (ItemStack s : player.getInventory().items) {
             if (left <= 0) break;
@@ -429,7 +442,7 @@ public final class ServerLogic {
         for (JsonElement e : stacks) give(player, stackOf(e.getAsJsonObject()));
     }
 
-    static void give(ServerPlayer player, ItemStack stack) {
+    public static void give(ServerPlayer player, ItemStack stack) {
         int total = stack.getCount();
         int max = Math.max(1, stack.getMaxStackSize());
         while (total > 0) {
