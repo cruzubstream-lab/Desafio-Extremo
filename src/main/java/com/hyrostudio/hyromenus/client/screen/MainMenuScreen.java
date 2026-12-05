@@ -61,8 +61,9 @@ public class MainMenuScreen extends HyroScreen {
     }
 
     private String toggleText(int i) {
-        String name = switch (i) { case 0 -> "Cambios auto"; case 1 -> "Misiones"; case 2 -> "Vidas"; default -> "PvP auto"; };
-        return name + ": " + (toggleOn(i) ? "ON" : "OFF");
+        // el color ya dice si esta encendido (verde) o apagado (rojo)
+        String name = switch (i) { case 0 -> "Cambios"; case 1 -> "Misiones"; case 2 -> "Vidas"; default -> "PvP"; };
+        return name + (toggleOn(i) ? " ✔" : " ✘");
     }
 
     @Override
