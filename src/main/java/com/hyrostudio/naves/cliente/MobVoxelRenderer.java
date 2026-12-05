@@ -68,15 +68,6 @@ public class MobVoxelRenderer<T extends Mob> extends EntityRenderer<T> {
             m.render(ps.last(), vc, light, overlay, 1F, g);
             ps.popPose();
         }
-        // gorro de Navidad en la cabeza
-        if (m.gorro != null && !e.isInvisible()) {
-            ps.pushPose();
-            ps.translate(m.gorro[0], m.gorro[1], m.gorro[2]);
-            ps.mulPose(Axis.YP.rotationDegrees(180F));
-            int var = GorroNavidad.variante(e.getUUID());
-            GorroNavidad.gorro(ps.last(), buf.getBuffer(RenderType.entityCutoutNoCull(GorroNavidad.TEXTURA)), light, overlay, m.gorro[3], var);
-            ps.popPose();
-        }
         // cola (3) y tentaculos (4): balanceo desde el pivote
         for (int g = 3; g <= 4; g++) {
             float[] p = m.pivote(g);
@@ -89,6 +80,16 @@ public class MobVoxelRenderer<T extends Mob> extends EntityRenderer<T> {
             }
             ps.translate(-p[0], -p[1], -p[2]);
             m.render(ps.last(), vc, light, overlay, 1.0F + Mth.sin(t * 0.2F) * 0.15F, g);
+            ps.popPose();
+        }
+        // (al final: pedir otro buffer cierra el del cuerpo)
+        // gorro de Navidad en la cabeza
+        if (m.gorro != null && !e.isInvisible()) {
+            ps.pushPose();
+            ps.translate(m.gorro[0], m.gorro[1], m.gorro[2]);
+            ps.mulPose(Axis.YP.rotationDegrees(180F));
+            int var = GorroNavidad.variante(e.getUUID());
+            GorroNavidad.gorro(ps.last(), buf.getBuffer(RenderType.entityCutoutNoCull(GorroNavidad.TEXTURA)), light, overlay, m.gorro[3], var);
             ps.popPose();
         }
         ps.popPose();
