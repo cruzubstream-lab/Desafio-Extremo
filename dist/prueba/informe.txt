@@ -1,8 +1,8 @@
-RESULTADO: TODO BIEN
+RESULTADO: 1 FALLO(S)
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
-OK     7 misiones de ejemplo (hay 7)
+OK     7 misiones generales + 28 de los días (hay 35)
 OK     Captura 02_misiones
 OK     70 cambios configurados (OP ve 70)
 OK     0 cambios activos al empezar
@@ -17,10 +17,10 @@ OK     Granjero: progreso 32/32 (32)
 OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
-OK     La lista de misiones se puede desplazar (máx 318.0)
-OK     La rueda baja con animación (a mitad de camino: 240)
+OK     La lista de misiones se puede desplazar (máx 3180.0)
+OK     La rueda baja con animación (a mitad de camino: 214)
 OK     Captura 07a_desplazando
-OK     Llegó abajo del todo (318)
+FALLO  Llegó abajo del todo (318)
 OK     Captura 07b_abajo
 OK     Zombi de prueba apareció
 OK     Matar: progreso del cazador de zombies (1/10)
@@ -76,5 +76,9 @@ OK     Captura e09_pvp_off
 OK     Captura n01_gorros_navidad
 OK     El zombi se transformó en Zombi Abisal
 OK     Captura n02_zombi_abisal
-OK     Ahogo: se queda sin aire fuera del agua (aire -5)
+OK     Ahogo: se queda sin aire fuera del agua (aire -9)
 OK     Captura n03_ahogo
+OK     Misiones del día 1 disponibles hoy
+OK     Misiones de otros días marcadas como 'otro día' (staff)
+OK     Captura m01_misiones_dia_1
+OK     Captura m02_mision_fijada_hud

@@ -130,6 +130,526 @@
       "repeatable": false
     },
     {
+      "id": "dia1_refugio_de_madera",
+      "name": "Refugio de madera",
+      "description": "Craftea 32 tablones de roble",
+      "type": "craft",
+      "target": "minecraft:oak_planks",
+      "amount": 32,
+      "icon": "minecraft:oak_planks",
+      "rewards": [
+        {
+          "item": "minecraft:bread",
+          "count": 8
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 1
+    },
+    {
+      "id": "dia1_primer_acero",
+      "name": "Primer acero",
+      "description": "Funde y craftea 2 picos de hierro",
+      "type": "craft",
+      "target": "minecraft:iron_pickaxe",
+      "amount": 2,
+      "icon": "minecraft:iron_pickaxe",
+      "rewards": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 6
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 1
+    },
+    {
+      "id": "dia1_carnicero",
+      "name": "Carnicero",
+      "description": "Mata 12 vacas",
+      "type": "kill",
+      "target": "minecraft:cow",
+      "amount": 12,
+      "icon": "minecraft:cow_spawn_egg",
+      "rewards": [
+        {
+          "item": "minecraft:cooked_beef",
+          "count": 16
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 1
+    },
+    {
+      "id": "dia1_cantero",
+      "name": "Cantero",
+      "description": "Mina 128 piedras",
+      "type": "mine",
+      "target": "minecraft:stone",
+      "amount": 128,
+      "icon": "minecraft:stone",
+      "rewards": [
+        {
+          "item": "minecraft:coal",
+          "count": 16
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 1
+    },
+    {
+      "id": "dia2_la_forja_del_samurai",
+      "name": "La forja del samurái",
+      "description": "Craftea una pechera de hierro",
+      "type": "craft",
+      "target": "minecraft:iron_chestplate",
+      "amount": 1,
+      "icon": "minecraft:iron_chestplate",
+      "rewards": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 10
+        },
+        {
+          "item": "minecraft:shield",
+          "count": 1
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 2
+    },
+    {
+      "id": "dia2_minero_de_carbon",
+      "name": "Minero de carbón",
+      "description": "Mina 48 menas de carbón",
+      "type": "mine",
+      "target": "minecraft:coal_ore",
+      "amount": 48,
+      "icon": "minecraft:coal_ore",
+      "rewards": [
+        {
+          "item": "minecraft:torch",
+          "count": 32
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 2
+    },
+    {
+      "id": "dia2_plaga_de_aranas",
+      "name": "Plaga de arañas",
+      "description": "Mata 15 arañas",
+      "type": "kill",
+      "target": "minecraft:spider",
+      "amount": 15,
+      "icon": "minecraft:spider_spawn_egg",
+      "rewards": [
+        {
+          "item": "minecraft:bow",
+          "count": 1
+        },
+        {
+          "item": "minecraft:arrow",
+          "count": 32
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 2
+    },
+    {
+      "id": "dia2_huerto",
+      "name": "Huerto",
+      "description": "Entrega 64 de trigo",
+      "type": "collect",
+      "target": "minecraft:wheat",
+      "amount": 64,
+      "icon": "minecraft:wheat",
+      "rewards": [
+        {
+          "item": "minecraft:golden_carrot",
+          "count": 8
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 2
+    },
+    {
+      "id": "dia3_bajo_la_montana",
+      "name": "Bajo la montaña",
+      "description": "Mina 24 menas de hierro de pizarra profunda",
+      "type": "mine",
+      "target": "minecraft:deepslate_iron_ore",
+      "amount": 24,
+      "icon": "minecraft:deepslate_iron_ore",
+      "rewards": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 3
+    },
+    {
+      "id": "dia3_brillo_de_oro",
+      "name": "Brillo de oro",
+      "description": "Mina 16 menas de oro de pizarra profunda",
+      "type": "mine",
+      "target": "minecraft:deepslate_gold_ore",
+      "amount": 16,
+      "icon": "minecraft:deepslate_gold_ore",
+      "rewards": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 3
+    },
+    {
+      "id": "dia3_cazador_de_creepers",
+      "name": "Cazador de creepers",
+      "description": "Mata 15 creepers",
+      "type": "kill",
+      "target": "minecraft:creeper",
+      "amount": 15,
+      "icon": "minecraft:creeper_spawn_egg",
+      "rewards": [
+        {
+          "item": "minecraft:tnt",
+          "count": 4
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 3
+    },
+    {
+      "id": "dia3_armadura_completa",
+      "name": "Armadura completa",
+      "description": "Craftea unas botas de diamante",
+      "type": "craft",
+      "target": "minecraft:diamond_boots",
+      "amount": 1,
+      "icon": "minecraft:diamond_boots",
+      "rewards": [
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 3
+    },
+    {
+      "id": "dia4_hacia_las_estrellas",
+      "name": "Hacia las estrellas",
+      "description": "Entrega 32 lingotes de hierro (para tu nave)",
+      "type": "collect",
+      "target": "minecraft:iron_ingot",
+      "amount": 32,
+      "icon": "minecraft:iron_ingot",
+      "rewards": [
+        {
+          "item": "minecraft:diamond",
+          "count": 3
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 4
+    },
+    {
+      "id": "dia4_bibliotecario",
+      "name": "Bibliotecario",
+      "description": "Craftea 3 estanterías",
+      "type": "craft",
+      "target": "minecraft:bookshelf",
+      "amount": 3,
+      "icon": "minecraft:bookshelf",
+      "rewards": [
+        {
+          "item": "minecraft:experience_bottle",
+          "count": 16
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 4
+    },
+    {
+      "id": "dia4_silencio_en_la_noche",
+      "name": "Silencio en la noche",
+      "description": "Mata 20 zombis",
+      "type": "kill",
+      "target": "minecraft:zombie",
+      "amount": 20,
+      "icon": "minecraft:zombie_spawn_egg",
+      "rewards": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 12
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 4
+    },
+    {
+      "id": "dia4_obsidiana",
+      "name": "Obsidiana",
+      "description": "Mina 14 de obsidiana",
+      "type": "mine",
+      "target": "minecraft:obsidian",
+      "amount": 14,
+      "icon": "minecraft:obsidian",
+      "rewards": [
+        {
+          "item": "minecraft:flint_and_steel",
+          "count": 1
+        },
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 4
+    },
+    {
+      "id": "dia5_puertas_del_infierno",
+      "name": "Puertas del infierno",
+      "description": "Mina 64 de netherrack",
+      "type": "mine",
+      "target": "minecraft:netherrack",
+      "amount": 64,
+      "icon": "minecraft:netherrack",
+      "rewards": [
+        {
+          "item": "minecraft:fire_charge",
+          "count": 8
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 5
+    },
+    {
+      "id": "dia5_varas_de_fuego",
+      "name": "Varas de fuego",
+      "description": "Entrega 8 varas de blaze",
+      "type": "collect",
+      "target": "minecraft:blaze_rod",
+      "amount": 8,
+      "icon": "minecraft:blaze_rod",
+      "rewards": [
+        {
+          "item": "minecraft:brewing_stand",
+          "count": 1
+        },
+        {
+          "item": "minecraft:nether_wart",
+          "count": 16
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 5
+    },
+    {
+      "id": "dia5_oro_del_inframundo",
+      "name": "Oro del inframundo",
+      "description": "Mina 32 menas de oro del Nether",
+      "type": "mine",
+      "target": "minecraft:nether_gold_ore",
+      "amount": 32,
+      "icon": "minecraft:nether_gold_ore",
+      "rewards": [
+        {
+          "item": "minecraft:golden_apple",
+          "count": 3
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 5
+    },
+    {
+      "id": "dia5_cazador_de_ghasts",
+      "name": "Cazador de ghasts",
+      "description": "Mata 3 ghasts",
+      "type": "kill",
+      "target": "minecraft:ghast",
+      "amount": 3,
+      "icon": "minecraft:ghast_spawn_egg",
+      "rewards": [
+        {
+          "item": "minecraft:diamond",
+          "count": 4
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 5
+    },
+    {
+      "id": "dia6_escombros_antiguos",
+      "name": "Escombros antiguos",
+      "description": "Mina 4 escombros ancestrales",
+      "type": "mine",
+      "target": "minecraft:ancient_debris",
+      "amount": 4,
+      "icon": "minecraft:ancient_debris",
+      "rewards": [
+        {
+          "item": "minecraft:netherite_scrap",
+          "count": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 6
+    },
+    {
+      "id": "dia6_ojos_de_ender",
+      "name": "Ojos de ender",
+      "description": "Craftea 6 ojos de ender",
+      "type": "craft",
+      "target": "minecraft:ender_eye",
+      "amount": 6,
+      "icon": "minecraft:ender_eye",
+      "rewards": [
+        {
+          "item": "minecraft:ender_pearl",
+          "count": 6
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 6
+    },
+    {
+      "id": "dia6_esqueletos_marchitos",
+      "name": "Esqueletos marchitos",
+      "description": "Mata 10 esqueletos wither",
+      "type": "kill",
+      "target": "minecraft:wither_skeleton",
+      "amount": 10,
+      "icon": "minecraft:wither_skeleton_spawn_egg",
+      "rewards": [
+        {
+          "item": "minecraft:diamond",
+          "count": 5
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 6
+    },
+    {
+      "id": "dia6_encantador",
+      "name": "Encantador",
+      "description": "Craftea una mesa de encantamientos",
+      "type": "craft",
+      "target": "minecraft:enchanting_table",
+      "amount": 1,
+      "icon": "minecraft:enchanting_table",
+      "rewards": [
+        {
+          "item": "minecraft:lapis_lazuli",
+          "count": 32
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 6
+    },
+    {
+      "id": "dia7_lingote_legendario",
+      "name": "Lingote legendario",
+      "description": "Craftea un lingote de netherita",
+      "type": "craft",
+      "target": "minecraft:netherite_ingot",
+      "amount": 1,
+      "icon": "minecraft:netherite_ingot",
+      "rewards": [
+        {
+          "item": "minecraft:totem_of_undying",
+          "count": 1
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 7
+    },
+    {
+      "id": "dia7_exterminador",
+      "name": "Exterminador",
+      "description": "Mata 50 mobs de cualquier tipo",
+      "type": "kill",
+      "target": "*",
+      "amount": 50,
+      "icon": "minecraft:iron_sword",
+      "rewards": [
+        {
+          "item": "minecraft:enchanted_golden_apple",
+          "count": 1
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 7
+    },
+    {
+      "id": "dia7_endermen",
+      "name": "Endermen",
+      "description": "Mata 15 endermen",
+      "type": "kill",
+      "target": "minecraft:enderman",
+      "amount": 15,
+      "icon": "minecraft:enderman_spawn_egg",
+      "rewards": [
+        {
+          "item": "minecraft:ender_eye",
+          "count": 4
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 7
+    },
+    {
+      "id": "dia7_tesoro_final",
+      "name": "Tesoro final",
+      "description": "Entrega 16 diamantes",
+      "type": "collect",
+      "target": "minecraft:diamond",
+      "amount": 16,
+      "icon": "minecraft:diamond",
+      "rewards": [
+        {
+          "item": "minecraft:netherite_ingot",
+          "count": 1
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 7
+    },
+    {
       "id": "pechera_de_diamante",
       "name": "Pechera de Diamante",
       "description": "Craftea una pechera de diamante",
@@ -148,10 +668,11 @@
     }
   ],
   "recipes": [],
+  "misiones_por_dia_v1": true,
   "example_recipes_removed": true,
   "all_recipes_removed": true,
   "pvp_on": false,
-  "pvp_left": 2040,
+  "pvp_left": 1147,
   "lives_enabled": true,
   "missions_enabled": true,
   "pvp_auto": false,
