@@ -16,11 +16,12 @@ import java.util.List;
 
 /** Menu principal (tecla G): Misiones y Cambios de dificultad (las recetas se quitaron en la 1.2.0). */
 public class MainMenuScreen extends HyroScreen {
-    private static final String[] NAMES = {"Misiones", "Cambios"};
+    private static final String[] NAMES = {"Misiones", "Cambios", "Calendario"};
     /** Iconos dibujados por HyroStudio (textures/gui/icon_*.png, 256x256). */
     private static final ResourceLocation[] ICONS = {
             ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_misiones.png"),
-            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_cambios.png")};
+            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_cambios.png"),
+            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_calendario.png")};
 
     public MainMenuScreen() {
         super(Component.literal("Menú"), null);
@@ -42,13 +43,8 @@ public class MainMenuScreen extends HyroScreen {
     private static final String[] TOGGLE_KEYS = {"auto", "missions", "lives", "pvp"};
 
     private Rect toggleRect(int i) {
-        int[][] x = {{120, 380}, {396, 656}, {672, 932}, {948, 1208}};
+        int[][] x = {{200, 500}, {520, 820}, {840, 1140}, {1160, 1460}};
         return rect(x[i][0], 868, x[i][1], 935);
-    }
-
-    /** Boton del calendario (para todos), a la derecha de los interruptores. */
-    private Rect calendarioRect() {
-        return ClientData.op ? rect(1224, 868, 1484, 935) : rect(660, 868, 940, 935);
     }
 
     private boolean toggleOn(int i) {
@@ -69,10 +65,6 @@ public class MainMenuScreen extends HyroScreen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
-        Rect cal = calendarioRect();
-        boolean hc = cal.contains(mouseX, mouseY);
-        drawBox(g, cal, hc ? C_CYAN : C_GREEN, C_CARD);
-        drawCentered(g, "Calendario", cal.cx(), cal.cy(), boxScale(cal), hc ? C_CYAN : C_GREEN);
         if (!ClientData.op || !ClientData.loaded) return;
         for (int i = 0; i < 4; i++) {
             Rect r = toggleRect(i);
@@ -84,11 +76,6 @@ public class MainMenuScreen extends HyroScreen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (calendarioRect().contains(mx, my)) {
-            click();
-            send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "calendario");
-            return true;
-        }
         if (ClientData.op && ClientData.loaded) {
             for (int i = 0; i < 4; i++) {
                 if (toggleRect(i).contains(mx, my)) {
@@ -133,13 +120,13 @@ public class MainMenuScreen extends HyroScreen {
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
-    @Override protected int itemCount() { return 2; }
+    @Override protected int itemCount() { return 3; }
     @Override protected boolean paged() { return false; }
 
     @Override
     protected Rect cardRect(int slot) {
-        // dos tarjetas centradas
-        int[][] x = {{336, 814}, {847, 1325}};
+        // tres tarjetas: misiones, cambios y calendario
+        int[][] x = {{200, 600}, {630, 1030}, {1060, 1460}};
         return rect(x[slot][0], 260, x[slot][1], 820);
     }
 
@@ -170,7 +157,11 @@ public class MainMenuScreen extends HyroScreen {
                 long done = ClientData.MISSIONS.stream().filter(ClientData.Mission::claimed).count();
                 yield ready > 0 ? "¡" + ready + " por reclamar!" : done + "/" + ClientData.MISSIONS.size() + " completadas";
             }
-            default -> ClientData.changesActive + " activos";
+            case 1 -> ClientData.changesActive + " activos";
+            default -> {
+                int dia = com.hyrostudio.hyromenus.client.ClientEvento.num("dia", 0);
+                yield dia > 0 ? "Día " + dia + " de 7" : "Los 7 días";
+            }
         };
     }
 
@@ -185,7 +176,7 @@ public class MainMenuScreen extends HyroScreen {
         g.blit(ICONS[i], ix, iy, size, size, 0, 0, 256, 256, 256, 256);
         RenderSystem.disableBlend();
         String st = stat(i);
-        int color = i == 0 && st.startsWith("¡") ? C_GREEN : i == 1 ? C_RED : C_SUB;
+        int color = i == 0 && st.startsWith("¡") ? C_GREEN : i == 1 ? C_RED : i == 2 ? 0xFFFFC21A : C_SUB;
         float ss = Math.max(0.75f, Math.min(1.6f, art.w() / 130f));
         drawCentered(g, fit(st, (int) (art.w() / ss)), art.cx(), art.y() + art.h() - Math.round(art.h() * 0.1f), ss, color);
         drawLabel(g, r, NAMES[i], hovered ? C_CYAN : C_TEXT);
@@ -195,7 +186,8 @@ public class MainMenuScreen extends HyroScreen {
     protected void cardTooltip(int i, List<Component> lines) {
         switch (i) {
             case 0 -> lines.add(Component.literal(ClientData.missionsEnabled ? "Completa misiones y gana recompensas" : "§cLas misiones están desactivadas"));
-            default -> lines.add(Component.literal("§cCambios de dificultad activos"));
+            case 1 -> lines.add(Component.literal("§cCambios de dificultad activos"));
+            default -> lines.add(Component.literal("§6Calendario del evento: los 7 días"));
         }
     }
 
@@ -203,7 +195,8 @@ public class MainMenuScreen extends HyroScreen {
     protected void clickCard(int i, int button) {
         switch (i) {
             case 0 -> minecraft.setScreen(new MissionsScreen(this));
-            default -> minecraft.setScreen(new ChangesScreen(this));
+            case 1 -> minecraft.setScreen(new ChangesScreen(this));
+            default -> send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "calendario");
         }
     }
 
