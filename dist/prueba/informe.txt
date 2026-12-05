@@ -18,7 +18,7 @@ OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
 OK     La lista de misiones se puede desplazar (máx 318.0)
-OK     La rueda baja con animación (a mitad de camino: 210)
+OK     La rueda baja con animación (a mitad de camino: 202)
 OK     Captura 07a_desplazando
 OK     Llegó abajo del todo (318)
 OK     Captura 07b_abajo
@@ -56,3 +56,20 @@ OK     Captura 17_pvp_desactivado
 OK     Botón admin: PvP automático OFF
 OK     Captura 18_menu_pvp_off
 OK     Botón admin: PvP automático ON otra vez
+OK     /calendario abre el calendario
+OK     Captura e01_calendario_sin_empezar
+OK     Captura e02_dia_1_titulo
+OK     Día 1 activado (cliente ve día 1)
+OK     Misión global iniciada
+OK     PvP activado
+OK     Captura e03_hud_global_y_pvp
+OK     Captura e04_calendario_dia_1
+OK     Panel de staff abierto
+OK     Captura e05_panel_staff
+OK     Misiones globales: 70
+OK     Captura e06_globales
+OK     Menú de bloqueos
+OK     Captura e07_bloqueos
+OK     Captura e08_editor_global
+OK     PvP desactivado
+OK     Captura e09_pvp_off

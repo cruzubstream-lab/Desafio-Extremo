@@ -151,8 +151,12 @@
   "example_recipes_removed": true,
   "all_recipes_removed": true,
   "pvp_on": false,
-  "pvp_left": 1110,
+  "pvp_left": 1350,
   "lives_enabled": true,
   "missions_enabled": true,
-  "pvp_auto": true
+  "pvp_auto": true,
+  "pvp_on_min": 5,
+  "pvp_on_max": 18,
+  "pvp_off_min": 15,
+  "pvp_off_max": 40
 }
