@@ -18,7 +18,7 @@ OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
 OK     La lista de misiones se puede desplazar (máx 3180.0)
-OK     La rueda baja con animación (a mitad de camino: 2396)
+OK     La rueda baja con animación (a mitad de camino: 2222)
 OK     Captura 07a_desplazando
 OK     Llegó abajo del todo (3180)
 OK     Captura 07b_abajo
@@ -76,9 +76,10 @@ OK     Captura e09_pvp_off
 OK     Captura n01_gorros_navidad
 OK     El zombi se transformó en Zombi Abisal
 OK     Captura n02_zombi_abisal
-OK     Ahogo: se queda sin aire fuera del agua (aire -4)
+OK     Ahogo: se queda sin aire fuera del agua (aire -9)
 OK     Captura n03_ahogo
-OK     La netherita no se puede tener (se quita del inventario)
+OK     Armas/armaduras/herramientas de netherita prohibidas (la espada se quita)
+OK     Lingotes y escombros de netherita SÍ se pueden tener
 OK     Captura x01_netherita_bloqueada
 OK     Misiones del día 1 disponibles hoy
 OK     Misiones de otros días marcadas como 'otro día' (staff)

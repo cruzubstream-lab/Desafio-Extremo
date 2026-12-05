@@ -1,6 +1,6 @@
 {
   "_ayuda": "Calendario de 7 días. Al activar un día (menú /calendario → Panel de staff) empiezan solas sus misiones globales, el PvP aleatorio y los 10 cambios de dificultad, calculado para sesiones de 'horas_sesion' horas. Misión global fallada = -1 corazón. Morir = recuperas los corazones pero pierdes 1 vida dorada (3 en total). Desbloqueos: tipo dimension/item, se abren solos al llegar a su 'dia' (99 = nunca).",
-  "version": 4,
+  "version": 5,
   "horas_sesion": 6,
   "vidas": 3,
   "globales_por_dia": 10,
@@ -110,36 +110,6 @@
     },
     {
       "tipo": "item",
-      "id": "minecraft:ancient_debris",
-      "dia": 99,
-      "nombre": "Escombros ancestrales"
-    },
-    {
-      "tipo": "item",
-      "id": "minecraft:netherite_scrap",
-      "dia": 99,
-      "nombre": "Fragmento de netherita"
-    },
-    {
-      "tipo": "item",
-      "id": "minecraft:netherite_ingot",
-      "dia": 99,
-      "nombre": "Lingote de netherita"
-    },
-    {
-      "tipo": "item",
-      "id": "minecraft:netherite_block",
-      "dia": 99,
-      "nombre": "Bloque de netherita"
-    },
-    {
-      "tipo": "item",
-      "id": "minecraft:netherite_upgrade_smithing_template",
-      "dia": 99,
-      "nombre": "Plantilla de mejora de netherita"
-    },
-    {
-      "tipo": "item",
       "id": "minecraft:netherite_sword",
       "dia": 99,
       "nombre": "Espada de netherita"
@@ -191,12 +161,6 @@
       "id": "minecraft:netherite_boots",
       "dia": 99,
       "nombre": "Botas de netherita"
-    },
-    {
-      "tipo": "item",
-      "id": "minecraft:lodestone",
-      "dia": 99,
-      "nombre": "Magnetita"
     }
   ],
   "misiones_globales": [
