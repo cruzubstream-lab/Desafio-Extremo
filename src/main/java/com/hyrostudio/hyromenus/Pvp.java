@@ -109,9 +109,12 @@ public final class Pvp {
         if (value) left = randomSeconds(on);
         save();
         syncAll(server);
-        server.getPlayerList().broadcastSystemMessage(Component.literal(value
-                ? "§c§lPvP automático ACTIVADO §7— el PvP se encenderá y apagará solo en momentos al azar"
-                : "§7PvP automático desactivado. PvP ahora: " + (on ? "§cON" : "§aOFF")), false);
+        // solo lo ve el staff: los jugadores solo ven "El PvP se ha activado / desactivado"
+        for (ServerPlayer op : server.getPlayerList().getPlayers()) {
+            if (op.hasPermissions(2)) op.sendSystemMessage(Component.literal(value
+                    ? "§7[Staff] PvP automático encendido."
+                    : "§7[Staff] PvP automático apagado. PvP ahora: " + (on ? "§cON" : "§aOFF")));
+        }
         ServerLogic.syncAll(server);
     }
 
