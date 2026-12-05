@@ -26,3 +26,20 @@ OK     Captura 09_chat_y_titulo
 OK     Siguiente cambio activado (activos: 3)
 OK     Modo automático encendido
 OK     Captura 10_menu_final
+OK     /calendario abre el calendario
+OK     Captura 11_calendario_sin_empezar
+OK     Captura 12_dia_1_titulo
+OK     Día 1 activado (cliente ve día 1)
+OK     Misión global iniciada
+OK     PvP activado
+OK     Captura 13_hud_global_y_pvp
+OK     Captura 14_calendario_dia_1
+OK     Panel de staff abierto
+OK     Captura 15_panel_staff
+OK     Misiones globales: 70
+OK     Captura 16_globales
+OK     Menú de bloqueos
+OK     Captura 17_bloqueos
+OK     Captura 18_editor_global
+OK     PvP desactivado
+OK     Captura 19_pvp_off
