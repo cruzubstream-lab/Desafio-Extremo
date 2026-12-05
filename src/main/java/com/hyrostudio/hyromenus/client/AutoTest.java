@@ -391,6 +391,22 @@ public final class AutoTest {
             cmd(mc, "effect clear @s");
             cmd(mc, "kill @e[type=!player]");
         });
+        // ---- misiones diarias por dia y mision fijada en pantalla
+        at(s, 10, () -> {
+            cmd(mc, "evento activar 1");
+            ClientEvento.fijada = "dia1_cantero";
+        });
+        at(s, 40, () -> mc.setScreen(new com.hyrostudio.hyromenus.client.screen.MissionsScreen(null)));
+        at(s, 40, () -> {
+            boolean hay = ClientData.MISSIONS.stream().anyMatch(m -> m.id().equals("dia1_cantero") && m.raw().get("hoy").getAsBoolean());
+            check(hay, "Misiones del día 1 disponibles hoy");
+            boolean otro = ClientData.MISSIONS.stream().anyMatch(m -> m.id().equals("dia5_cazador_de_ghasts") && !m.raw().get("hoy").getAsBoolean());
+            check(otro, "Misiones de otros días marcadas como 'otro día' (staff)");
+            shot(mc, "m01_misiones_dia_1");
+            mc.setScreen(null);
+        });
+        at(s, 40, () -> shot(mc, "m02_mision_fijada_hud"));
+        at(s, 10, () -> cmd(mc, "evento desactivar"));
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");

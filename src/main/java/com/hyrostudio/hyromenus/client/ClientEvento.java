@@ -16,6 +16,8 @@ public final class ClientEvento {
     private ClientEvento() {}
 
     public static JsonObject datos = new JsonObject();
+    /** Mision diaria fijada en la pantalla (la elige cada jugador). */
+    public static String fijada = "";
     public static long recibido = 0L;
 
     /** Las pantallas que se refrescan solas al llegar datos nuevos. */

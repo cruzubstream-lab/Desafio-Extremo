@@ -48,6 +48,12 @@ public final class MenuConfig {
                 root.addProperty("all_recipes_removed", true);
                 save();
             }
+            // Una sola vez: misiones diarias propias de cada dia del evento
+            if (!root.has("misiones_por_dia_v1")) {
+                for (JsonElement e : misionesPorDia()) missions().add(e);
+                root.addProperty("misiones_por_dia_v1", true);
+                save();
+            }
             String msg = missions().size() + " misiones y " + recipes().size() + " recetas cargadas.";
             HyroMenus.LOGGER.info("[HyroMenus] {}", msg);
             return msg;
@@ -160,6 +166,45 @@ public final class MenuConfig {
         o.add("grid", g);
         o.add("result", result);
         return o;
+    }
+
+    private static JsonObject dia(JsonObject m, int dia) {
+        m.addProperty("dia", dia);
+        return m;
+    }
+
+    /** 4 misiones diarias propias de cada dia del evento (solo salen ese dia). */
+    static JsonArray misionesPorDia() {
+        JsonArray a = new JsonArray();
+        a.add(dia(newMission("dia1_refugio_de_madera", "Refugio de madera", "Craftea 32 tablones de roble", "craft", "minecraft:oak_planks", 32, "minecraft:oak_planks", stacks(stack("minecraft:bread", 8)), false), 1));
+        a.add(dia(newMission("dia1_primer_acero", "Primer acero", "Funde y craftea 2 picos de hierro", "craft", "minecraft:iron_pickaxe", 2, "minecraft:iron_pickaxe", stacks(stack("minecraft:iron_ingot", 6)), false), 1));
+        a.add(dia(newMission("dia1_carnicero", "Carnicero", "Mata 12 vacas", "kill", "minecraft:cow", 12, "minecraft:cow_spawn_egg", stacks(stack("minecraft:cooked_beef", 16)), false), 1));
+        a.add(dia(newMission("dia1_cantero", "Cantero", "Mina 128 piedras", "mine", "minecraft:stone", 128, "minecraft:stone", stacks(stack("minecraft:coal", 16)), false), 1));
+        a.add(dia(newMission("dia2_la_forja_del_samurai", "La forja del samurái", "Craftea una pechera de hierro", "craft", "minecraft:iron_chestplate", 1, "minecraft:iron_chestplate", stacks(stack("minecraft:iron_ingot", 10), stack("minecraft:shield", 1)), false), 2));
+        a.add(dia(newMission("dia2_minero_de_carbon", "Minero de carbón", "Mina 48 menas de carbón", "mine", "minecraft:coal_ore", 48, "minecraft:coal_ore", stacks(stack("minecraft:torch", 32)), false), 2));
+        a.add(dia(newMission("dia2_plaga_de_aranas", "Plaga de arañas", "Mata 15 arañas", "kill", "minecraft:spider", 15, "minecraft:spider_spawn_egg", stacks(stack("minecraft:bow", 1), stack("minecraft:arrow", 32)), false), 2));
+        a.add(dia(newMission("dia2_huerto", "Huerto", "Entrega 64 de trigo", "collect", "minecraft:wheat", 64, "minecraft:wheat", stacks(stack("minecraft:golden_carrot", 8)), false), 2));
+        a.add(dia(newMission("dia3_bajo_la_montana", "Bajo la montaña", "Mina 24 menas de hierro de pizarra profunda", "mine", "minecraft:deepslate_iron_ore", 24, "minecraft:deepslate_iron_ore", stacks(stack("minecraft:iron_block", 2)), false), 3));
+        a.add(dia(newMission("dia3_brillo_de_oro", "Brillo de oro", "Mina 16 menas de oro de pizarra profunda", "mine", "minecraft:deepslate_gold_ore", 16, "minecraft:deepslate_gold_ore", stacks(stack("minecraft:golden_apple", 2)), false), 3));
+        a.add(dia(newMission("dia3_cazador_de_creepers", "Cazador de creepers", "Mata 15 creepers", "kill", "minecraft:creeper", 15, "minecraft:creeper_spawn_egg", stacks(stack("minecraft:tnt", 4)), false), 3));
+        a.add(dia(newMission("dia3_armadura_completa", "Armadura completa", "Craftea unas botas de diamante", "craft", "minecraft:diamond_boots", 1, "minecraft:diamond_boots", stacks(stack("minecraft:diamond", 4)), false), 3));
+        a.add(dia(newMission("dia4_hacia_las_estrellas", "Hacia las estrellas", "Entrega 32 lingotes de hierro (para tu nave)", "collect", "minecraft:iron_ingot", 32, "minecraft:iron_ingot", stacks(stack("minecraft:diamond", 3)), false), 4));
+        a.add(dia(newMission("dia4_bibliotecario", "Bibliotecario", "Craftea 3 estanterías", "craft", "minecraft:bookshelf", 3, "minecraft:bookshelf", stacks(stack("minecraft:experience_bottle", 16)), false), 4));
+        a.add(dia(newMission("dia4_silencio_en_la_noche", "Silencio en la noche", "Mata 20 zombis", "kill", "minecraft:zombie", 20, "minecraft:zombie_spawn_egg", stacks(stack("minecraft:iron_ingot", 12)), false), 4));
+        a.add(dia(newMission("dia4_obsidiana", "Obsidiana", "Mina 14 de obsidiana", "mine", "minecraft:obsidian", 14, "minecraft:obsidian", stacks(stack("minecraft:flint_and_steel", 1), stack("minecraft:ender_pearl", 2)), false), 4));
+        a.add(dia(newMission("dia5_puertas_del_infierno", "Puertas del infierno", "Mina 64 de netherrack", "mine", "minecraft:netherrack", 64, "minecraft:netherrack", stacks(stack("minecraft:fire_charge", 8)), false), 5));
+        a.add(dia(newMission("dia5_varas_de_fuego", "Varas de fuego", "Entrega 8 varas de blaze", "collect", "minecraft:blaze_rod", 8, "minecraft:blaze_rod", stacks(stack("minecraft:brewing_stand", 1), stack("minecraft:nether_wart", 16)), false), 5));
+        a.add(dia(newMission("dia5_oro_del_inframundo", "Oro del inframundo", "Mina 32 menas de oro del Nether", "mine", "minecraft:nether_gold_ore", 32, "minecraft:nether_gold_ore", stacks(stack("minecraft:golden_apple", 3)), false), 5));
+        a.add(dia(newMission("dia5_cazador_de_ghasts", "Cazador de ghasts", "Mata 3 ghasts", "kill", "minecraft:ghast", 3, "minecraft:ghast_spawn_egg", stacks(stack("minecraft:diamond", 4)), false), 5));
+        a.add(dia(newMission("dia6_escombros_antiguos", "Escombros antiguos", "Mina 4 escombros ancestrales", "mine", "minecraft:ancient_debris", 4, "minecraft:ancient_debris", stacks(stack("minecraft:netherite_scrap", 2)), false), 6));
+        a.add(dia(newMission("dia6_ojos_de_ender", "Ojos de ender", "Craftea 6 ojos de ender", "craft", "minecraft:ender_eye", 6, "minecraft:ender_eye", stacks(stack("minecraft:ender_pearl", 6)), false), 6));
+        a.add(dia(newMission("dia6_esqueletos_marchitos", "Esqueletos marchitos", "Mata 10 esqueletos wither", "kill", "minecraft:wither_skeleton", 10, "minecraft:wither_skeleton_spawn_egg", stacks(stack("minecraft:diamond", 5)), false), 6));
+        a.add(dia(newMission("dia6_encantador", "Encantador", "Craftea una mesa de encantamientos", "craft", "minecraft:enchanting_table", 1, "minecraft:enchanting_table", stacks(stack("minecraft:lapis_lazuli", 32)), false), 6));
+        a.add(dia(newMission("dia7_lingote_legendario", "Lingote legendario", "Craftea un lingote de netherita", "craft", "minecraft:netherite_ingot", 1, "minecraft:netherite_ingot", stacks(stack("minecraft:totem_of_undying", 1)), false), 7));
+        a.add(dia(newMission("dia7_exterminador", "Exterminador", "Mata 50 mobs de cualquier tipo", "kill", "*", 50, "minecraft:iron_sword", stacks(stack("minecraft:enchanted_golden_apple", 1)), false), 7));
+        a.add(dia(newMission("dia7_endermen", "Endermen", "Mata 15 endermen", "kill", "minecraft:enderman", 15, "minecraft:enderman_spawn_egg", stacks(stack("minecraft:ender_eye", 4)), false), 7));
+        a.add(dia(newMission("dia7_tesoro_final", "Tesoro final", "Entrega 16 diamantes", "collect", "minecraft:diamond", 16, "minecraft:diamond", stacks(stack("minecraft:netherite_ingot", 1)), false), 7));
+        return a;
     }
 
     private static JsonObject defaults() {

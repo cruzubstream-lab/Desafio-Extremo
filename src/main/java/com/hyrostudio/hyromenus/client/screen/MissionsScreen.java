@@ -25,7 +25,27 @@ public class MissionsScreen extends HyroScreen {
         send(ServerLogic.ACTION_SYNC, "");
     }
 
-    @Override protected int itemCount() { return ClientData.MISSIONS.size(); }
+    @Override protected int itemCount() { return vista().size(); }
+
+    private static int dia(Mission m) {
+        return m.raw() != null && m.raw().has("dia") ? m.raw().get("dia").getAsInt() : 0;
+    }
+
+    private static boolean deHoy(Mission m) {
+        return m.raw() == null || !m.raw().has("hoy") || m.raw().get("hoy").getAsBoolean();
+    }
+
+    /** Orden: para reclamar, en curso, otros dias (solo staff), ya reclamadas. */
+    private static java.util.List<Mission> vista() {
+        java.util.List<Mission> l = new java.util.ArrayList<>(ClientData.MISSIONS);
+        l.sort(java.util.Comparator.comparingInt(m -> {
+            if (!deHoy(m)) return 3;
+            if (m.claimed()) return 4;
+            if (m.complete()) return 0;
+            return com.hyrostudio.hyromenus.client.ClientEvento.fijada.equals(m.id()) ? 1 : 2;
+        }));
+        return l;
+    }
 
     @Override protected String subtitle() {
         if (!ClientData.missionsEnabled) return "Las misiones están desactivadas por ahora";
@@ -33,13 +53,16 @@ public class MissionsScreen extends HyroScreen {
     }
 
     @Override protected String footer() {
-        return ClientData.op ? "OP: clic derecho en una misión para editarla" : "Haz clic en una misión completada para reclamarla";
+        return ClientData.op ? "Clic: reclamar · Mayús+clic: fijar en pantalla · Clic derecho: editar"
+                : "Clic: reclamar · Mayús+clic: fijar en pantalla";
     }
 
     @Override protected String info() {
         if (ClientData.op) return "+ Crear nueva misión (OP)";
-        long done = ClientData.MISSIONS.stream().filter(Mission::claimed).count();
-        return "Completadas: " + done + "/" + ClientData.MISSIONS.size();
+        long hoy = ClientData.MISSIONS.stream().filter(MissionsScreen::deHoy).count();
+        long done = ClientData.MISSIONS.stream().filter(m -> deHoy(m) && m.claimed()).count();
+        long listas = ClientData.MISSIONS.stream().filter(m -> deHoy(m) && m.complete() && !m.claimed()).count();
+        return "Hechas: " + done + "/" + hoy + (listas > 0 ? "  ·  ¡" + listas + " para reclamar!" : "");
     }
 
     @Override protected boolean isInfoClickable() { return ClientData.op; }
@@ -77,7 +100,7 @@ public class MissionsScreen extends HyroScreen {
 
     @Override
     protected void renderCard(GuiGraphics g, int index, Rect r, boolean hovered) {
-        Mission m = ClientData.MISSIONS.get(index);
+        Mission m = vista().get(index);
         boolean ready = m.complete() && !m.claimed();
         boolean pulse = (Util.getMillis() / 500) % 2 == 0;
         int border = hovered ? C_CYAN : m.claimed() ? C_GRAY : ready ? (pulse ? C_GREEN : C_BORDER) : C_BORDER;
@@ -86,7 +109,10 @@ public class MissionsScreen extends HyroScreen {
 
         float small = Math.max(0.6f, Math.min(1.3f, art.w() / 170f));
         // tipo (arriba a la izquierda)
-        drawLeft(g, typeName(m.type()), art.x() + 4, art.y() + Math.round(6 * small), small, C_CYAN, art.w() / 2);
+        int d = dia(m);
+        boolean fij = com.hyrostudio.hyromenus.client.ClientEvento.fijada.equals(m.id());
+        drawLeft(g, (fij ? "★ " : "") + typeName(m.type()) + (d > 0 ? " · Día " + d : ""), art.x() + 4, art.y() + Math.round(6 * small), small,
+                !deHoy(m) ? C_GRAY : d > 0 ? 0xFFFFC21A : C_CYAN, art.w() * 2 / 3);
 
         // recompensas (arriba a la derecha)
         float rs = Math.max(8f, art.h() * 0.2f);
@@ -117,12 +143,13 @@ public class MissionsScreen extends HyroScreen {
         float ps = Math.max(0.6f, Math.min(1.2f, (bh - 1) / 9f));
         drawCentered(g, prog, art.cx(), by + bh / 2 + 1, ps, C_TEXT);
 
-        drawLabel(g, r, m.name(), m.claimed() ? C_GRAY : ready ? C_GREEN : hovered ? C_CYAN : C_TEXT);
+        drawLabel(g, r, m.name(), m.claimed() || !deHoy(m) ? C_GRAY : ready ? C_GREEN : hovered ? C_CYAN : C_TEXT);
+        if (!deHoy(m)) g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x88000000);
     }
 
     @Override
     protected void cardTooltip(int index, List<Component> lines) {
-        Mission m = ClientData.MISSIONS.get(index);
+        Mission m = vista().get(index);
         lines.add(Component.literal("§f§l" + m.name()));
         if (!m.description().isEmpty()) lines.add(Component.literal("§7" + m.description()));
         lines.add(Component.literal("§bObjetivo: §f" + typeName(m.type()) + " " + m.amount() + "x " + targetName(m.target())));
@@ -135,6 +162,9 @@ public class MissionsScreen extends HyroScreen {
             }
         }
         if (m.repeatable()) lines.add(Component.literal("§dRepetible"));
+        if (dia(m) > 0) lines.add(Component.literal(deHoy(m) ? "§6Misión especial del día " + dia(m) : "§8Es del día " + dia(m) + " (los jugadores no la ven hoy)"));
+        lines.add(Component.literal(com.hyrostudio.hyromenus.client.ClientEvento.fijada.equals(m.id())
+                ? "§bMayús+clic: quitar de la pantalla" : "§bMayús+clic: fijar en la pantalla"));
         if (m.claimed()) lines.add(Component.literal("§a✔ Ya reclamaste esta misión"));
         else if (m.complete()) lines.add(Component.literal("§a¡Haz clic para reclamar!"));
         if (ClientData.op) lines.add(Component.literal("§8Clic derecho: editar (OP)"));
@@ -142,11 +172,16 @@ public class MissionsScreen extends HyroScreen {
 
     @Override
     protected void clickCard(int index, int button) {
-        Mission m = ClientData.MISSIONS.get(index);
+        Mission m = vista().get(index);
         if (button == 1 && ClientData.op) {
             minecraft.setScreen(new MissionEditorScreen(this, m));
             return;
         }
+        if (hasShiftDown()) {
+            com.hyrostudio.hyromenus.client.ClientEvento.fijada = com.hyrostudio.hyromenus.client.ClientEvento.fijada.equals(m.id()) ? "" : m.id();
+            return;
+        }
+        if (!deHoy(m)) return;
         if (!m.claimed()) send(ServerLogic.ACTION_CLAIM, m.id());
     }
 }

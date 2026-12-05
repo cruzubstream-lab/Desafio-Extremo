@@ -150,7 +150,22 @@ public final class ServerLogic {
                         + " §7— pulsa §bG§7 para reclamar tu recompensa"), false);
             }
         }
-        if (changed) player.setData(ModAttachments.QUEST_DATA, data);
+        if (changed) {
+            player.setData(ModAttachments.QUEST_DATA, data);
+            PENDIENTES.add(player.getUUID());     // el HUD de la mision fijada se actualiza (max. 1 vez por segundo)
+        }
+    }
+
+    private static final java.util.Set<java.util.UUID> PENDIENTES = new java.util.HashSet<>();
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void enviarPendientes(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) {
+        if (PENDIENTES.isEmpty() || e.getServer().getTickCount() % 20 != 0) return;
+        for (java.util.UUID id : PENDIENTES) {
+            ServerPlayer p = e.getServer().getPlayerList().getPlayer(id);
+            if (p != null) sync(p, "", true);
+        }
+        PENDIENTES.clear();
     }
 
     // ------------------------------------------------------------------ acciones del cliente
