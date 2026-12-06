@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "launcher": {
-    "version": "1.3.2",
-    "notes": "Nuevo: nombre de 3 líneas sobre la cabeza (vida, nick y equipo), Corazón Hardcore, Farmer's Delight, JEI y las texturas CoffeeGUI.",
+    "version": "1.3.3",
+    "notes": "Nuevo: mod DesafioNaves y nuevas versiones de HyroMenus y HyroTeams.",
     "mac": {
       "parts": [
         {
@@ -12,11 +12,11 @@
         },
         {
           "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/app/DesafioExtremo-Mac-AppleSilicon.zip.part01",
-          "size": 13264608
+          "size": 14427229
         }
       ],
-      "sha256": "2d8bddc6a1e712c202c8c224d9e1c28036bd6ea18312ff4280f800e220e116c9",
-      "size": 107636448
+      "sha256": "f51ace522bcbca87360b737f7efd3bcbfe056e932c1c40c1744c2e79c354b9c0",
+      "size": 108799069
     },
     "win": {
       "parts": [
@@ -26,11 +26,11 @@
         },
         {
           "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/app/DesafioExtremo-Windows-x64.zip.part01",
-          "size": 28756551
+          "size": 29919140
         }
       ],
-      "sha256": "cd7906f9e0924e06128f18da1201c1d6746b3437dd358565c583fa8e32eff20e",
-      "size": 123128391
+      "sha256": "496a8d192918de54c49488389cc327760531534c5cb94884ab06b7168819a1ea",
+      "size": 124290980
     },
     "required": true
   },
@@ -208,6 +208,13 @@
         "server": true
       },
       {
+        "filename": "desafionaves-neoforge-1.21.1-1.0.0.jar",
+        "sha1": "9c152861ee2522cd1f43799b94008342fe164e53",
+        "size": 1041032,
+        "server": true,
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/desafionaves-neoforge-1.21.1-1.0.0.jar"
+      },
+      {
         "filename": "hyroteams-neoforge-1.21.1-1.1.1.jar",
         "sha1": "39e504eb0bb6badf07076e074dd0f378a3b99d0e",
         "size": 61858,
@@ -238,13 +245,6 @@
         "filename": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
         "sha1": "2382e29c9a0f44d4f4b9baa4cb3f6a356e048e60",
         "size": 347249
-      },
-      {
-        "filename": "desafionaves-neoforge-1.21.1-1.0.0.jar",
-        "sha1": "9c152861ee2522cd1f43799b94008342fe164e53",
-        "size": 1041032,
-        "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/desafionaves-neoforge-1.21.1-1.0.0.jar"
       }
     ],
     "modrinth": [
