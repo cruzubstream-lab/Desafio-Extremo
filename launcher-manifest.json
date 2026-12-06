@@ -189,11 +189,11 @@
         "server": true
       },
       {
-        "filename": "hyromenus-neoforge-1.21.1-1.3.0.jar",
-        "sha1": "9036826abbf63be8f9a3073622a3d2705b0ad86f",
-        "size": 759482,
+        "filename": "hyromenus-neoforge-1.21.1-1.3.1.jar",
+        "sha1": "7ecfef00ab81b0f2ecdeef7a194906b293e534dc",
+        "size": 924199,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.3.0.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.3.1.jar"
       },
       {
         "filename": "FarmersDelight-1.21.1-1.3.4.jar",
@@ -208,11 +208,11 @@
         "server": true
       },
       {
-        "filename": "hyroteams-neoforge-1.21.1-1.1.0.jar",
-        "sha1": "49990989883a9f167e4e788bad39c8a06c425932",
+        "filename": "hyroteams-neoforge-1.21.1-1.1.1.jar",
+        "sha1": "39e504eb0bb6badf07076e074dd0f378a3b99d0e",
         "size": 61858,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyroteams-neoforge-1.21.1-1.1.0.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyroteams-neoforge-1.21.1-1.1.1.jar"
       },
       {
         "filename": "SmoothPlayerAnimations_Neoforge_1.21.1_2.1.0.jar",
@@ -238,6 +238,13 @@
         "filename": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
         "sha1": "2382e29c9a0f44d4f4b9baa4cb3f6a356e048e60",
         "size": 347249
+      },
+      {
+        "filename": "desafionaves-neoforge-1.21.1-1.0.0.jar",
+        "sha1": "9c152861ee2522cd1f43799b94008342fe164e53",
+        "size": 1041032,
+        "server": true,
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/desafionaves-neoforge-1.21.1-1.0.0.jar"
       }
     ],
     "modrinth": [
