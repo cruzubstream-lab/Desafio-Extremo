@@ -32,7 +32,7 @@
       "sha256": "496a8d192918de54c49488389cc327760531534c5cb94884ab06b7168819a1ea",
       "size": 124290980
     },
-    "required": true
+    "minVersion": "1.3.3"
   },
   "mods": {
     "exact": [
