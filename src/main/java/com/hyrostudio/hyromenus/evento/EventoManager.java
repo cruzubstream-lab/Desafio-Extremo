@@ -303,6 +303,13 @@ public final class EventoManager {
         boolean primero = true;
         if (g.has("rewards")) {
             for (JsonElement el : g.getAsJsonArray("rewards")) {
+                String xp = ServerLogic.textoPremio(el.getAsJsonObject());
+                if (xp != null) {
+                    if (!primero) out.append(", ");
+                    out.append(xp);
+                    primero = false;
+                    continue;
+                }
                 ItemStack st = ServerLogic.stackOf(el.getAsJsonObject());
                 if (st.isEmpty()) continue;
                 if (!primero) out.append(", ");
@@ -355,7 +362,7 @@ public final class EventoManager {
 
     private static void completar(ServerPlayer p, EventoState s, JsonObject g) {
         s.globalCompletada.add(p.getUUID());
-        if (g.has("rewards")) for (JsonElement el : g.getAsJsonArray("rewards")) ServerLogic.give(p, ServerLogic.stackOf(el.getAsJsonObject()));
+        if (g.has("rewards")) for (JsonElement el : g.getAsJsonArray("rewards")) ServerLogic.darPremio(p, el.getAsJsonObject());
         boolean corazon = !g.has("corazon") || g.get("corazon").getAsBoolean();
         if (corazon) s.corazones.put(p.getUUID(), Math.min(5, s.corazones(p.getUUID()) + 1));
         s.setDirty();

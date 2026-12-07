@@ -65,6 +65,15 @@ public final class EventoConfig {
                 root.addProperty("version", VERSION);
                 Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
             }
+            if (!root.has("premios_xp_v1")) {   // premios de las globales en niveles de experiencia
+                for (var e : root.getAsJsonArray("misiones_globales")) {
+                    JsonObject m = e.getAsJsonObject();
+                    int dia = m.has("dia") ? m.get("dia").getAsInt() : 1;
+                    m.add("rewards", com.hyrostudio.hyromenus.MenuConfig.premioXp(3 + (dia + 1) / 2));
+                }
+                root.addProperty("premios_xp_v1", true);
+                Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
+            }
             return globales().size() + " misiones globales y " + desbloqueos().size() + " desbloqueos cargados.";
         } catch (Exception e) {
             HyroMenus.LOGGER.error("[Evento] error en hyromenus-evento.json", e);

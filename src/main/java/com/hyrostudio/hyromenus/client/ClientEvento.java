@@ -28,7 +28,7 @@ public final class ClientEvento {
     public static void recibir(String json) {
         JsonObject o = JsonParser.parseString(json).getAsJsonObject();
         // las listas grandes solo llegan al abrir un menu: se conservan las anteriores
-        for (String k : new String[]{"dias", "globales", "desbloqueos", "hechas", "proximaGlobal", "pvpCambio", "diaAlcanzado"}) {
+        for (String k : new String[]{"dias", "globales", "desbloqueos", "hechas", "proximaGlobal", "pvpCambio", "diaAlcanzado", "staff"}) {
             if (!o.has(k) && datos.has(k)) o.add(k, datos.get(k));
         }
         datos = o;
@@ -36,7 +36,10 @@ public final class ClientEvento {
         Minecraft mc = Minecraft.getInstance();
         if (o.has("abrir")) {
             switch (o.get("abrir").getAsString()) {
-                case "staff" -> mc.setScreen(new StaffScreen());
+                case "staff", "staffhub" -> {
+                    if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen r) r.refrescar();
+                    else mc.setScreen(new com.hyrostudio.hyromenus.client.screen.StaffHubScreen());
+                }
                 case "bloqueos" -> mc.setScreen(new BloqueosScreen());
                 case "globales" -> mc.setScreen(new GlobalesScreen(new StaffScreen()));
                 default -> mc.setScreen(new CalendarioScreen());

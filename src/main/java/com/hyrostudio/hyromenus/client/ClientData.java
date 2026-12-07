@@ -124,6 +124,13 @@ public final class ClientData {
     }
 
     public static ItemStack stack(JsonObject o) {
+        if (o.has("xp")) {
+            int n = Math.max(1, num(o, "xp", 1));
+            ItemStack b = new ItemStack(Items.EXPERIENCE_BOTTLE, Math.min(64, n));
+            b.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal(n + (n == 1 ? " nivel de XP" : " niveles de XP")).withStyle(net.minecraft.ChatFormatting.GREEN));
+            return b;
+        }
         Item it = item(str(o, "item", ""));
         return it == Items.AIR ? ItemStack.EMPTY : new ItemStack(it, Math.max(1, num(o, "count", 1)));
     }

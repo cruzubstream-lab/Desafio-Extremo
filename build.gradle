@@ -52,3 +52,11 @@ neoForge {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+// API de Simple Voice Chat (solo para compilar; en el juego la pone el propio mod Simple Voice Chat)
+repositories {
+    maven { url = 'https://maven.maxhenkel.de/repository/public' }
+}
+dependencies {
+    compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.5.0'
+}

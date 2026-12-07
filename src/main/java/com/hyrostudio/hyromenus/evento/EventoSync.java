@@ -55,6 +55,7 @@ public final class EventoSync {
                 o.addProperty("proximaGlobal", Math.max(0, (s.proximaGlobalEn - EventoManager.ahora()) / 1000));
                 o.addProperty("pvpCambio", com.hyrostudio.hyromenus.Pvp.segundosRestantes());
                 o.addProperty("diaAlcanzado", Bloqueos.diaAlcanzado(p.server));
+                o.add("staff", com.hyrostudio.hyromenus.staff.Staff.datos(p.server));
             }
         }
         PacketDistributor.sendToPlayer(p, new EventoPayload(o.toString()));

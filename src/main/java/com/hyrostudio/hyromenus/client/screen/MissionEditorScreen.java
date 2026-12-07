@@ -33,6 +33,7 @@ public class MissionEditorScreen extends HyroScreen {
     private boolean repeatable = false;
     private int dia = 0;
     private final List<ItemStack> rewards = new ArrayList<>();
+    private int xp = 0;   // niveles de experiencia de premio
     private boolean confirmDelete = false;
 
     public MissionEditorScreen(Screen parent, Mission mission) {
@@ -47,7 +48,16 @@ public class MissionEditorScreen extends HyroScreen {
             repeatable = mission.repeatable();
             dia = mission.raw().has("dia") ? mission.raw().get("dia").getAsInt() : 0;
             icon = mission.raw().has("icon") ? mission.raw().get("icon").getAsString() : "";
-            for (ItemStack s : mission.rewards()) if (!s.isEmpty()) rewards.add(s.copy());
+            if (mission.raw().has("rewards")) {
+                for (var e : mission.raw().getAsJsonArray("rewards")) {
+                    JsonObject r = e.getAsJsonObject();
+                    if (r.has("xp")) xp += r.get("xp").getAsInt();
+                    else {
+                        ItemStack st = com.hyrostudio.hyromenus.client.ClientData.stack(r);
+                        if (!st.isEmpty()) rewards.add(st);
+                    }
+                }
+            }
         } else {
             editingId = null;
         }
@@ -84,10 +94,13 @@ public class MissionEditorScreen extends HyroScreen {
         addRenderableWidget(new HyroButton(rect(1300, 445, 1568, 490),
                 () -> dia == 0 ? "Día: todos" : "Solo el día " + dia, () -> dia > 0, () -> dia = (dia + 1) % 8));
 
-        addRenderableWidget(new HyroButton(rect(820, 640, 1180, 685), () -> "+ Recompensa de la mano", () -> false, this::addRewardFromHand));
-        addRenderableWidget(new HyroButton(rect(1200, 640, 1568, 685), () -> "Quitar última", () -> false, () -> {
+        addRenderableWidget(new HyroButton(rect(820, 640, 1060, 685), () -> "+ Item de la mano", () -> false, this::addRewardFromHand));
+        addRenderableWidget(new HyroButton(rect(1070, 640, 1240, 685), () -> "Quitar item", () -> false, () -> {
             if (!rewards.isEmpty()) rewards.remove(rewards.size() - 1);
         }));
+        addRenderableWidget(new HyroButton(rect(1250, 640, 1310, 685), () -> "-", () -> false, () -> xp = Math.max(0, xp - 1)));
+        addRenderableWidget(new HyroButton(rect(1320, 640, 1508, 685), () -> "XP: " + xp + " niv.", () -> xp > 0, () -> xp = Math.min(30, xp + 1)));
+        addRenderableWidget(new HyroButton(rect(1518, 640, 1568, 685), () -> "+", () -> false, () -> xp = Math.min(30, xp + 1)));
 
         addRenderableWidget(new HyroButton(rect(820, 760, 1100, 815), () -> "Guardar", () -> false, this::save));
         if (editingId != null) {
@@ -171,6 +184,11 @@ public class MissionEditorScreen extends HyroScreen {
             r.addProperty("count", s.getCount());
             rw.add(r);
         }
+        if (xp > 0) {
+            JsonObject r = new JsonObject();
+            r.addProperty("xp", xp);
+            rw.add(r);
+        }
         o.add("rewards", rw);
         send(ServerLogic.ACTION_SAVE_MISSION, o.toString());
         minecraft.setScreen(parent);
@@ -207,7 +225,8 @@ public class MissionEditorScreen extends HyroScreen {
             drawItem(g, s, x, rw.y() + 4, size);
             x += size + 4;
         }
-        if (rewards.isEmpty()) drawCentered(g, "Sin recompensas todavía", rw.cx(), rw.cy(), ls, C_GRAY);
+        if (xp > 0) drawLeft(g, "+ " + xp + " niveles de XP", x + 4, rw.cy(), ls, C_GREEN, rw.x() + rw.w() - x - 8);
+        else if (rewards.isEmpty()) drawCentered(g, "Sin recompensas todavía", rw.cx(), rw.cy(), ls, C_GRAY);
 
         // vista previa (tarjeta igual que en el menu)
         Rect card = rect(85, 233, 563, 841);

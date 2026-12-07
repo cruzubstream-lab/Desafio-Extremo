@@ -60,6 +60,16 @@ public final class MenuConfig {
                 root.addProperty("misiones_por_dia_v2", true);
                 save();
             }
+            // Una sola vez: los premios de las misiones pasan a ser niveles de experiencia
+            if (!root.has("premios_xp_v1")) {
+                for (JsonElement e : missions()) {
+                    JsonObject m = e.getAsJsonObject();
+                    int dia = m.has("dia") ? m.get("dia").getAsInt() : 0;
+                    m.add("rewards", premioXp(dia <= 0 ? 3 : 2 + (dia + 1) / 2));
+                }
+                root.addProperty("premios_xp_v1", true);
+                save();
+            }
             String msg = missions().size() + " misiones y " + recipes().size() + " recetas cargadas.";
             HyroMenus.LOGGER.info("[HyroMenus] {}", msg);
             return msg;
@@ -172,6 +182,14 @@ public final class MenuConfig {
         o.add("grid", g);
         o.add("result", result);
         return o;
+    }
+
+    public static JsonArray premioXp(int niveles) {
+        JsonArray a = new JsonArray();
+        JsonObject x = new JsonObject();
+        x.addProperty("xp", niveles);
+        a.add(x);
+        return a;
     }
 
     private static JsonObject dia(JsonObject m, int dia) {

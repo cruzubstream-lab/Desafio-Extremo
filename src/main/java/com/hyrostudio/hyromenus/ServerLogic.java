@@ -290,7 +290,11 @@ public final class ServerLogic {
         if (in.has("rewards") && in.get("rewards").isJsonArray()) {
             for (JsonElement e : in.getAsJsonArray("rewards")) {
                 JsonObject r = e.getAsJsonObject();
-                if (item(str(r, "item", "")) != Items.AIR) rewards.add(MenuConfig.stack(str(r, "item", ""), Math.max(1, num(r, "count", 1))));
+                if (r.has("xp")) {
+                    JsonObject x = new JsonObject();
+                    x.addProperty("xp", Math.max(1, Math.min(30, num(r, "xp", 1))));
+                    rewards.add(x);
+                } else if (item(str(r, "item", "")) != Items.AIR) rewards.add(MenuConfig.stack(str(r, "item", ""), Math.max(1, num(r, "count", 1))));
             }
         }
 
@@ -415,6 +419,13 @@ public final class ServerLogic {
     }
 
     public static ItemStack stackOf(JsonObject o) {
+        if (o.has("xp")) {   // premio de experiencia: se muestra como botella con el numero de niveles
+            int n = Math.max(1, num(o, "xp", 1));
+            ItemStack b = new ItemStack(Items.EXPERIENCE_BOTTLE, Math.min(64, n));
+            b.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal(n + (n == 1 ? " nivel de XP" : " niveles de XP")).withStyle(net.minecraft.ChatFormatting.GREEN));
+            return b;
+        }
         Item it = item(str(o, "item", ""));
         return it == Items.AIR ? ItemStack.EMPTY : new ItemStack(it, Math.max(1, num(o, "count", 1)));
     }
@@ -510,7 +521,27 @@ public final class ServerLogic {
     }
 
     static void giveAll(ServerPlayer player, JsonArray stacks) {
-        for (JsonElement e : stacks) give(player, stackOf(e.getAsJsonObject()));
+        for (JsonElement e : stacks) darPremio(player, e.getAsJsonObject());
+    }
+
+    /** Da un premio: niveles de experiencia ({"xp": n}) u objetos. */
+    public static void darPremio(ServerPlayer player, JsonObject r) {
+        if (r.has("xp")) {
+            int n = Math.max(1, num(r, "xp", 1));
+            player.giveExperienceLevels(n);
+            player.playNotifySound(net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.8F, 1.2F);
+        } else {
+            give(player, stackOf(r));
+        }
+    }
+
+    /** Texto de un premio para el chat. */
+    public static String textoPremio(JsonObject r) {
+        if (r.has("xp")) {
+            int n = Math.max(1, num(r, "xp", 1));
+            return n + (n == 1 ? " nivel de XP" : " niveles de XP");
+        }
+        return null;
     }
 
     public static void give(ServerPlayer player, ItemStack stack) {

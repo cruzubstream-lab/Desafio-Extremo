@@ -27,6 +27,7 @@ public class GlobalEditorScreen extends Screen {
     private int dia;
     private boolean corazon = true;
     private final List<JsonObject> premios = new ArrayList<>();
+    private int xp = 0;
 
     public GlobalEditorScreen(Screen padre, JsonObject g, int dia) {
         super(Component.literal("Misión global"));
@@ -41,7 +42,11 @@ public class GlobalEditorScreen extends Screen {
             minutos = String.valueOf(g.has("minutos") ? g.get("minutos").getAsInt() : 20);
             this.dia = g.has("dia") ? g.get("dia").getAsInt() : dia;
             corazon = !g.has("corazon") || g.get("corazon").getAsBoolean();
-            if (g.has("rewards")) for (JsonElement e : g.getAsJsonArray("rewards")) premios.add(e.getAsJsonObject().deepCopy());
+            if (g.has("rewards")) for (JsonElement e : g.getAsJsonArray("rewards")) {
+                JsonObject r = e.getAsJsonObject();
+                if (r.has("xp")) xp += r.get("xp").getAsInt();
+                else premios.add(r.deepCopy());
+            }
         } else {
             id = "";
         }
@@ -103,8 +108,11 @@ public class GlobalEditorScreen extends Screen {
             premios.add(r);
             rebuildWidgets();
         }).bounds(cx - 150, y + 128, 120, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Quitar premios"), b -> { premios.clear(); rebuildWidgets(); })
-                .bounds(cx - 26, y + 128, 80, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Quitar"), b -> { premios.clear(); xp = 0; rebuildWidgets(); })
+                .bounds(cx - 26, y + 128, 50, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("-"), b -> { xp = Math.max(0, xp - 1); rebuildWidgets(); }).bounds(cx + 30, y + 128, 20, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("§aXP " + xp), b -> { xp = Math.min(30, xp + 1); rebuildWidgets(); }).bounds(cx + 52, y + 128, 74, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("+"), b -> { xp = Math.min(30, xp + 1); rebuildWidgets(); }).bounds(cx + 128, y + 128, 20, 20).build());
         addRenderableWidget(Button.builder(Component.literal("§aGuardar"), b -> guardar()).bounds(cx - 104, y + 180, 100, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Cancelar"), b -> onClose()).bounds(cx + 4, y + 180, 100, 20).build());
     }
@@ -122,6 +130,11 @@ public class GlobalEditorScreen extends Screen {
         o.addProperty("corazon", corazon);
         JsonArray r = new JsonArray();
         premios.forEach(r::add);
+        if (xp > 0) {
+            JsonObject x = new JsonObject();
+            x.addProperty("xp", xp);
+            r.add(x);
+        }
         o.add("rewards", r);
         HyroScreen.send(EventoAcciones.GLOBAL_GUARDAR, o.toString());
         // el servidor responde reabriendo la lista
@@ -151,7 +164,8 @@ public class GlobalEditorScreen extends Screen {
             g.renderItemDecorations(font, st, px, y + 162);
             px += 20;
         }
-        if (premios.isEmpty()) g.drawString(font, "§8(sin premios)", cx - 150, y + 166, 0xFFFFFFFF, false);
+        if (xp > 0) g.drawString(font, "§a+ " + xp + " niveles de XP", px + 4, y + 166, 0xFFFFFFFF, false);
+        else if (premios.isEmpty()) g.drawString(font, "§8(sin premios)", cx - 150, y + 166, 0xFFFFFFFF, false);
         if (!objetivo.isBlank() && !tipo.equals("kill")) g.renderItem(ClientData.icon(objetivo, objetivo), cx + 132, y - 14);
     }
 

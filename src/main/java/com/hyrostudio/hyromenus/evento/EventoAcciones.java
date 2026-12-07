@@ -26,6 +26,10 @@ public final class EventoAcciones {
             GUIA = 17, GLOBAL_GUARDAR = 18, GLOBAL_BORRAR = 19, BLOQ_GUARDAR = 20, BLOQ_BORRAR = 21, REVIVIR_TODOS = 22;
 
     public static void manejar(ServerPlayer p, int accion, String dato) {
+        if (accion >= 30) {
+            com.hyrostudio.hyromenus.staff.Staff.accion(p, accion, dato);
+            return;
+        }
         MinecraftServer server = p.server;
         if (accion == ABRIR) {
             if (!"calendario".equals(dato) && !p.hasPermissions(2)) dato = "calendario";

@@ -1,5 +1,7 @@
 package com.hyrostudio.hyromenus.client;
 
+import com.google.gson.JsonObject;
+
 import com.hyrostudio.hyromenus.HyroMenus;
 import com.hyrostudio.hyromenus.ServerLogic;
 import com.hyrostudio.hyromenus.client.screen.ChangesScreen;
@@ -447,6 +449,61 @@ public final class AutoTest {
         });
         at(s, 40, () -> shot(mc, "m02_mision_fijada_hud"));
         at(s, 10, () -> cmd(mc, "evento desactivar"));
+        // ---- menu de staff, /helpop, silencios, invsee y premios de XP
+        at(s, 10, () -> {
+            mc.setScreen(null);
+            cmd(mc, "staffdj");
+        });
+        at(s, 40, () -> {
+            check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen, "/staffdj abre el menú de staff");
+            shot(mc, "s01_staff_evento");
+        });
+        String[] secs = {"PvP", "Misiones", "Cambios", "Vidas", "Jugadores", "Troll", "Sanciones", "Voz"};
+        for (int i = 0; i < secs.length; i++) {
+            int k = i + 1;
+            String nom = secs[i];
+            at(s, 15, () -> {
+                com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = k;
+                if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen h) h.refrescar();
+            });
+            at(s, 15, () -> shot(mc, "s0" + (k + 1) + "_staff_" + nom.toLowerCase()));
+        }
+        at(s, 10, () -> {
+            mc.setScreen(null);
+            cmd(mc, "helpop Me quedé bugueado en una cueva");
+        });
+        at(s, 30, () -> {
+            JsonObject o = new JsonObject();
+            o.addProperty("jugador", "HyroTester");
+            o.addProperty("razon", "Spam");
+            o.addProperty("tiempo", "2h");
+            com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.staff.Staff.MUTE, o.toString());
+        });
+        at(s, 40, () -> {
+            com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = 9;
+            if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen h) h.refrescar();
+        });
+        at(s, 20, () -> {
+            var st = ClientEvento.datos.getAsJsonObject("staff");
+            check(st.getAsJsonArray("silenciados").toString().contains("HyroTester"), "Silenciar 2 h funciona");
+            check(st.getAsJsonArray("helpops").toString().contains("bugueado"), "/helpop llega al staff");
+            shot(mc, "s10_staff_reportes");
+            com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.staff.Staff.UNMUTE, "HyroTester");
+        });
+        at(s, 30, () -> {
+            check(!ClientEvento.datos.getAsJsonObject("staff").getAsJsonArray("silenciados").toString().contains("HyroTester"), "Quitar silencio funciona");
+            JsonObject o = new JsonObject();
+            o.addProperty("jugador", "HyroTester");
+            com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.staff.Staff.INVSEE, o.toString());
+        });
+        at(s, 30, () -> {
+            check(mc.screen != null && mc.screen.getTitle().getString().contains("Inventario de HyroTester"), "Invsee abre el inventario del jugador");
+            shot(mc, "s11_invsee");
+            mc.setScreen(null);
+            boolean xp = false;
+            for (var m : ClientData.MISSIONS) if (m.raw().has("rewards") && m.raw().getAsJsonArray("rewards").toString().contains("\"xp\"")) xp = true;
+            check(xp, "Las misiones dan niveles de XP de premio");
+        });
         // ---- reiniciar evento y salir en PvP
         at(s, 10, () -> {
             cmd(mc, "evento activar 1");
