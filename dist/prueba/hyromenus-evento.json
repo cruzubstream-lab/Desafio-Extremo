@@ -1,13 +1,13 @@
 {
   "_ayuda": "Calendario de 7 días. Al activar un día (menú /calendario → Panel de staff) empiezan solas sus misiones globales, el PvP aleatorio y los 10 cambios de dificultad, calculado para sesiones de 'horas_sesion' horas. Misión global fallada = -1 corazón. Morir = recuperas los corazones pero pierdes 1 vida dorada (3 en total). Desbloqueos: tipo dimension/item, se abren solos al llegar a su 'dia' (99 = nunca).",
-  "version": 6,
-  "horas_sesion": 7,
+  "version": 7,
+  "horas_sesion": 6,
   "vidas": 3,
   "globales_por_dia": 10,
-  "pvp_min_activo": 6,
-  "pvp_max_activo": 20,
+  "pvp_min_activo": 5,
+  "pvp_max_activo": 18,
   "pvp_min_apagado": 15,
-  "pvp_max_apagado": 42,
+  "pvp_max_apagado": 40,
   "dias": [
     {
       "subtitulo": "La aventura del Desafío Extremo ha comenzado",

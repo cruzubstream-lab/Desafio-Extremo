@@ -1,8 +1,8 @@
 {
   "_ayuda": "Los cambios se activan en orden (o aleatorio) cada min_minutos..max_minutos, como maximo max_por_dia por dia real (zona_horaria). Los efectos se SUMAN. Claves de efectos: mob_health, mob_damage, mob_speed, mob_follow (multiplicadores, 0.25 = +25%), player_damage, fall_damage, fire_damage, knockback, armor (negativo = menos armadura), xp (negativo = menos XP), player_hearts (corazones, negativo), tool_wear (desgaste extra), ore_loss, drop_loss, food_poison, extra_spawn (probabilidad 0-1), lightning, curse (probabilidad por minuto), hunger_drain (agotamiento por segundo), water_damage (daño cada 2 s), no_regen, no_sleep, sun_burn, mobs_fireproof, eternal_night, spider_poison, zombie_hunger, skeleton_wither, mob_fire (true/false), player_effects y mob_effects ({\"minecraft:weakness\": 0} = efecto y nivel-1).",
-  "version": 4,
-  "min_minutos": 24,
-  "max_minutos": 52,
+  "version": 5,
+  "min_minutos": 20,
+  "max_minutos": 50,
   "max_por_dia": 10,
   "zona_horaria": "America/New_York",
   "orden_aleatorio": false,

@@ -1,4 +1,4 @@
-RESULTADO: TODO BIEN
+RESULTADO: 1 FALLO(S)
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
@@ -18,7 +18,7 @@ OK     Recompensa recibida: 16 de pan
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
 OK     La lista de misiones se puede desplazar (máx 3180.0)
-OK     La rueda baja con animación (a mitad de camino: 2144)
+OK     La rueda baja con animación (a mitad de camino: 2312)
 OK     Captura 07a_desplazando
 OK     Llegó abajo del todo (3180)
 OK     Captura 07b_abajo
@@ -78,6 +78,10 @@ OK     El zombi se transformó en Zombi Abisal
 OK     Captura n02_zombi_abisal
 OK     Ahogo: se queda sin aire fuera del agua (aire -9)
 OK     Captura n03_ahogo
+FALLO  Mensaje de conexión con corazón hardcore: 
+OK     Mensaje de desconexión con calavera
+OK     También funciona si un plugin manda el texto plano
+OK     Captura c01_conexiones_chat
 OK     Armas/armaduras/herramientas de netherita prohibidas (la espada se quita)
 OK     Lingotes y escombros de netherita SÍ se pueden tener
 OK     Captura x01_netherita_bloqueada
