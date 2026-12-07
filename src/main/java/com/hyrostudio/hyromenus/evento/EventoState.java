@@ -18,6 +18,7 @@ import java.util.UUID;
 /** Estado del evento guardado en el mundo. */
 public class EventoState extends SavedData {
     public int diaActual = 0;                          // 0 = ningun dia activo
+    public int reinicio = 0;                           // sube con /evento reiniciar
     public final Set<Integer> diasActivados = new LinkedHashSet<>();
     public boolean pvp = false;
     public long pvpCambioEn = 0;                       // ms
@@ -67,6 +68,7 @@ public class EventoState extends SavedData {
     public static EventoState cargar(CompoundTag t, HolderLookup.Provider p) {
         EventoState s = new EventoState();
         s.diaActual = t.getInt("dia");
+        s.reinicio = t.getInt("reinicio");
         for (int d : t.getIntArray("dias")) s.diasActivados.add(d);
         s.pvp = t.getBoolean("pvp");
         s.pvpCambioEn = t.getLong("pvpCambio");
@@ -85,6 +87,7 @@ public class EventoState extends SavedData {
     @Override
     public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
         t.putInt("dia", diaActual);
+        t.putInt("reinicio", reinicio);
         t.putIntArray("dias", diasActivados.stream().mapToInt(Integer::intValue).toArray());
         t.putBoolean("pvp", pvp);
         t.putLong("pvpCambio", pvpCambioEn);

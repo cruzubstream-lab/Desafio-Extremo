@@ -490,6 +490,13 @@ public final class EventoManager {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         EventoState s = EventoState.get(p.server);
+        if (p.getPersistentData().getInt("hyro_reinicio") != s.reinicio) {   // el evento se reinicio: vidas llenas
+            p.getPersistentData().putInt("hyro_reinicio", s.reinicio);
+            if (!p.hasPermissions(2) || !p.isCreative()) {
+                com.hyrostudio.hyromenus.Lives.set(p, com.hyrostudio.hyromenus.Lives.initial());
+                if (p.isSpectator() && !p.hasPermissions(2)) p.setGameMode(GameType.SURVIVAL);
+            }
+        }
         if (s.eliminados.remove(p.getUUID())) {      // revivido por el staff mientras estaba baneado
             s.setDirty();
             com.hyrostudio.hyromenus.Lives.set(p, com.hyrostudio.hyromenus.Lives.initial());
@@ -509,6 +516,44 @@ public final class EventoManager {
             }
             return true;
         });
+    }
+
+    /** Deja el evento como nuevo: sin dias activados, sin globales hechas, vidas llenas y corazones normales. */
+    public static void reiniciar(MinecraftServer server) {
+        desactivarDia(server);
+        EventoState s = EventoState.get(server);
+        s.diaActual = 0;
+        s.diasActivados.clear();
+        s.globalesHechas.clear();
+        s.globalId = "";
+        s.globalProgreso.clear();
+        s.globalCompletada.clear();
+        s.corazones.clear();
+        s.eliminados.clear();
+        s.reinicio++;
+        s.setDirty();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            p.getPersistentData().putInt("hyro_reinicio", s.reinicio);
+            com.hyrostudio.hyromenus.Lives.set(p, com.hyrostudio.hyromenus.Lives.initial());
+            if (p.isSpectator() && !p.hasPermissions(2)) p.setGameMode(GameType.SURVIVAL);
+        }
+        Bloqueos.actualizar(server);
+        EventoSync.todos(server);
+    }
+
+    // ------------------------------------------------------------------ salir en PvP = muerte
+
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onSalir(PlayerEvent.PlayerLoggedOutEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        MinecraftServer server = p.server;
+        if (!server.isRunning() || !com.hyrostudio.hyromenus.Pvp.isOn()) return;   // cierre del servidor: no cuenta
+        if (p.isCreative() || p.isSpectator() || !p.isAlive() || BANEOS.containsKey(p.getUUID())) return;
+        String nombre = p.getGameProfile().getName();
+        p.hurt(p.damageSources().fellOutOfWorld(), Float.MAX_VALUE);
+        if (p.isAlive()) p.kill();
+        server.getPlayerList().broadcastSystemMessage(Component.literal("§4§l☠ " + nombre
+                + " §cse desconectó durante el PvP y murió §7(pierde 1 vida dorada)"), false);
     }
 
     public static void revivir(MinecraftServer server, UUID id, String nombre) {

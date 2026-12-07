@@ -183,6 +183,14 @@ public final class EventoAcciones {
                     }
                     return 1;
                 })))
+                .then(Commands.literal("reiniciar").then(Commands.literal("confirmar").executes(c -> {
+                    EventoManager.reiniciar(c.getSource().getServer());
+                    c.getSource().sendSuccess(() -> Component.literal("§aEvento reiniciado: sin días activados, misiones globales de nuevo y vidas llenas para todos (también los desconectados al entrar)."), true);
+                    return 1;
+                })).executes(c -> {
+                    c.getSource().sendSuccess(() -> Component.literal("§eEsto borra el progreso del evento (días, globales, vidas). Escribe §f/evento reiniciar confirmar§e para hacerlo."), false);
+                    return 1;
+                }))
                 .then(Commands.literal("recargar").executes(c -> {
                     String m = EventoConfig.cargar();
                     Bloqueos.actualizar(c.getSource().getServer());

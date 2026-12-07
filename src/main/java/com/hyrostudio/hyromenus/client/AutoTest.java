@@ -447,6 +447,18 @@ public final class AutoTest {
         });
         at(s, 40, () -> shot(mc, "m02_mision_fijada_hud"));
         at(s, 10, () -> cmd(mc, "evento desactivar"));
+        // ---- reiniciar evento y salir en PvP
+        at(s, 10, () -> {
+            cmd(mc, "evento activar 1");
+            cmd(mc, "vidas poner HyroTester 1");
+        });
+        at(s, 30, () -> cmd(mc, "evento reiniciar confirmar"));
+        at(s, 40, () -> {
+            check(ClientEvento.num("dia", -1) == 0 && !ClientEvento.bool("eventoIniciado"), "/evento reiniciar deja el evento sin empezar");
+            check(ClientEvento.num("vidas", 0) == ClientEvento.num("vidasMax", 3), "/evento reiniciar devuelve las vidas (" + ClientEvento.num("vidas", 0) + ")");
+            cmd(mc, "gamemode survival");
+            cmd(mc, "evento pvp on");   // al salir el cliente con PvP activo debe morir (se revisa en el log del servidor)
+        });
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");
