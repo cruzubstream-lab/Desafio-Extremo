@@ -548,8 +548,8 @@ public final class EventoManager {
     private static final long COMBATE_MS = 10_000L;
 
     /** Pone a un jugador en combate (lo usa el staff con /evento combate y la prueba automatica). */
-    public static void marcarCombate(ServerPlayer p) {
-        COMBATE.put(p.getUUID(), ahora() + COMBATE_MS);
+    public static void marcarCombate(ServerPlayer p, int segundos) {
+        COMBATE.put(p.getUUID(), ahora() + segundos * 1000L);
     }
 
     public static boolean enCombate(ServerPlayer p) {

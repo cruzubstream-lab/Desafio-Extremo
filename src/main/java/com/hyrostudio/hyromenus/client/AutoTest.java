@@ -460,7 +460,10 @@ public final class AutoTest {
             cmd(mc, "evento pvp on");
             cmd(mc, "evento combate HyroTester");   // al salir en combate debe morir (se revisa en el log del servidor)
         });
-        at(s, 30, () -> shot(mc, "c02_en_combate"));
+        at(s, 30, () -> {
+            shot(mc, "c02_en_combate");
+            cmd(mc, "evento combate HyroTester 900");   // sigue en combate hasta que el cliente se cierra
+        });
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");

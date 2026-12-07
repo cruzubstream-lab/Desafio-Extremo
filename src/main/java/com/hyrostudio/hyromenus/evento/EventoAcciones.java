@@ -192,9 +192,12 @@ public final class EventoAcciones {
                     return 1;
                 }))
                 .then(Commands.literal("combate").then(Commands.argument("jugador", EntityArgument.player()).executes(c -> {
-                    EventoManager.marcarCombate(EntityArgument.getPlayer(c, "jugador"));
+                    EventoManager.marcarCombate(EntityArgument.getPlayer(c, "jugador"), 10);
                     return 1;
-                })))
+                }).then(Commands.argument("segundos", IntegerArgumentType.integer(1, 3600)).executes(c -> {
+                    EventoManager.marcarCombate(EntityArgument.getPlayer(c, "jugador"), IntegerArgumentType.getInteger(c, "segundos"));
+                    return 1;
+                }))))
                 .then(Commands.literal("recargar").executes(c -> {
                     String m = EventoConfig.cargar();
                     Bloqueos.actualizar(c.getSource().getServer());
