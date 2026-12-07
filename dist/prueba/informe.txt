@@ -1,4 +1,4 @@
-RESULTADO: 3 FALLO(S)
+RESULTADO: TODO BIEN
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
@@ -14,11 +14,11 @@ OK     Captura 05_cambios_activos
 OK     Captura 06_editor_mision
 OK     Misión nueva creada por el OP desde el editor
 OK     Granjero: progreso 32/32 (32)
-FALLO  Recompensa recibida: 0 de pan
+OK     Recompensa recibida: 3 niveles de XP
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
 OK     La lista de misiones se puede desplazar (máx 3180.0)
-FALLO  La rueda baja con animación (a mitad de camino: 0)
+OK     La rueda baja con animación (a mitad de camino: 2396)
 OK     Captura 07a_desplazando
 OK     Llegó abajo del todo (3180)
 OK     Captura 07b_abajo
@@ -64,7 +64,7 @@ OK     Misión global iniciada
 OK     PvP activado
 OK     Captura e03_hud_global_y_pvp
 OK     Captura e04_calendario_dia_1
-FALLO  Panel de staff abierto
+OK     Panel de staff abierto
 OK     Captura e05_panel_staff
 OK     Misiones globales: 70
 OK     Captura e06_globales
@@ -76,7 +76,7 @@ OK     Captura e09_pvp_off
 OK     Captura n01_gorros_navidad
 OK     El zombi se transformó en Zombi Abisal
 OK     Captura n02_zombi_abisal
-OK     Ahogo: se queda sin aire fuera del agua (aire -9)
+OK     Ahogo: se queda sin aire fuera del agua (aire -4)
 OK     Captura n03_ahogo
 OK     Mensaje de desconexión con calavera
 OK     Mensaje de conexión con corazón hardcore
