@@ -57,11 +57,13 @@ public final class ChatConexiones {
             else if (b.matches()) { entra = false; nombre = Component.literal(b.group(1)); }
         }
         if (entra == null || nombre == null) return;
-        MutableComponent nuevo = Component.literal(entra ? CORAZON : CALAVERA).withStyle(ICONOS)
-                .append(Component.literal(" ").withStyle(Style.EMPTY))
-                .append(nombre.copy().withStyle(entra ? ChatFormatting.GREEN : ChatFormatting.GRAY))
-                .append(Component.literal(entra ? " se ha conectado." : " se ha desconectado.")
-                        .withStyle(entra ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+        // el icono va aparte: si el texto colgara del icono heredaria su fuente y saldrian cuadros
+        Style texto = Style.EMPTY.withFont(Style.DEFAULT_FONT).withColor(entra ? ChatFormatting.GREEN : ChatFormatting.GRAY);
+        MutableComponent nuevo = Component.empty()
+                .append(Component.literal(entra ? CORAZON : CALAVERA).withStyle(ICONOS))
+                .append(Component.literal(" ").withStyle(texto))
+                .append(Component.literal(nombre.getString()).withStyle(texto))
+                .append(Component.literal(entra ? " se ha conectado." : " se ha desconectado.").withStyle(texto));
         e.setMessage(nuevo);
         ultimo = nuevo.getString();
     }
