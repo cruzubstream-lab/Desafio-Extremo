@@ -1,0 +1,1289 @@
+{
+  "_ayuda": "Calendario de 7 días. Al activar un día (menú /calendario → Panel de staff) empiezan solas sus misiones globales, el PvP aleatorio y los 10 cambios de dificultad, calculado para sesiones de 'horas_sesion' horas. Misión global fallada = -1 corazón. Morir = recuperas los corazones pero pierdes 1 vida dorada (3 en total). Desbloqueos: tipo dimension/item, se abren solos al llegar a su 'dia' (99 = nunca).",
+  "version": 7,
+  "horas_sesion": 6,
+  "vidas": 3,
+  "globales_por_dia": 10,
+  "pvp_min_activo": 5,
+  "pvp_max_activo": 18,
+  "pvp_min_apagado": 15,
+  "pvp_max_apagado": 40,
+  "dias": [
+    {
+      "subtitulo": "La aventura del Desafío Extremo ha comenzado",
+      "mensaje": "¡Bienvenidos al Desafío Extremo! Durante 7 días la antigua leyenda del fin del mundo pondrá a prueba a todos. Cuida tus 3 vidas doradas, cumple las misiones y sobrevive. Que comience la aventura.",
+      "dia": 1,
+      "titulo": "El despertar",
+      "icono": "minecraft:oak_log"
+    },
+    {
+      "subtitulo": "El hierro decidirá quién sobrevive",
+      "mensaje": "Las montañas rugen y los kami exigen acero. Quien no forje sus armas hoy, no verá el próximo amanecer.",
+      "dia": 2,
+      "titulo": "La forja",
+      "icono": "minecraft:iron_pickaxe"
+    },
+    {
+      "subtitulo": "Los oni despiertan bajo tierra",
+      "mensaje": "Las profundidades tiemblan. Solo los guerreros con armadura resistirán lo que se avecina.",
+      "dia": 3,
+      "titulo": "La armadura",
+      "icono": "minecraft:diamond_chestplate"
+    },
+    {
+      "subtitulo": "Las estrellas se abren ante ustedes",
+      "mensaje": "Una puerta hacia el cielo se ha abierto. Venus espera a los valientes... y castiga a los descuidados.",
+      "dia": 4,
+      "titulo": "Viaje a Venus",
+      "icono": "desafionaves:nave_grande"
+    },
+    {
+      "subtitulo": "El fuego del inframundo os llama",
+      "mensaje": "El Nether ha despertado. Las llamas devoran a los débiles; solo los más fuertes volverán.",
+      "dia": 5,
+      "titulo": "Las puertas del infierno",
+      "icono": "minecraft:netherrack"
+    },
+    {
+      "subtitulo": "Los demonios caminan entre ustedes",
+      "mensaje": "Los oni ya no se esconden. Cazad o sed cazados: hoy no hay lugar seguro.",
+      "dia": 6,
+      "titulo": "La caza de los oni",
+      "icono": "minecraft:ender_eye"
+    },
+    {
+      "subtitulo": "Solo una leyenda quedará en pie",
+      "mensaje": "Ha llegado el último día. Todo lo vivido os ha traído hasta aquí. Que la leyenda decida vuestro destino.",
+      "dia": 7,
+      "titulo": "El juicio final",
+      "icono": "minecraft:diamond_sword"
+    }
+  ],
+  "desbloqueos": [
+    {
+      "tipo": "dimension",
+      "id": "desafionaves:venus",
+      "dia": 4,
+      "nombre": "Venus"
+    },
+    {
+      "tipo": "dimension",
+      "id": "minecraft:the_nether",
+      "dia": 5,
+      "nombre": "El Nether"
+    },
+    {
+      "tipo": "dimension",
+      "id": "minecraft:the_end",
+      "dia": 99,
+      "nombre": "El End"
+    },
+    {
+      "tipo": "item",
+      "id": "desafionaves:nave_pequena",
+      "dia": 4,
+      "nombre": "Nave pequeña"
+    },
+    {
+      "tipo": "item",
+      "id": "desafionaves:nave_mediana",
+      "dia": 4,
+      "nombre": "Nave mediana"
+    },
+    {
+      "tipo": "item",
+      "id": "desafionaves:nave_grande",
+      "dia": 4,
+      "nombre": "Nave grande"
+    },
+    {
+      "tipo": "item",
+      "id": "desafionaves:plataforma",
+      "dia": 4,
+      "nombre": "Plataforma de despegue"
+    },
+    {
+      "tipo": "item",
+      "id": "desafionaves:combustible",
+      "dia": 4,
+      "nombre": "Bidón de combustible"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_sword",
+      "dia": 99,
+      "nombre": "Espada de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_axe",
+      "dia": 99,
+      "nombre": "Hacha de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_pickaxe",
+      "dia": 99,
+      "nombre": "Pico de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_shovel",
+      "dia": 99,
+      "nombre": "Pala de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_hoe",
+      "dia": 99,
+      "nombre": "Azada de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_helmet",
+      "dia": 99,
+      "nombre": "Casco de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_chestplate",
+      "dia": 99,
+      "nombre": "Pechera de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_leggings",
+      "dia": 99,
+      "nombre": "Grebas de netherita"
+    },
+    {
+      "tipo": "item",
+      "id": "minecraft:netherite_boots",
+      "dia": 99,
+      "nombre": "Botas de netherita"
+    }
+  ],
+  "misiones_globales": [
+    {
+      "id": "g1_le_adores_del_alba",
+      "name": "Leñadores del alba",
+      "type": "mine",
+      "target": "minecraft:oak_log",
+      "amount": 96,
+      "icon": "minecraft:oak_log",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_primeras_herramientas",
+      "name": "Primeras herramientas",
+      "type": "craft",
+      "target": "minecraft:iron_pickaxe",
+      "amount": 4,
+      "icon": "minecraft:iron_pickaxe",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_cazadores_de_zombis",
+      "name": "Cazadores de zombis",
+      "type": "kill",
+      "target": "minecraft:zombie",
+      "amount": 15,
+      "icon": "minecraft:rotten_flesh",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_carb_n_para_la_noche",
+      "name": "Carbón para la noche",
+      "type": "mine",
+      "target": "minecraft:coal_ore",
+      "amount": 36,
+      "icon": "minecraft:coal",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_trigo_para_el_pueblo",
+      "name": "Trigo para el pueblo",
+      "type": "collect",
+      "target": "minecraft:wheat",
+      "amount": 48,
+      "icon": "minecraft:wheat",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_huesos_malditos",
+      "name": "Huesos malditos",
+      "type": "kill",
+      "target": "minecraft:skeleton",
+      "amount": 18,
+      "icon": "minecraft:bone",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_refugio_de_piedra",
+      "name": "Refugio de piedra",
+      "type": "mine",
+      "target": "minecraft:stone",
+      "amount": 192,
+      "icon": "minecraft:cobblestone",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_lana_del_templo",
+      "name": "Lana del templo",
+      "type": "collect",
+      "target": "minecraft:white_wool",
+      "amount": 24,
+      "icon": "minecraft:white_wool",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_ara_as_en_la_oscuridad",
+      "name": "Arañas en la oscuridad",
+      "type": "kill",
+      "target": "minecraft:spider",
+      "amount": 18,
+      "icon": "minecraft:string",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g1_el_primer_horno",
+      "name": "El primer horno",
+      "type": "craft",
+      "target": "minecraft:blast_furnace",
+      "amount": 4,
+      "icon": "minecraft:blast_furnace",
+      "dia": 1,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_hierro_del_drag_n",
+      "name": "Hierro del dragón",
+      "type": "mine",
+      "target": "minecraft:iron_ore",
+      "amount": 48,
+      "icon": "minecraft:raw_iron",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_escudos_de_guerra",
+      "name": "Escudos de guerra",
+      "type": "craft",
+      "target": "minecraft:shield",
+      "amount": 6,
+      "icon": "minecraft:shield",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_creepers_silenciosos",
+      "name": "Creepers silenciosos",
+      "type": "kill",
+      "target": "minecraft:creeper",
+      "amount": 15,
+      "icon": "minecraft:gunpowder",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_cuero_de_los_antiguos",
+      "name": "Cuero de los antiguos",
+      "type": "collect",
+      "target": "minecraft:leather",
+      "amount": 30,
+      "icon": "minecraft:leather",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_mineros_del_cobre",
+      "name": "Mineros del cobre",
+      "type": "mine",
+      "target": "minecraft:copper_ore",
+      "amount": 60,
+      "icon": "minecraft:raw_copper",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_brujas_del_pantano",
+      "name": "Brujas del pantano",
+      "type": "kill",
+      "target": "minecraft:witch",
+      "amount": 4,
+      "icon": "minecraft:glass_bottle",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_flechas_sagradas",
+      "name": "Flechas sagradas",
+      "type": "craft",
+      "target": "minecraft:arrow",
+      "amount": 192,
+      "icon": "minecraft:arrow",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_oro_de_los_kami",
+      "name": "Oro de los kami",
+      "type": "mine",
+      "target": "minecraft:gold_ore",
+      "amount": 30,
+      "icon": "minecraft:raw_gold",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_zombis_ahogados",
+      "name": "Zombis ahogados",
+      "type": "kill",
+      "target": "minecraft:drowned",
+      "amount": 12,
+      "icon": "minecraft:trident",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g2_pescadores_de_kappa",
+      "name": "Pescadores de Kappa",
+      "type": "collect",
+      "target": "minecraft:cod",
+      "amount": 36,
+      "icon": "minecraft:cod",
+      "dia": 2,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g3_diamantes_del_oni",
+      "name": "Diamantes del Oni",
+      "type": "mine",
+      "target": "minecraft:deepslate_diamond_ore",
+      "amount": 8,
+      "icon": "minecraft:diamond",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_armadura_del_samur_i",
+      "name": "Armadura del samurái",
+      "type": "craft",
+      "target": "minecraft:diamond_chestplate",
+      "amount": 2,
+      "icon": "minecraft:diamond_chestplate",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_endermen_errantes",
+      "name": "Endermen errantes",
+      "type": "kill",
+      "target": "minecraft:enderman",
+      "amount": 6,
+      "icon": "minecraft:ender_pearl",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_lapisl_zuli_m_stico",
+      "name": "Lapislázuli místico",
+      "type": "mine",
+      "target": "minecraft:lapis_ore",
+      "amount": 24,
+      "icon": "minecraft:lapis_lazuli",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_ofrenda_de_manzanas",
+      "name": "Ofrenda de manzanas",
+      "type": "collect",
+      "target": "minecraft:apple",
+      "amount": 18,
+      "icon": "minecraft:apple",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_asalto_de_saqueadores",
+      "name": "Asalto de saqueadores",
+      "type": "kill",
+      "target": "minecraft:pillager",
+      "amount": 6,
+      "icon": "minecraft:crossbow",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_libros_prohibidos",
+      "name": "Libros prohibidos",
+      "type": "craft",
+      "target": "minecraft:bookshelf",
+      "amount": 12,
+      "icon": "minecraft:bookshelf",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_redstone_del_templo",
+      "name": "Redstone del templo",
+      "type": "mine",
+      "target": "minecraft:redstone_ore",
+      "amount": 30,
+      "icon": "minecraft:redstone",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_cazadores_de_slimes",
+      "name": "Cazadores de slimes",
+      "type": "kill",
+      "target": "minecraft:slime",
+      "amount": 18,
+      "icon": "minecraft:slime_ball",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g3_escaleras_al_cielo",
+      "name": "Escaleras al cielo",
+      "type": "craft",
+      "target": "minecraft:anvil",
+      "amount": 4,
+      "icon": "minecraft:anvil",
+      "dia": 3,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_rumbo_a_venus",
+      "name": "Rumbo a Venus",
+      "type": "craft",
+      "target": "desafionaves:combustible",
+      "amount": 12,
+      "icon": "desafionaves:combustible",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_venusita_brillante",
+      "name": "Venusita brillante",
+      "type": "mine",
+      "target": "desafionaves:mena_venusita",
+      "amount": 18,
+      "icon": "desafionaves:venusita",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_escorpiones_de_azufre",
+      "name": "Escorpiones de azufre",
+      "type": "kill",
+      "target": "desafionaves:escorpion_azufre",
+      "amount": 15,
+      "icon": "desafionaves:huevo_escorpion",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_medusas_del_cielo_naranja",
+      "name": "Medusas del cielo naranja",
+      "type": "kill",
+      "target": "desafionaves:medusa_acida",
+      "amount": 6,
+      "icon": "desafionaves:huevo_medusa",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_frutas_de_fuego",
+      "name": "Frutas de fuego",
+      "type": "collect",
+      "target": "desafionaves:fruta_ignea",
+      "amount": 18,
+      "icon": "desafionaves:fruta_ignea",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_madera_de_otro_mundo",
+      "name": "Madera de otro mundo",
+      "type": "mine",
+      "target": "desafionaves:tronco_venus",
+      "amount": 72,
+      "icon": "desafionaves:tronco_venus",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_traje_completo",
+      "name": "Traje completo",
+      "type": "craft",
+      "target": "desafionaves:casco_espacial",
+      "amount": 2,
+      "icon": "desafionaves:casco_espacial",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_plataformas_de_lanzamiento",
+      "name": "Plataformas de lanzamiento",
+      "type": "craft",
+      "target": "desafionaves:plataforma",
+      "amount": 24,
+      "icon": "desafionaves:plataforma",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_zombis_del_desierto",
+      "name": "Zombis del desierto",
+      "type": "kill",
+      "target": "minecraft:husk",
+      "amount": 24,
+      "icon": "minecraft:sand",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g4_esmeraldas_del_mercader",
+      "name": "Esmeraldas del mercader",
+      "type": "collect",
+      "target": "minecraft:emerald",
+      "amount": 30,
+      "icon": "minecraft:emerald",
+      "dia": 4,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "g5_puerta_al_infierno",
+      "name": "Puerta al infierno",
+      "type": "mine",
+      "target": "minecraft:obsidian",
+      "amount": 30,
+      "icon": "minecraft:obsidian",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_varas_de_blaze",
+      "name": "Varas de blaze",
+      "type": "kill",
+      "target": "minecraft:blaze",
+      "amount": 8,
+      "icon": "minecraft:blaze_rod",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_cuarzo_del_nether",
+      "name": "Cuarzo del Nether",
+      "type": "mine",
+      "target": "minecraft:nether_quartz_ore",
+      "amount": 72,
+      "icon": "minecraft:quartz",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_l_grimas_de_ghast",
+      "name": "Lágrimas de ghast",
+      "type": "collect",
+      "target": "minecraft:ghast_tear",
+      "amount": 4,
+      "icon": "minecraft:ghast_tear",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_esqueletos_marchitos",
+      "name": "Esqueletos marchitos",
+      "type": "kill",
+      "target": "minecraft:wither_skeleton",
+      "amount": 6,
+      "icon": "minecraft:wither_skeleton_skull",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_verrugas_malditas",
+      "name": "Verrugas malditas",
+      "type": "collect",
+      "target": "minecraft:nether_wart",
+      "amount": 48,
+      "icon": "minecraft:nether_wart",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_piglins_hostiles",
+      "name": "Piglins hostiles",
+      "type": "kill",
+      "target": "minecraft:piglin",
+      "amount": 18,
+      "icon": "minecraft:gold_ingot",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_pociones_de_guerra",
+      "name": "Pociones de guerra",
+      "type": "craft",
+      "target": "minecraft:brewing_stand",
+      "amount": 4,
+      "icon": "minecraft:brewing_stand",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_hongos_carmes_",
+      "name": "Hongos carmesí",
+      "type": "mine",
+      "target": "minecraft:crimson_stem",
+      "amount": 72,
+      "icon": "minecraft:crimson_stem",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g5_cubos_de_magma",
+      "name": "Cubos de magma",
+      "type": "kill",
+      "target": "minecraft:magma_cube",
+      "amount": 18,
+      "icon": "minecraft:magma_cream",
+      "dia": 5,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_ojos_del_oni",
+      "name": "Ojos del oni",
+      "type": "craft",
+      "target": "minecraft:ender_eye",
+      "amount": 12,
+      "icon": "minecraft:ender_eye",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_caza_de_endermen",
+      "name": "Caza de endermen",
+      "type": "kill",
+      "target": "minecraft:enderman",
+      "amount": 16,
+      "icon": "minecraft:ender_pearl",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_fortaleza_de_diamante",
+      "name": "Fortaleza de diamante",
+      "type": "craft",
+      "target": "minecraft:diamond_leggings",
+      "amount": 4,
+      "icon": "minecraft:diamond_leggings",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_bloques_de_esmeralda",
+      "name": "Bloques de esmeralda",
+      "type": "collect",
+      "target": "minecraft:emerald_block",
+      "amount": 4,
+      "icon": "minecraft:emerald_block",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_guardianes_del_mar",
+      "name": "Guardianes del mar",
+      "type": "kill",
+      "target": "minecraft:guardian",
+      "amount": 8,
+      "icon": "minecraft:prismarine_shard",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_miner_a_profunda",
+      "name": "Minería profunda",
+      "type": "mine",
+      "target": "minecraft:deepslate_diamond_ore",
+      "amount": 16,
+      "icon": "minecraft:deepslate_diamond_ore",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_ravager_furioso",
+      "name": "Ravager furioso",
+      "type": "kill",
+      "target": "minecraft:ravager",
+      "amount": 4,
+      "icon": "minecraft:saddle",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_manzanas_doradas",
+      "name": "Manzanas doradas",
+      "type": "craft",
+      "target": "minecraft:golden_apple",
+      "amount": 8,
+      "icon": "minecraft:golden_apple",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_phantoms_nocturnos",
+      "name": "Phantoms nocturnos",
+      "type": "kill",
+      "target": "minecraft:phantom",
+      "amount": 8,
+      "icon": "minecraft:phantom_membrane",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g6_arsenal_de_flechas",
+      "name": "Arsenal de flechas",
+      "type": "collect",
+      "target": "minecraft:arrow",
+      "amount": 256,
+      "icon": "minecraft:spectral_arrow",
+      "dia": 6,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "g7_el_ltimo_refugio",
+      "name": "El último refugio",
+      "type": "craft",
+      "target": "minecraft:beacon",
+      "amount": 1,
+      "icon": "minecraft:beacon",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_exterminio",
+      "name": "Exterminio",
+      "type": "kill",
+      "target": "minecraft:creeper",
+      "amount": 40,
+      "icon": "minecraft:creeper_head",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_coraz_n_del_wither",
+      "name": "Corazón del Wither",
+      "type": "kill",
+      "target": "minecraft:wither_skeleton",
+      "amount": 16,
+      "icon": "minecraft:wither_skeleton_skull",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_tesoro_final",
+      "name": "Tesoro final",
+      "type": "collect",
+      "target": "minecraft:diamond",
+      "amount": 32,
+      "icon": "minecraft:diamond",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_venusita_legendaria",
+      "name": "Venusita legendaria",
+      "type": "collect",
+      "target": "desafionaves:venusita",
+      "amount": 72,
+      "icon": "desafionaves:bloque_venusita",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_escuadr_n_oni",
+      "name": "Escuadrón oni",
+      "type": "kill",
+      "target": "minecraft:vindicator",
+      "amount": 8,
+      "icon": "minecraft:iron_axe",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_muralla_eterna",
+      "name": "Muralla eterna",
+      "type": "mine",
+      "target": "minecraft:deepslate",
+      "amount": 256,
+      "icon": "minecraft:cobbled_deepslate",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_ofrenda_dorada",
+      "name": "Ofrenda dorada",
+      "type": "collect",
+      "target": "minecraft:gold_block",
+      "amount": 8,
+      "icon": "minecraft:gold_block",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_sombras_del_end",
+      "name": "Sombras del End",
+      "type": "kill",
+      "target": "minecraft:enderman",
+      "amount": 24,
+      "icon": "minecraft:ender_eye",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "g7_la_leyenda",
+      "name": "La leyenda",
+      "type": "craft",
+      "target": "minecraft:diamond_sword",
+      "amount": 8,
+      "icon": "minecraft:diamond_sword",
+      "dia": 7,
+      "minutos": 15,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 7
+        }
+      ]
+    }
+  ],
+  "premios_xp_v1": true
+}
