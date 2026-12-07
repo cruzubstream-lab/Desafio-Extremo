@@ -19,7 +19,7 @@ import java.util.List;
 /** Menu de staff con todo por secciones (/staff, /staffdj, /dj). */
 public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
     static final String[] SECCIONES = {"Evento", "PvP", "Misiones", "Cambios", "Vidas", "Jugadores", "Troll", "Sanciones", "Voz", "Reportes"};
-    static int seccion = 0;
+    public static int seccion = 0;
     static String sel = "";
     static String razon = "Spam";
     static String tiempo = "1h";
