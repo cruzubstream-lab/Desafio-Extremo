@@ -18,7 +18,12 @@ import java.util.List;
 
 /** Menu de staff con todo por secciones (/staff, /staffdj, /dj). */
 public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
-    static final String[] SECCIONES = {"Evento", "PvP", "Misiones", "Cambios", "Vidas", "Jugadores", "Troll", "Sanciones", "Voz", "Reportes"};
+    static final String[] SECCIONES = {"Evento", "Servidor", "PvP", "Misiones", "Cambios", "Vidas", "Jugadores", "Troll", "Sanciones", "Voz", "Reportes"};
+
+    public static int indice(String nombre) {
+        for (int i = 0; i < SECCIONES.length; i++) if (SECCIONES[i].equals(nombre)) return i;
+        return 0;
+    }
     public static int seccion = 0;
     static String sel = "";
     static String razon = "Spam";
@@ -96,12 +101,15 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                 boton("Terminar el día de hoy", cx, cy + 24, 143, () -> mandar(EventoAcciones.DIA_OFF, ""));
                 boton("Calendario", cx + 147, cy + 24, 143, () -> mandar(EventoAcciones.ABRIR, "calendario"));
                 boton("Bloqueos (dimensiones/objetos)", cx, cy + 48, 290, () -> mandar(EventoAcciones.ABRIR, "bloqueos"));
-                boton("Invocar guía de misiones aquí", cx, cy + 72, 143, () -> mandar(EventoAcciones.GUIA, ""));
-                boton(b("cerrado") ? "§cServidor: CERRADO" : "§aServidor: ABIERTO", cx + 147, cy + 72, 143, () -> mandar(Staff.CERRAR, ""));
+                boton("Invocar guía de misiones aquí", cx, cy + 72, 290, () -> mandar(EventoAcciones.GUIA, ""));
                 boton(confirmarReinicio ? "§c¿SEGURO? Clic otra vez para reiniciar TODO" : "§cReiniciar el evento (empezar de cero)", cx, cy + 108, 290, () -> {
                     if (confirmarReinicio) { mandar(Staff.COMANDO, "evento reiniciar confirmar"); confirmarReinicio = false; }
                     else { confirmarReinicio = true; rebuildWidgets(); }
                 });
+            }
+            case "Servidor" -> {
+                boolean cerrado = b("cerrado");
+                boton(cerrado ? "§aABRIR el servidor (entra la whitelist)" : "§cCERRAR el servidor (solo staff)", cx, cy + 40, 290, () -> mandar(Staff.CERRAR, ""));
             }
             case "PvP" -> {
                 boton("§cActivar PvP ahora", cx, cy, 143, () -> mandar(EventoAcciones.PVP_ON, ""));
@@ -165,7 +173,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                     addRenderableWidget(custom);
                     boton("§c⚠ Banear", cx, by + 94, 95, () -> sancion(Staff.BAN));
                     boton("§6✖ Silenciar", cx + 98, by + 94, 95, () -> sancion(Staff.MUTE));
-                    boton("Ver lista", cx + 196, by + 94, 94, () -> { seccion = 9; rebuildWidgets(); });
+                    boton("Ver lista", cx + 196, by + 94, 94, () -> { seccion = indice("Reportes"); rebuildWidgets(); });
                 }
             }
             case "Voz" -> {
@@ -200,7 +208,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
             }
             default -> {}
         }
-        boton("Cerrar", x + 90 + 105, y + 214, 80, this::onClose);
+        boton("Cerrar", x + 90 + 105, y + 222, 80, this::onClose);
     }
 
     private static boolean espectador(String n) {
@@ -235,13 +243,21 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         super.render(g, mx, my, pt);
         int x = x0(), y = y0(), cx = x + 90, cy = y + 14;
-        g.fill(x - 6, y - 22, x + 386, y + 240, 0x66000000);
+        g.fill(x - 6, y - 22, x + 386, y + 248, 0x66000000);
         g.drawString(font, "§6§lPANEL DE STAFF §7— " + SECCIONES[seccion], x, y - 14, 0xFFFFFFFF, true);
         switch (SECCIONES[seccion]) {
             case "Evento" -> {
                 int d = ClientEvento.num("dia", 0);
                 g.drawString(font, d == 0 ? "§7Ningún día activo" : "§aDía " + d + " activo", cx, cy - 11, 0xFFFFFFFF, false);
-                g.drawString(font, "§7CERRADO = solo entra el staff (OP). ABIERTO = whitelist.", cx, cy + 96, 0xFFFFFFFF, false);
+                g.drawString(font, "§7Cada día a las 5 PM: activa su día. A las 11 PM: termínalo.", cx, cy + 96, 0xFFFFFFFF, false);
+            }
+            case "Servidor" -> {
+                boolean cerrado = b("cerrado");
+                g.drawString(font, "Estado: " + (cerrado ? "§c§lCERRADO §7(solo entran los OP)" : "§a§lABIERTO §7(entra la whitelist)"), cx, cy + 4, 0xFFFFFFFF, false);
+                g.drawString(font, "§7Al cerrar, los jugadores sin OP que estén dentro", cx, cy + 70, 0xFFFFFFFF, false);
+                g.drawString(font, "§7salen con el aviso «El servidor está cerrado».", cx, cy + 81, 0xFFFFFFFF, false);
+                g.drawString(font, "§7Mientras esté cerrado, nadie sin OP puede entrar.", cx, cy + 92, 0xFFFFFFFF, false);
+                g.drawString(font, "§7Comandos: §f/servidor cerrar §7· §f/servidor abrir", cx, cy + 110, 0xFFFFFFFF, false);
             }
             case "PvP" -> {
                 g.drawString(font, "PvP ahora: " + (b("pvp") ? "§cACTIVO" : "§aAPAGADO"), cx, cy - 11, 0xFFFFFFFF, false);

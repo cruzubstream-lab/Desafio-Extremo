@@ -463,7 +463,7 @@ public final class AutoTest {
             int k = i + 1;
             String nom = secs[i];
             at(s, 15, () -> {
-                com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = k;
+                com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = com.hyrostudio.hyromenus.client.screen.StaffHubScreen.indice(nom);
                 if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen h) h.refrescar();
             });
             at(s, 15, () -> shot(mc, "s0" + (k + 1) + "_staff_" + nom.toLowerCase()));
@@ -480,7 +480,7 @@ public final class AutoTest {
             com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.staff.Staff.MUTE, o.toString());
         });
         at(s, 40, () -> {
-            com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = 9;
+            com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = com.hyrostudio.hyromenus.client.screen.StaffHubScreen.indice("Reportes");
             if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen h) h.refrescar();
         });
         at(s, 20, () -> {
@@ -510,7 +510,7 @@ public final class AutoTest {
         at(s, 30, () -> {
             check(mc.player != null && mc.getConnection() != null, "Con el servidor cerrado el OP sigue dentro");
             check(ClientEvento.datos.getAsJsonObject("staff").get("cerrado").getAsBoolean(), "Servidor marcado como CERRADO");
-            com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = 0;
+            com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = com.hyrostudio.hyromenus.client.screen.StaffHubScreen.indice("Servidor");
             if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen h) h.refrescar();
         });
         at(s, 15, () -> {
