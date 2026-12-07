@@ -76,7 +76,7 @@ OK     Captura e09_pvp_off
 OK     Captura n01_gorros_navidad
 OK     El zombi se transformó en Zombi Abisal
 OK     Captura n02_zombi_abisal
-OK     Ahogo: se queda sin aire fuera del agua (aire -4)
+OK     Ahogo: se queda sin aire fuera del agua (aire -8)
 OK     Captura n03_ahogo
 OK     Mensaje de desconexión con calavera
 OK     Mensaje de conexión con corazón hardcore
@@ -106,6 +106,9 @@ OK     Quitar silencio funciona
 OK     Invsee abre el inventario del jugador
 OK     Captura s11_invsee
 OK     Las misiones dan niveles de XP de premio
+OK     Con el servidor cerrado el OP sigue dentro
+OK     Servidor marcado como CERRADO
+OK     Captura s12_servidor_cerrado
 OK     /evento reiniciar deja el evento sin empezar
 OK     /evento reiniciar devuelve las vidas (3)
 OK     Captura c02_en_combate
