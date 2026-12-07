@@ -24,6 +24,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
     static String razon = "Spam";
     static String tiempo = "1h";
     static final String[] RAZONES = {"Spam", "Usar hacks", "X-Ray", "Faltar el respeto", "Romper las reglas", "Lenguaje ofensivo", "Grief / robo", "Abuso de bugs"};
+    static final String[] CORTAS = {"Spam", "Hacks", "X-Ray", "Respeto", "Reglas", "Lenguaje", "Grief/robo", "Abuso bugs"};
     static final String[][] TIEMPOS = {{"1 hora", "1h"}, {"2 horas", "2h"}, {"3 horas", "3h"}, {"4 horas", "4h"}, {"1 día", "1d"}, {"2 días", "2d"}, {"Permanente", "perm"}};
     private EditBox custom;
     private boolean confirmarReinicio = false;
@@ -151,7 +152,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                 } else {
                     for (int i = 0; i < RAZONES.length; i++) {
                         String r = RAZONES[i];
-                        boton((r.equals(razon) ? "§e" : "") + r, cx + (i % 4) * 73, by + (i / 4) * 21, 71, () -> { razon = r; rebuildWidgets(); });
+                        boton((r.equals(razon) ? "§e" : "") + CORTAS[i], cx + (i % 4) * 73, by + (i / 4) * 21, 71, () -> { razon = r; rebuildWidgets(); });
                     }
                     for (int i = 0; i < TIEMPOS.length; i++) {
                         String tt = TIEMPOS[i][1];
@@ -163,7 +164,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                     addRenderableWidget(custom);
                     boton("§c⚠ Banear", cx, by + 94, 95, () -> sancion(Staff.BAN));
                     boton("§6✖ Silenciar", cx + 98, by + 94, 95, () -> sancion(Staff.MUTE));
-                    boton("Ver baneos y silencios", cx + 196, by + 94, 94, () -> { seccion = 9; rebuildWidgets(); });
+                    boton("Ver lista", cx + 196, by + 94, 94, () -> { seccion = 9; rebuildWidgets(); });
                 }
             }
             case "Voz" -> {
@@ -194,7 +195,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                     boton("Quitar", cx + 218, cy + 112 + k * 21, 72, () -> mandar(Staff.UNMUTE, n));
                     k++;
                 }
-                boton("Borrar /helpop", cx + 218, cy + 186, 72, () -> mandar(Staff.HELPOP_BORRAR, ""));
+                boton("Borrar", cx + 218, cy + 186, 72, () -> mandar(Staff.HELPOP_BORRAR, ""));
             }
             default -> {}
         }
@@ -262,7 +263,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                 g.drawString(font, "§7Jugador: §e" + (sel.isEmpty() ? "(nadie conectado)" : sel), cx, cy - 11, 0xFFFFFFFF, false);
                 if (SECCIONES[seccion].equals("Sanciones")) {
                     g.drawString(font, "§7Motivo: §f" + razon + "   §7Tiempo: §f" + (custom != null && !custom.getValue().isBlank() ? custom.getValue() : tiempo),
-                            cx, cy + 156, 0xFFFFFFFF, false);
+                            cx, cy + 170, 0xFFFFFFFF, false);
                 }
             }
             case "Voz" -> {

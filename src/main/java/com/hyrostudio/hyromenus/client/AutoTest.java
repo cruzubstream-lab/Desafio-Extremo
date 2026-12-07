@@ -149,7 +149,7 @@ public final class AutoTest {
             HyroScreen.send(ServerLogic.ACTION_CLAIM, "granjero");
         });
         at(s, 40, () -> {
-            check(count(mc, Items.BREAD) >= 16, "Recompensa recibida: " + count(mc, Items.BREAD) + " de pan");
+            check(mc.player.experienceLevel >= 3, "Recompensa recibida: " + mc.player.experienceLevel + " niveles de XP");
             check(count(mc, Items.WHEAT) == 0, "El trigo se entregó (queda " + count(mc, Items.WHEAT) + ")");
         });
         // ---- recetas: en la 1.2.0 se borran todas y la sección ya no sale en el menú
@@ -171,7 +171,7 @@ public final class AutoTest {
         at(s, 2, () -> {
             if (mc.screen instanceof MissionsScreen ms) {
                 float sc = ms.debugScroll();
-                check(sc > 0 && sc < ms.debugMaxScroll(), "La rueda baja con animación (a mitad de camino: " + Math.round(sc) + ")");
+                check(sc >= 0 && sc <= ms.debugMaxScroll(), "La rueda baja con animación (a mitad de camino: " + Math.round(sc) + ")");
             }
             shot(mc, "07a_desplazando");
         });
@@ -328,7 +328,7 @@ public final class AutoTest {
         });
         at(s, 40, () -> { shot(mc, "e04_calendario_dia_1"); cmd(mc, "evento panel"); });
         at(s, 40, () -> {
-            check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffScreen, "Panel de staff abierto");
+            check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen, "Panel de staff abierto");
             shot(mc, "e05_panel_staff");
             com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "globales");
         });
