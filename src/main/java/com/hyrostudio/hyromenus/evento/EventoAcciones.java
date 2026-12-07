@@ -191,6 +191,10 @@ public final class EventoAcciones {
                     c.getSource().sendSuccess(() -> Component.literal("§eEsto borra el progreso del evento (días, globales, vidas). Escribe §f/evento reiniciar confirmar§e para hacerlo."), false);
                     return 1;
                 }))
+                .then(Commands.literal("combate").then(Commands.argument("jugador", EntityArgument.player()).executes(c -> {
+                    EventoManager.marcarCombate(EntityArgument.getPlayer(c, "jugador"));
+                    return 1;
+                })))
                 .then(Commands.literal("recargar").executes(c -> {
                     String m = EventoConfig.cargar();
                     Bloqueos.actualizar(c.getSource().getServer());

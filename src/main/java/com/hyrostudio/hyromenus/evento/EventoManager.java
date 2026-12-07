@@ -541,19 +541,63 @@ public final class EventoManager {
         EventoSync.todos(server);
     }
 
-    // ------------------------------------------------------------------ salir en PvP = muerte
+    // ------------------------------------------------------------------ salir en combate = muerte
+
+    /** Jugadores en combate: hasta cuando (ms). Pegar o recibir un golpe de otro jugador da 10 s de combate. */
+    private static final Map<UUID, Long> COMBATE = new HashMap<>();
+    private static final long COMBATE_MS = 10_000L;
+
+    /** Pone a un jugador en combate (lo usa el staff con /evento combate y la prueba automatica). */
+    public static void marcarCombate(ServerPlayer p) {
+        COMBATE.put(p.getUUID(), ahora() + COMBATE_MS);
+    }
+
+    public static boolean enCombate(ServerPlayer p) {
+        Long hasta = COMBATE.get(p.getUUID());
+        return hasta != null && hasta > ahora();
+    }
+
+    @SubscribeEvent
+    public static void onGolpeCombate(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer victima) || e.getNewDamage() <= 0) return;
+        if (!(e.getSource().getEntity() instanceof ServerPlayer atacante) || atacante == victima) return;
+        long hasta = ahora() + COMBATE_MS;
+        for (ServerPlayer p : new ServerPlayer[]{victima, atacante}) {
+            if (p.isCreative() || p.isSpectator()) continue;
+            if (!enCombate(p)) p.displayClientMessage(Component.literal("§c⚔ ¡En combate! §7Si te desconectas ahora, mueres."), false);
+            COMBATE.put(p.getUUID(), hasta);
+        }
+    }
+
+    /** Cuenta atras en la barra de accion. */
+    @SubscribeEvent
+    public static void onTickCombate(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
+        Long hasta = COMBATE.get(p.getUUID());
+        if (hasta == null) return;
+        long falta = hasta - ahora();
+        if (falta <= 0) {
+            COMBATE.remove(p.getUUID());
+            p.displayClientMessage(Component.literal("§a✔ Fuera de combate"), true);
+        } else {
+            p.displayClientMessage(Component.literal("§c⚔ En combate: §f" + ((falta + 999) / 1000) + " s §7— no te desconectes"), true);
+        }
+    }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onSalir(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        boolean combate = enCombate(p);
+        COMBATE.remove(p.getUUID());
         MinecraftServer server = p.server;
-        if (!server.isRunning() || !com.hyrostudio.hyromenus.Pvp.isOn()) return;   // cierre del servidor: no cuenta
+        if (!combate || !server.isRunning()) return;     // cierre del servidor: no cuenta
         if (p.isCreative() || p.isSpectator() || !p.isAlive() || BANEOS.containsKey(p.getUUID())) return;
         String nombre = p.getGameProfile().getName();
+        // muerte de verdad: suelta sus cosas y Lives le quita 1 vida dorada
         p.hurt(p.damageSources().fellOutOfWorld(), Float.MAX_VALUE);
         if (p.isAlive()) p.kill();
         server.getPlayerList().broadcastSystemMessage(Component.literal("§4§l☠ " + nombre
-                + " §cse desconectó durante el PvP y murió §7(pierde 1 vida dorada)"), false);
+                + " §cse desconectó en combate y murió §7(pierde 1 vida dorada)"), false);
     }
 
     public static void revivir(MinecraftServer server, UUID id, String nombre) {

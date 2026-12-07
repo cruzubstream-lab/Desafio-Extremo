@@ -457,8 +457,10 @@ public final class AutoTest {
             check(ClientEvento.num("dia", -1) == 0 && !ClientEvento.bool("eventoIniciado"), "/evento reiniciar deja el evento sin empezar");
             check(ClientEvento.num("vidas", 0) == ClientEvento.num("vidasMax", 3), "/evento reiniciar devuelve las vidas (" + ClientEvento.num("vidas", 0) + ")");
             cmd(mc, "gamemode survival");
-            cmd(mc, "evento pvp on");   // al salir el cliente con PvP activo debe morir (se revisa en el log del servidor)
+            cmd(mc, "evento pvp on");
+            cmd(mc, "evento combate HyroTester");   // al salir en combate debe morir (se revisa en el log del servidor)
         });
+        at(s, 30, () -> shot(mc, "c02_en_combate"));
         at(s, 10, () -> {
             long fails = REPORT.stream().filter(l -> l.startsWith("FALLO")).count();
             REPORT.add(0, fails == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + fails + " FALLO(S)");
