@@ -20,7 +20,7 @@ import java.nio.file.Path;
 public final class EventoConfig {
     private EventoConfig() {}
 
-    static final int VERSION = 6;
+    static final int VERSION = 7;
 
     /** Armas, armaduras y herramientas de netherita bloqueadas (dia 99 = nunca). Los lingotes si se pueden usar para otras cosas. */
     static final String[] LIBRES = {"ancient_debris", "netherite_scrap", "netherite_ingot", "netherite_block",
@@ -58,8 +58,8 @@ public final class EventoConfig {
                 }
                 for (String[] n : NETHERITA) if (!ya.contains("minecraft:" + n[0])) bl.add(desb("item", "minecraft:" + n[0], 99, n[1]));
                 root.add("desbloqueos", bl);
-                // sesiones de 7 horas
-                root.addProperty("horas_sesion", 7);
+                // sesiones de 6 horas (de 5 pm a 11 pm)
+                root.addProperty("horas_sesion", 6);
                 for (String k : new String[]{"pvp_min_activo", "pvp_max_activo", "pvp_min_apagado", "pvp_max_apagado"})
                     root.add(k, defaults().get(k));
                 root.addProperty("version", VERSION);
@@ -153,13 +153,13 @@ public final class EventoConfig {
                 + "Misión global fallada = -1 corazón. Morir = recuperas los corazones pero pierdes 1 vida dorada (3 en total). "
                 + "Desbloqueos: tipo dimension/item, se abren solos al llegar a su 'dia' (99 = nunca).");
         r.addProperty("version", VERSION);
-        r.addProperty("horas_sesion", 7);
+        r.addProperty("horas_sesion", 6);
         r.addProperty("vidas", 3);
         r.addProperty("globales_por_dia", 10);
-        r.addProperty("pvp_min_activo", 6);
-        r.addProperty("pvp_max_activo", 20);
+        r.addProperty("pvp_min_activo", 5);
+        r.addProperty("pvp_max_activo", 18);
         r.addProperty("pvp_min_apagado", 15);
-        r.addProperty("pvp_max_apagado", 42);
+        r.addProperty("pvp_max_apagado", 40);
 
         JsonArray d = new JsonArray();
         d.add(diaInfo(1, "El despertar", "minecraft:oak_log", "La aventura del Desafío Extremo ha comenzado",

@@ -23,11 +23,11 @@ public final class DifficultyConfig {
     private DifficultyConfig() {}
 
     /** Sube este numero cuando cambien los cambios por defecto: las configs viejas se regeneran. */
-    private static final int VERSION = 4;
+    private static final int VERSION = 5;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
-    public static int minMinutes = 24;
-    public static int maxMinutes = 52;
+    public static int minMinutes = 20;
+    public static int maxMinutes = 50;
     public static int maxPerDay = 10;
     public static String timezone = "America/New_York";
     public static boolean randomOrder = false;
@@ -53,8 +53,8 @@ public final class DifficultyConfig {
                 Files.writeString(file, GSON.toJson(defaults()), StandardCharsets.UTF_8);
                 root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
             }
-            minMinutes = Math.max(1, num(root, "min_minutos", 24));
-            maxMinutes = Math.max(minMinutes, num(root, "max_minutos", 52));
+            minMinutes = Math.max(1, num(root, "min_minutos", 20));
+            maxMinutes = Math.max(minMinutes, num(root, "max_minutos", 50));
             maxPerDay = Math.max(1, num(root, "max_por_dia", 10));
             timezone = root.has("zona_horaria") ? root.get("zona_horaria").getAsString() : "America/New_York";
             randomOrder = root.has("orden_aleatorio") && root.get("orden_aleatorio").getAsBoolean();
@@ -123,8 +123,8 @@ public final class DifficultyConfig {
                 + "no_regen, no_sleep, sun_burn, mobs_fireproof, eternal_night, spider_poison, zombie_hunger, skeleton_wither, mob_fire (true/false), "
                 + "player_effects y mob_effects ({\"minecraft:weakness\": 0} = efecto y nivel-1).");
         r.addProperty("version", VERSION);
-        r.addProperty("min_minutos", 24);
-        r.addProperty("max_minutos", 52);
+        r.addProperty("min_minutos", 20);
+        r.addProperty("max_minutos", 50);
         r.addProperty("max_por_dia", 10);
         r.addProperty("zona_horaria", "America/New_York");
         r.addProperty("orden_aleatorio", false);

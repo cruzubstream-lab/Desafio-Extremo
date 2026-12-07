@@ -97,11 +97,11 @@ public final class EventoManager {
         s.proximaGlobalEn = ahora() + 5 * 60_000L;
         s.setDirty();
         DifficultyManager.iniciarDia(server);
-        // PvP aleatorio ajustado a sesiones de 7 h (usa el PvP automatico del menu G)
-        com.hyrostudio.hyromenus.MenuConfig.setNumber("pvp_on_min", EventoConfig.num("pvp_min_activo", 6));
-        com.hyrostudio.hyromenus.MenuConfig.setNumber("pvp_on_max", EventoConfig.num("pvp_max_activo", 20));
+        // PvP aleatorio ajustado a sesiones de 6 h (usa el PvP automatico del menu G)
+        com.hyrostudio.hyromenus.MenuConfig.setNumber("pvp_on_min", EventoConfig.num("pvp_min_activo", 5));
+        com.hyrostudio.hyromenus.MenuConfig.setNumber("pvp_on_max", EventoConfig.num("pvp_max_activo", 18));
         com.hyrostudio.hyromenus.MenuConfig.setNumber("pvp_off_min", EventoConfig.num("pvp_min_apagado", 15));
-        com.hyrostudio.hyromenus.MenuConfig.setNumber("pvp_off_max", EventoConfig.num("pvp_max_apagado", 42));
+        com.hyrostudio.hyromenus.MenuConfig.setNumber("pvp_off_max", EventoConfig.num("pvp_max_apagado", 40));
         com.hyrostudio.hyromenus.Pvp.iniciarEvento(server, true);
         Bloqueos.actualizar(server);
         JsonObject info = EventoConfig.dia(dia);
@@ -238,9 +238,9 @@ public final class EventoManager {
         s.globalId = "";
         s.globalProgreso.clear();
         s.globalCompletada.clear();
-        int horas = Math.max(1, EventoConfig.num("horas_sesion", 7));
+        int horas = Math.max(1, EventoConfig.num("horas_sesion", 6));
         int porDia = Math.max(1, EventoConfig.num("globales_por_dia", 10));
-        long intervalo = horas * 3_600_000L / porDia;                       // ~42 min para 7 h y 10 misiones
+        long intervalo = horas * 3_600_000L / porDia;                       // ~36 min para 6 h y 10 misiones
         long duracion = Math.max(1, ServerLogic.num(g, "minutos", 20)) * 60_000L;
         long espera = Math.max(4 * 60_000L, intervalo - duracion) + (RNG.nextInt(5) - 2) * 60_000L;
         s.proximaGlobalEn = ahora() + espera;

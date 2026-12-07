@@ -391,6 +391,26 @@ public final class AutoTest {
             cmd(mc, "effect clear @s");
             cmd(mc, "kill @e[type=!player]");
         });
+        // ---- iconos al conectarse / desconectarse
+        at(s, 10, () -> {
+            check(ChatConexiones.ultimo.contains(ChatConexiones.CORAZON) && ChatConexiones.ultimo.contains("se ha conectado"),
+                    "Mensaje de conexión con corazón hardcore: " + ChatConexiones.ultimo.replace(ChatConexiones.CORAZON, "<corazon>"));
+            cmd(mc, "tellraw @a {\"translate\":\"multiplayer.player.left\",\"with\":[\"Shadoune777\"],\"color\":\"yellow\"}");
+        });
+        at(s, 20, () -> {
+            check(ChatConexiones.ultimo.contains(ChatConexiones.CALAVERA) && ChatConexiones.ultimo.contains("Shadoune777 se ha desconectado"),
+                    "Mensaje de desconexión con calavera");
+            cmd(mc, "tellraw @a {\"translate\":\"multiplayer.player.joined\",\"with\":[\"KendoMurft\"],\"color\":\"yellow\"}");
+            cmd(mc, "tellraw @a \"SoyPanxD se ha desconectado.\"");
+        });
+        at(s, 20, () -> {
+            check(ChatConexiones.ultimo.contains(ChatConexiones.CALAVERA), "También funciona si un plugin manda el texto plano");
+            mc.setScreen(new net.minecraft.client.gui.screens.ChatScreen(""));
+        });
+        at(s, 20, () -> {
+            shot(mc, "c01_conexiones_chat");
+            mc.setScreen(null);
+        });
         // ---- netherita bloqueada del todo
         at(s, 10, () -> {
             cmd(mc, "gamemode survival");
