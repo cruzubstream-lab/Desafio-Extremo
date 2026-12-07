@@ -504,6 +504,20 @@ public final class AutoTest {
             for (var m : ClientData.MISSIONS) if (m.raw().has("rewards") && m.raw().getAsJsonArray("rewards").toString().contains("\"xp\"")) xp = true;
             check(xp, "Las misiones dan niveles de XP de premio");
         });
+        // ---- servidor cerrado: solo OP
+        at(s, 10, () -> cmd(mc, "servidor cerrar"));
+        at(s, 20, () -> cmd(mc, "staff"));
+        at(s, 30, () -> {
+            check(mc.player != null && mc.getConnection() != null, "Con el servidor cerrado el OP sigue dentro");
+            check(ClientEvento.datos.getAsJsonObject("staff").get("cerrado").getAsBoolean(), "Servidor marcado como CERRADO");
+            com.hyrostudio.hyromenus.client.screen.StaffHubScreen.seccion = 0;
+            if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.StaffHubScreen h) h.refrescar();
+        });
+        at(s, 15, () -> {
+            shot(mc, "s12_servidor_cerrado");
+            mc.setScreen(null);
+            cmd(mc, "servidor abrir");
+        });
         // ---- reiniciar evento y salir en PvP
         at(s, 10, () -> {
             cmd(mc, "evento activar 1");

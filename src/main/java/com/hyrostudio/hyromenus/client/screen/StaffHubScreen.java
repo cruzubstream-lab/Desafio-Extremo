@@ -96,7 +96,8 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                 boton("Terminar el día de hoy", cx, cy + 24, 143, () -> mandar(EventoAcciones.DIA_OFF, ""));
                 boton("Calendario", cx + 147, cy + 24, 143, () -> mandar(EventoAcciones.ABRIR, "calendario"));
                 boton("Bloqueos (dimensiones/objetos)", cx, cy + 48, 290, () -> mandar(EventoAcciones.ABRIR, "bloqueos"));
-                boton("Invocar guía de misiones aquí", cx, cy + 72, 290, () -> mandar(EventoAcciones.GUIA, ""));
+                boton("Invocar guía de misiones aquí", cx, cy + 72, 143, () -> mandar(EventoAcciones.GUIA, ""));
+                boton(b("cerrado") ? "§cServidor: CERRADO" : "§aServidor: ABIERTO", cx + 147, cy + 72, 143, () -> mandar(Staff.CERRAR, ""));
                 boton(confirmarReinicio ? "§c¿SEGURO? Clic otra vez para reiniciar TODO" : "§cReiniciar el evento (empezar de cero)", cx, cy + 108, 290, () -> {
                     if (confirmarReinicio) { mandar(Staff.COMANDO, "evento reiniciar confirmar"); confirmarReinicio = false; }
                     else { confirmarReinicio = true; rebuildWidgets(); }
@@ -240,7 +241,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
             case "Evento" -> {
                 int d = ClientEvento.num("dia", 0);
                 g.drawString(font, d == 0 ? "§7Ningún día activo" : "§aDía " + d + " activo", cx, cy - 11, 0xFFFFFFFF, false);
-                g.drawString(font, "§7Cada día a las 5 PM: activa su día. A las 11 PM: termínalo.", cx, cy + 96, 0xFFFFFFFF, false);
+                g.drawString(font, "§7CERRADO = solo entra el staff (OP). ABIERTO = whitelist.", cx, cy + 96, 0xFFFFFFFF, false);
             }
             case "PvP" -> {
                 g.drawString(font, "PvP ahora: " + (b("pvp") ? "§cACTIVO" : "§aAPAGADO"), cx, cy - 11, 0xFFFFFFFF, false);

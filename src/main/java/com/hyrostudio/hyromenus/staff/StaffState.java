@@ -23,6 +23,8 @@ public class StaffState extends SavedData {
     public final Map<UUID, String> muteRazon = new HashMap<>();
     public final Map<UUID, String> nombres = new HashMap<>();
     public boolean vozSoloStaff = false;
+    /** Servidor cerrado: solo pueden entrar los OP. */
+    public boolean cerrado = false;
     public final Set<UUID> vozPermitidos = new HashSet<>();
     public final Set<UUID> vozBloqueados = new HashSet<>();
     public final List<String> helpops = new ArrayList<>();
@@ -70,6 +72,7 @@ public class StaffState extends SavedData {
         CompoundTag n = t.getCompound("nombres");
         for (String k : n.getAllKeys()) try { s.nombres.put(UUID.fromString(k), n.getString(k)); } catch (Exception ignored) {}
         s.vozSoloStaff = t.getBoolean("vozSoloStaff");
+        s.cerrado = t.getBoolean("cerrado");
         s.vozPermitidos.addAll(leerSet(t.getList("vozPermitidos", Tag.TAG_STRING)));
         s.vozBloqueados.addAll(leerSet(t.getList("vozBloqueados", Tag.TAG_STRING)));
         for (Tag x : t.getList("helpops", Tag.TAG_STRING)) s.helpops.add(x.getAsString());
@@ -90,6 +93,7 @@ public class StaffState extends SavedData {
         nombres.forEach((k, v) -> n.putString(k.toString(), v));
         t.put("nombres", n);
         t.putBoolean("vozSoloStaff", vozSoloStaff);
+        t.putBoolean("cerrado", cerrado);
         t.put("vozPermitidos", lista(vozPermitidos));
         t.put("vozBloqueados", lista(vozBloqueados));
         t.put("helpops", lista(helpops));

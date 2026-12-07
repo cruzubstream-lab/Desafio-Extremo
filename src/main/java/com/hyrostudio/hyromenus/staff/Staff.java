@@ -66,7 +66,8 @@ public final class Staff {
     // acciones del menu (llegan por ActionPayload; las de 10-29 son del evento)
     public static final int BAN = 30, MUTE = 31, UNBAN = 32, UNMUTE = 33, KICK = 34, INVSEE = 35, ENDERSEE = 36, IR = 37,
             TRAER = 38, TROLL = 39, VOZ_SOLO_STAFF = 40, VOZ_JUGADOR = 41, VIDA_MAS = 42, VIDA_MENOS = 43, COMANDO = 44,
-            HELPOP_BORRAR = 45, PVP_AUTO = 46, CAMBIOS_AUTO = 47, CAMBIO_SIG = 48, CAMBIOS_RESET = 49, REVIVIR = 50, ABRIR_HUB = 51;
+            HELPOP_BORRAR = 45, PVP_AUTO = 46, CAMBIOS_AUTO = 47, CAMBIO_SIG = 48, CAMBIOS_RESET = 49, REVIVIR = 50, ABRIR_HUB = 51,
+            CERRAR = 52;
 
     /** Comandos que ven y pueden usar los jugadores normales (el resto solo el staff). */
     static final Set<String> COMANDOS_JUGADOR = Set.of("helpop", "calendario", "vidas", "equipo", "equipos",
@@ -83,6 +84,9 @@ public final class Staff {
                 return 1;
             }));
         }
+        d.register(Commands.literal("servidor").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("cerrar").executes(c -> { cerrar(c.getSource().getServer(), true); return 1; }))
+                .then(Commands.literal("abrir").executes(c -> { cerrar(c.getSource().getServer(), false); return 1; })));
         d.register(Commands.literal("helpop")
                 .then(Commands.argument("mensaje", StringArgumentType.greedyString()).executes(c -> {
                     helpop(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "mensaje"));
@@ -113,6 +117,35 @@ public final class Staff {
         } catch (Throwable t) {
             HyroMenus.LOGGER.warn("[Staff] No se pudieron ocultar los comandos: {}", t.toString());
         }
+    }
+
+    // ------------------------------------------------------------------ servidor cerrado (solo OP)
+
+    static final Component MOTIVO_CERRADO = Component.literal("§c§lEL SERVIDOR ESTÁ CERRADO\n\n§7El staff está preparando el siguiente día\n§7del §6Desafío Extremo§7.\n\n§fVuelve cuando abra (5 PM).");
+
+    public static void cerrar(MinecraftServer server, boolean cerrar) {
+        StaffState s = StaffState.get(server);
+        s.cerrado = cerrar;
+        s.setDirty();
+        if (cerrar) {
+            int n = 0;
+            for (ServerPlayer p : new ArrayList<>(server.getPlayerList().getPlayers())) {
+                if (p.hasPermissions(2)) continue;
+                p.connection.disconnect(MOTIVO_CERRADO);
+                n++;
+            }
+            for (ServerPlayer op : server.getPlayerList().getPlayers())
+                op.sendSystemMessage(Component.literal("§c Servidor CERRADO: solo puede entrar el staff (OP)." + (n > 0 ? " §7(" + n + " jugador(es) sacados)" : "")));
+        } else {
+            server.getPlayerList().broadcastSystemMessage(Component.literal("§a Servidor ABIERTO: ya pueden entrar los jugadores de la whitelist."), false);
+        }
+        HyroMenus.LOGGER.info("[Staff] Servidor {}", cerrar ? "CERRADO (solo OP)" : "ABIERTO");
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void entrarCerrado(PlayerEvent.PlayerLoggedInEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.hasPermissions(2)) return;
+        if (StaffState.get(p.server).cerrado) p.connection.disconnect(MOTIVO_CERRADO);
     }
 
     // ------------------------------------------------------------------ helpop
@@ -313,6 +346,7 @@ public final class Staff {
             }
             case COMANDO -> ejecutar(staff, dato);
             case HELPOP_BORRAR -> { s.helpops.clear(); s.setDirty(); }
+            case CERRAR -> cerrar(server, !s.cerrado);
             case PVP_AUTO -> Pvp.setAuto(server, !Pvp.auto());
             case CAMBIOS_AUTO -> com.hyrostudio.hyromenus.difficulty.DifficultyManager.setAuto(server, !DifficultyState.get(server).auto);
             case CAMBIO_SIG -> ejecutar(staff, "cambios siguiente");
@@ -492,6 +526,7 @@ public final class Staff {
         s.helpops.forEach(hp::add);
         o.add("helpops", hp);
         o.addProperty("vozSoloStaff", s.vozSoloStaff);
+        o.addProperty("cerrado", s.cerrado);
         o.addProperty("vozConectado", Voz.conectado);
         o.addProperty("pvp", Pvp.isOn());
         o.addProperty("pvpAuto", Pvp.auto());
