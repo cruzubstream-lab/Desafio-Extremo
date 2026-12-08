@@ -194,11 +194,11 @@
         "server": true
       },
       {
-        "filename": "desafionaves-neoforge-1.21.1-1.0.0.jar",
-        "sha1": "9c152861ee2522cd1f43799b94008342fe164e53",
-        "size": 1041032,
+        "filename": "desafionaves-neoforge-1.21.1-1.0.1.jar",
+        "sha1": "534e26a09b4e30cb3e11906383d09724042ec1f8",
+        "size": 1039788,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/desafionaves-neoforge-1.21.1-1.0.0.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/desafionaves-neoforge-1.21.1-1.0.1.jar"
       },
       {
         "filename": "hyroteams-neoforge-1.21.1-1.1.2.jar",
