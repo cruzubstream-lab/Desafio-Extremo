@@ -504,6 +504,17 @@ public final class AutoTest {
             for (var m : ClientData.MISSIONS) if (m.raw().has("rewards") && m.raw().getAsJsonArray("rewards").toString().contains("\"xp\"")) xp = true;
             check(xp, "Las misiones dan niveles de XP de premio");
         });
+        // ---- revivir con 1 vida
+        at(s, 10, () -> cmd(mc, "vidas poner HyroTester 0"));
+        at(s, 20, () -> {
+            JsonObject o = new JsonObject();
+            o.addProperty("jugador", "HyroTester");
+            com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.staff.Staff.REVIVIR, o.toString());
+        });
+        at(s, 40, () -> {
+            check(ClientEvento.num("vidas", -1) == 1, "Revivir deja al jugador con 1 vida dorada (tiene " + ClientEvento.num("vidas", -1) + ")");
+            cmd(mc, "vidas poner HyroTester 3");
+        });
         // ---- servidor cerrado: solo OP
         at(s, 10, () -> cmd(mc, "servidor cerrar"));
         at(s, 20, () -> cmd(mc, "staff"));

@@ -36,13 +36,24 @@ public final class Lives {
     public static boolean enabled() { return MenuConfig.flag("lives_enabled", true); }
     public static int initial() { return Math.max(1, Math.min(20, MenuConfig.number("lives_initial", 3))); }
 
+    /** Las vidas se leen del mundo (VidasState); el dato del jugador es solo una copia. */
     public static int get(ServerPlayer p) {
+        Integer w = VidasState.get(p.server).vidas.get(p.getUUID());
+        if (w != null) return w;
         int v = p.getData(ModAttachments.LIVES);
         return v < 0 ? initial() : v;
     }
 
+    private static void guardar(ServerPlayer p, int lives) {
+        int n = Math.max(0, Math.min(99, lives));
+        p.setData(ModAttachments.LIVES, n);
+        VidasState vs = VidasState.get(p.server);
+        vs.vidas.put(p.getUUID(), n);
+        vs.setDirty();
+    }
+
     public static void set(ServerPlayer p, int lives) {
-        p.setData(ModAttachments.LIVES, Math.max(0, Math.min(99, lives)));
+        guardar(p, lives);
         sync(p);
     }
 
@@ -59,7 +70,7 @@ public final class Lives {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer p) {
-            if (p.getData(ModAttachments.LIVES) < 0) p.setData(ModAttachments.LIVES, initial());
+            guardar(p, get(p));   // si el mundo no las tenia, se guardan ahi; si las tenia, mandan esas
             sync(p);
         }
     }
@@ -69,7 +80,7 @@ public final class Lives {
         if (event.isCanceled() || !(event.getEntity() instanceof ServerPlayer p) || !enabled()) return;
         if (p.isCreative() || p.isSpectator()) return;
         int left = Math.max(0, get(p) - 1);
-        p.setData(ModAttachments.LIVES, left);
+        guardar(p, left);
         MinecraftServer server = p.server;
         String name = p.getGameProfile().getName();
         if (left > 0) {

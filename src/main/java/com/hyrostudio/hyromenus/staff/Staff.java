@@ -339,10 +339,8 @@ public final class Staff {
                 Lives.set(t, Math.max(0, Lives.get(t) + (accion == VIDA_MAS ? 1 : -1)));
             }
             case REVIVIR -> {
-                if (t != null) {
-                    Lives.set(t, Lives.initial());
-                    if (t.isSpectator()) t.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
-                } else ejecutar(staff, "evento revivir " + nombre);
+                if (t != null) com.hyrostudio.hyromenus.evento.EventoManager.revivir(server, t.getUUID(), t.getGameProfile().getName());
+                else ejecutar(staff, "evento revivir " + nombre);
             }
             case COMANDO -> ejecutar(staff, dato);
             case HELPOP_BORRAR -> { s.helpops.clear(); s.setDirty(); }

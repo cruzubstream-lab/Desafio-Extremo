@@ -183,7 +183,7 @@ public final class EventoAcciones {
                 .then(Commands.literal("revivir").then(Commands.argument("jugador", GameProfileArgument.gameProfile()).executes(c -> {
                     for (var gp : GameProfileArgument.getGameProfiles(c, "jugador")) {
                         EventoManager.revivir(c.getSource().getServer(), gp.getId(), gp.getName());
-                        c.getSource().sendSuccess(() -> Component.literal("§a" + gp.getName() + " revivido con todas sus vidas (y desbaneado)."), true);
+                        c.getSource().sendSuccess(() -> Component.literal("§a" + gp.getName() + " revivido con 1 vida dorada (y desbaneado)."), true);
                     }
                     return 1;
                 })))

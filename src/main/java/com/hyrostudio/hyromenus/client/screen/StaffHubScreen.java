@@ -194,6 +194,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                 for (JsonElement e : arr("baneos")) {
                     if (i >= 4) break;
                     String n = e.getAsJsonObject().get("n").getAsString();
+                    boton("Revivir", cx + 166, cy + 12 + i * 21, 50, () -> { sel = n; mandar(Staff.REVIVIR, conJugador(null)); });
                     boton("Desbanear", cx + 218, cy + 12 + i * 21, 72, () -> mandar(Staff.UNBAN, n));
                     i++;
                 }
@@ -266,7 +267,7 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
             }
             case "Cambios" -> g.drawString(font, "§7Cambios activos: §f" + st().get("cambiosActivos"), cx, cy - 11, 0xFFFFFFFF, false);
             case "Vidas" -> {
-                g.drawString(font, "§7Vidas doradas de los conectados:", cx, cy - 11, 0xFFFFFFFF, false);
+                g.drawString(font, "§7Vidas de los conectados. Revivir = vuelve con 1 vida.", cx, cy - 11, 0xFFFFFFFF, false);
                 int i = 0;
                 for (JsonObject j : jugadores()) {
                     if (i >= 7) break;
@@ -300,7 +301,9 @@ public class StaffHubScreen extends Screen implements ClientEvento.Refrescable {
                 for (JsonElement e : arr("baneos")) {
                     if (i >= 4) break;
                     JsonObject o = e.getAsJsonObject();
-                    g.drawString(font, "§f" + o.get("n").getAsString() + " §7" + o.get("razon").getAsString() + " · " + o.get("hasta").getAsString(), cx, cy + 18 + i * 21, 0xFFFFFFFF, false);
+                    String linea = "§f" + o.get("n").getAsString() + " §7" + o.get("razon").getAsString() + " · " + o.get("hasta").getAsString();
+                    if (font.width(linea) > 160) linea = font.plainSubstrByWidth(linea, 156) + "…";
+                    g.drawString(font, linea, cx, cy + 18 + i * 21, 0xFFFFFFFF, false);
                     i++;
                 }
                 g.drawString(font, "§6Silenciados:", cx, cy + 100, 0xFFFFFFFF, false);

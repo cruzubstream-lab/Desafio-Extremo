@@ -497,8 +497,10 @@ public final class EventoManager {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         EventoState s = EventoState.get(p.server);
-        if (p.getPersistentData().getInt("hyro_reinicio") != s.reinicio) {   // el evento se reinicio: vidas llenas
-            p.getPersistentData().putInt("hyro_reinicio", s.reinicio);
+        var vs = com.hyrostudio.hyromenus.VidasState.get(p.server);
+        if (vs.reinicio.getOrDefault(p.getUUID(), 0) != s.reinicio) {   // el evento se reinicio: vidas llenas (una sola vez)
+            vs.reinicio.put(p.getUUID(), s.reinicio);
+            vs.setDirty();
             if (!p.hasPermissions(2) || !p.isCreative()) {
                 com.hyrostudio.hyromenus.Lives.set(p, com.hyrostudio.hyromenus.Lives.initial());
                 if (p.isSpectator() && !p.hasPermissions(2)) p.setGameMode(GameType.SURVIVAL);
@@ -506,7 +508,7 @@ public final class EventoManager {
         }
         if (s.eliminados.remove(p.getUUID())) {      // revivido por el staff mientras estaba baneado
             s.setDirty();
-            com.hyrostudio.hyromenus.Lives.set(p, com.hyrostudio.hyromenus.Lives.initial());
+            com.hyrostudio.hyromenus.Lives.set(p, Math.max(1, com.hyrostudio.hyromenus.Lives.get(p)));
             if (p.isSpectator()) p.setGameMode(GameType.SURVIVAL);
         }
     }
@@ -539,8 +541,11 @@ public final class EventoManager {
         s.eliminados.clear();
         s.reinicio++;
         s.setDirty();
+        var vs = com.hyrostudio.hyromenus.VidasState.get(server);
+        vs.vidas.clear();          // los desconectados vuelven a tener las vidas iniciales
+        vs.setDirty();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            p.getPersistentData().putInt("hyro_reinicio", s.reinicio);
+            vs.reinicio.put(p.getUUID(), s.reinicio);
             com.hyrostudio.hyromenus.Lives.set(p, com.hyrostudio.hyromenus.Lives.initial());
             if (p.isSpectator() && !p.hasPermissions(2)) p.setGameMode(GameType.SURVIVAL);
         }
@@ -607,19 +612,27 @@ public final class EventoManager {
                 + " §cse desconectó en combate y murió §7(pierde 1 vida dorada)"), false);
     }
 
+    /** Revivir: vuelve a jugar (desbaneado, en survival) con 1 sola vida dorada. */
     public static void revivir(MinecraftServer server, UUID id, String nombre) {
         EventoState s = EventoState.get(server);
         s.corazones.put(id, 0);
         server.getPlayerList().getBans().remove(new com.mojang.authlib.GameProfile(id, nombre));
+        var vs = com.hyrostudio.hyromenus.VidasState.get(server);
+        vs.vidas.put(id, 1);
+        vs.setDirty();
         ServerPlayer p = server.getPlayerList().getPlayer(id);
         if (p != null) {
-            com.hyrostudio.hyromenus.Lives.set(p, com.hyrostudio.hyromenus.Lives.initial());
+            com.hyrostudio.hyromenus.Lives.set(p, 1);
             if (p.isSpectator()) p.setGameMode(GameType.SURVIVAL);
+            p.sendSystemMessage(Component.literal("§6✦ El staff te ha revivido. §7Vuelves con §61 vida dorada§7: ¡no la pierdas!"));
+            s.eliminados.remove(id);
         } else {
-            s.eliminados.add(id);                    // se le devuelven las vidas al entrar
+            s.eliminados.add(id);   // al entrar: survival y 1 vida
         }
         s.setDirty();
+        server.getPlayerList().broadcastSystemMessage(Component.literal("§6✦ " + nombre + " ha sido revivido §7(vuelve con 1 vida dorada)"), false);
     }
+
 
     // ------------------------------------------------------------------ utilidades
 
