@@ -107,7 +107,7 @@ public final class AutoTest {
         });
         at(s, 10, () -> mc.setScreen(new MissionsScreen(new MainMenuScreen())));
         at(s, 60, () -> {
-            check(ClientData.MISSIONS.size() == 56, "7 generales + 49 de los días (hay " + ClientData.MISSIONS.size() + ")");
+            check(ClientData.MISSIONS.size() == 63, "7 generales + 56 de los días (hay " + ClientData.MISSIONS.size() + ")");
             shot(mc, "02_misiones");
         });
         at(s, 10, () -> mc.setScreen(new ChangesScreen(new MainMenuScreen())));

@@ -70,7 +70,7 @@ public final class Staff {
             CERRAR = 52;
 
     /** Comandos que ven y pueden usar los jugadores normales (el resto solo el staff). */
-    static final Set<String> COMANDOS_JUGADOR = Set.of("helpop", "calendario", "vidas", "equipo", "equipos",
+    static final Set<String> COMANDOS_JUGADOR = Set.of("helpop", "calendario", "darvida", "vidas", "equipo", "equipos",
             "msg", "tell", "w", "list", "trigger", "staff", "staffdj", "dj");
 
     // ------------------------------------------------------------------ comandos

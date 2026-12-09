@@ -93,6 +93,22 @@ public final class EventoConfig {
                 root.addProperty("globales_v8", true);
                 Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
             }
+            if (!root.has("globales_v9")) {   // global del dia 3 para recuperar 1 vida dorada (35 min)
+                JsonArray gs = root.getAsJsonArray("misiones_globales");
+                int pos = -1;
+                for (int i = 0; i < gs.size(); i++) {
+                    if (gs.get(i).getAsJsonObject().has("id") && "g3_dragon_nivel3".equals(gs.get(i).getAsJsonObject().get("id").getAsString())) pos = i;
+                }
+                JsonArray nuevo = new JsonArray();
+                for (int i = 0; i < gs.size(); i++) {
+                    nuevo.add(gs.get(i));
+                    if (i == pos) nuevo.add(misionCorazon());
+                }
+                if (pos < 0) nuevo.add(misionCorazon());
+                root.add("misiones_globales", nuevo);
+                root.addProperty("globales_v9", true);
+                Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
+            }
             return globales().size() + " misiones globales y " + desbloqueos().size() + " desbloqueos cargados.";
         } catch (Exception e) {
             HyroMenus.LOGGER.error("[Evento] error en hyromenus-evento.json", e);
@@ -152,6 +168,23 @@ public final class EventoConfig {
         o.addProperty("minutos", 60);
         o.addProperty("corazon", true);
         o.add("rewards", com.hyrostudio.hyromenus.MenuConfig.premioXp(8));
+        return o;
+    }
+
+    /** Mision global del dia 3: recuperar 1 vida dorada (minimo 30 min para hacerla). */
+    static JsonObject misionCorazon() {
+        JsonObject o = new JsonObject();
+        o.addProperty("id", "g3_corazon_dorado");
+        o.addProperty("name", "❤ ¡Recupera 1 corazón dorado!");
+        o.addProperty("texto", "Entrega 8 bloques de oro al Guía de misiones");
+        o.addProperty("type", "collect");
+        o.addProperty("target", "minecraft:gold_block");
+        o.addProperty("amount", 8);
+        o.addProperty("icon", "minecraft:totem_of_undying");
+        o.addProperty("dia", 3);
+        o.addProperty("minutos", 35);
+        o.addProperty("corazon", false);
+        o.add("rewards", com.hyrostudio.hyromenus.MenuConfig.premioVida(1, 3));
         return o;
     }
 

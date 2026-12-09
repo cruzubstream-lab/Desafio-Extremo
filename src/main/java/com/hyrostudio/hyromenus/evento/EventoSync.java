@@ -74,7 +74,7 @@ public final class EventoSync {
         }
         if (abrir != null) {
             o.addProperty("abrir", abrir);
-            if (abrir.equals("vidas")) o.add("todos", listaVidas(p.server));
+            if (abrir.equals("vidas")) { o.add("todos", listaVidas(p.server)); o.addProperty("mis_vidas", com.hyrostudio.hyromenus.Lives.get(p)); }
             o.add("dias", EventoConfig.dias().deepCopy());
             if (op) {
                 o.add("globales", EventoConfig.globales().deepCopy());

@@ -53,6 +53,17 @@ public class VidasScreen extends Screen implements ClientEvento.Refrescable {
                     HyroScreen.send(EventoAcciones.ABRIR, "vidas");
                 }).bounds(cx + 104, y + 20 + i * 17, 56, 15).build());
             }
+        } else if (ClientEvento.num("mis_vidas", 0) >= 2) {
+            // jugadores: revivir a un eliminado regalándole 1 de tus vidas doradas
+            for (int i = 0; i < POR_PAGINA; i++) {
+                int idx = pagina * POR_PAGINA + i;
+                if (idx >= l.size()) break;
+                JsonObject j = l.get(idx);
+                if (!j.get("eliminado").getAsBoolean()) continue;
+                String n = j.get("n").getAsString();
+                addRenderableWidget(Button.builder(Component.literal("§6Dar 1 vida"), b -> HyroScreen.send(EventoAcciones.DAR_VIDA, n))
+                        .bounds(cx + 100, y + 20 + i * 17, 62, 15).build());
+            }
         }
         int by = y + 20 + POR_PAGINA * 17 + 6;
         addRenderableWidget(Button.builder(Component.literal("◀"), b -> { pagina = Math.max(0, pagina - 1); rebuildWidgets(); }).bounds(cx - 160, by, 20, 20).build());

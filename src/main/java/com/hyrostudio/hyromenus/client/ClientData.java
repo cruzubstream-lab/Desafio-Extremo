@@ -124,6 +124,13 @@ public final class ClientData {
     }
 
     public static ItemStack stack(JsonObject o) {
+        if (o.has("vida")) {
+            int n = Math.max(1, num(o, "vida", 1));
+            ItemStack b = new ItemStack(Items.TOTEM_OF_UNDYING, n);
+            b.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal("+" + n + (n == 1 ? " vida dorada" : " vidas doradas")).withStyle(net.minecraft.ChatFormatting.GOLD));
+            return b;
+        }
         if (o.has("xp")) {
             int n = Math.max(1, num(o, "xp", 1));
             ItemStack b = new ItemStack(Items.EXPERIENCE_BOTTLE, Math.min(64, n));

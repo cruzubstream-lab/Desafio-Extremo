@@ -70,6 +70,11 @@ public final class MenuConfig {
                 root.addProperty("premios_xp_v1", true);
                 save();
             }
+            if (!root.has("misiones_corazon_v1")) {
+                for (JsonElement e : misionesCorazon()) missions().add(e);
+                root.addProperty("misiones_corazon_v1", true);
+                save();
+            }
             if (!root.has("misiones_extra_v1")) {
                 for (JsonElement e : misionesExtra()) missions().add(e);
                 root.addProperty("misiones_extra_v1", true);
@@ -189,11 +194,44 @@ public final class MenuConfig {
         return o;
     }
 
+    /** Premio: recuperar vidas doradas (+ unos niveles de XP). */
+    public static JsonArray premioVida(int vidas, int xp) {
+        JsonArray a = new JsonArray();
+        JsonObject v = new JsonObject();
+        v.addProperty("vida", vidas);
+        a.add(v);
+        if (xp > 0) {
+            JsonObject x = new JsonObject();
+            x.addProperty("xp", xp);
+            a.add(x);
+        }
+        return a;
+    }
+
     public static JsonArray premioXp(int niveles) {
         JsonArray a = new JsonArray();
         JsonObject x = new JsonObject();
         x.addProperty("xp", niveles);
         a.add(x);
+        return a;
+    }
+
+    /** 1 misión diaria por día que devuelve 1 vida dorada. */
+    static JsonArray misionesCorazon() {
+        JsonArray a = new JsonArray();
+        String[][] m = {
+                {"1", "kill", "minecraft:creeper", "15", "minecraft:creeper_spawn_egg", "Mata 15 creepers"},
+                {"2", "mine", "minecraft:gold_ore", "16", "minecraft:raw_gold", "Mina 16 menas de oro"},
+                {"3", "collect", "minecraft:golden_apple", "4", "minecraft:golden_apple", "Entrega 4 manzanas de oro"},
+                {"4", "kill", "minecraft:enderman", "10", "minecraft:ender_pearl", "Mata 10 endermans"},
+                {"5", "kill", "minecraft:blaze", "8", "minecraft:blaze_rod", "Mata 8 blazes"},
+                {"6", "collect", "minecraft:diamond", "12", "minecraft:diamond", "Entrega 12 diamantes"},
+                {"7", "kill", "minecraft:wither_skeleton", "6", "minecraft:wither_skeleton_skull", "Mata 6 esqueletos wither"}};
+        for (String[] x : m) {
+            int d = Integer.parseInt(x[0]);
+            a.add(dia(newMission("dia" + d + "_corazon_dorado", "❤ Corazón dorado", x[5] + " y recupera 1 vida dorada", x[1], x[2],
+                    Integer.parseInt(x[3]), x[4], premioVida(1, 2), false), d));
+        }
         return a;
     }
 

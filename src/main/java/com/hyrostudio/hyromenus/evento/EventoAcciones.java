@@ -23,7 +23,7 @@ public final class EventoAcciones {
     private EventoAcciones() {}
 
     public static final int ABRIR = 10, DIA_ON = 11, DIA_OFF = 12, GLOBAL_SIG = 13, GLOBAL_CANCEL = 14, PVP_ON = 15, PVP_OFF = 16,
-            GUIA = 17, GLOBAL_GUARDAR = 18, GLOBAL_BORRAR = 19, BLOQ_GUARDAR = 20, BLOQ_BORRAR = 21, REVIVIR_TODOS = 22;
+            GUIA = 17, GLOBAL_GUARDAR = 18, GLOBAL_BORRAR = 19, BLOQ_GUARDAR = 20, BLOQ_BORRAR = 21, REVIVIR_TODOS = 22, DAR_VIDA = 23;
 
     public static void manejar(ServerPlayer p, int accion, String dato) {
         if (accion >= 30) {
@@ -34,6 +34,11 @@ public final class EventoAcciones {
         if (accion == ABRIR) {
             if (!"calendario".equals(dato) && !"vidas".equals(dato) && !p.hasPermissions(2)) dato = "calendario";
             EventoSync.enviar(p, dato);
+            return;
+        }
+        if (accion == DAR_VIDA) {
+            darVida(p, dato);
+            EventoSync.enviar(p, "vidas");
             return;
         }
         if (!p.hasPermissions(2)) {
@@ -71,6 +76,34 @@ public final class EventoAcciones {
             default -> {}
         }
         EventoSync.enviar(p, volver);
+    }
+
+    /** Un jugador revive a otro dándole 1 de sus vidas doradas: el revivido vuelve con esa vida. */
+    public static boolean darVida(ServerPlayer p, String nombre) {
+        MinecraftServer server = p.server;
+        if (nombre == null || nombre.isBlank() || nombre.equalsIgnoreCase(p.getGameProfile().getName())) return false;
+        int mias = com.hyrostudio.hyromenus.Lives.get(p);
+        if (mias < 2) {
+            p.sendSystemMessage(Component.literal("§cNecesitas al menos 2 vidas doradas para regalar una (te quedarías sin ninguna)."));
+            return false;
+        }
+        var perfil = server.getProfileCache() == null ? java.util.Optional.<com.mojang.authlib.GameProfile>empty() : server.getProfileCache().get(nombre);
+        if (perfil.isEmpty()) {
+            p.sendSystemMessage(Component.literal("§cNo conozco a ningún jugador llamado " + nombre + "."));
+            return false;
+        }
+        java.util.UUID id = perfil.get().getId();
+        ServerPlayer t = server.getPlayerList().getPlayer(id);
+        var vs = com.hyrostudio.hyromenus.VidasState.get(server);
+        int suyas = t != null ? com.hyrostudio.hyromenus.Lives.get(t) : vs.vidas.getOrDefault(id, 1);
+        if (suyas > 0) {
+            p.sendSystemMessage(Component.literal("§e" + perfil.get().getName() + " todavía está vivo: solo puedes revivir a jugadores eliminados."));
+            return false;
+        }
+        com.hyrostudio.hyromenus.Lives.set(p, mias - 1);
+        EventoManager.revivir(server, id, perfil.get().getName(), p.getGameProfile().getName());
+        p.sendSystemMessage(Component.literal("§6✦ Le diste 1 vida dorada a " + perfil.get().getName() + ". §7Te quedan §6" + (mias - 1) + "§7."));
+        return true;
     }
 
     static void globalSiguiente(ServerPlayer p) {
@@ -139,6 +172,13 @@ public final class EventoAcciones {
 
     @SubscribeEvent
     public static void comandos(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("darvida")
+                .then(Commands.argument("jugador", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                c.getSource().getServer().getPlayerList().getBans().getEntries().stream()
+                                        .map(x -> x.getDisplayName().getString()).toList(), b))
+                        .executes(c -> darVida(c.getSource().getPlayerOrException(),
+                                com.mojang.brigadier.arguments.StringArgumentType.getString(c, "jugador")) ? 1 : 0)));
         e.getDispatcher().register(Commands.literal("calendario").executes(c -> {
             EventoSync.enviar(c.getSource().getPlayerOrException(), "calendario");
             return 1;

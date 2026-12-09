@@ -526,6 +526,21 @@ public final class ServerLogic {
 
     /** Da un premio: niveles de experiencia ({"xp": n}) u objetos. */
     public static void darPremio(ServerPlayer player, JsonObject r) {
+        if (r.has("vida")) {   // recuperar vidas doradas (hasta el máximo inicial)
+            int n = Math.max(1, num(r, "vida", 1));
+            int antes = Lives.get(player), max = Math.max(antes, Lives.initial());
+            int ahora = Math.min(max, antes + n);
+            if (ahora > antes) {
+                Lives.set(player, ahora);
+                player.sendSystemMessage(net.minecraft.network.chat.Component.literal("§6§l❤ ¡Recuperaste " + (ahora - antes)
+                        + " vida dorada! §r§7Ahora tienes §6" + ahora + "§7."));
+                player.playNotifySound(net.minecraft.sounds.SoundEvents.TOTEM_USE, net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.3F);
+            } else {
+                player.sendSystemMessage(net.minecraft.network.chat.Component.literal("§7Ya tienes todas tus vidas doradas (" + antes + "): §enivel extra de XP de consuelo."));
+                player.giveExperienceLevels(3);
+            }
+            return;
+        }
         if (r.has("xp")) {
             int n = Math.max(1, num(r, "xp", 1));
             player.giveExperienceLevels(n);
@@ -537,6 +552,10 @@ public final class ServerLogic {
 
     /** Texto de un premio para el chat. */
     public static String textoPremio(JsonObject r) {
+        if (r.has("vida")) {
+            int n = Math.max(1, num(r, "vida", 1));
+            return "+" + n + (n == 1 ? " vida dorada" : " vidas doradas");
+        }
         if (r.has("xp")) {
             int n = Math.max(1, num(r, "xp", 1));
             return n + (n == 1 ? " nivel de XP" : " niveles de XP");

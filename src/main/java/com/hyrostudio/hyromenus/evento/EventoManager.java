@@ -625,6 +625,11 @@ public final class EventoManager {
 
     /** Revivir: vuelve a jugar (desbaneado, en survival) con 1 sola vida dorada. */
     public static void revivir(MinecraftServer server, UUID id, String nombre) {
+        revivir(server, id, nombre, null);
+    }
+
+    /** {@code por}: jugador que regaló su vida (null = el staff). */
+    public static void revivir(MinecraftServer server, UUID id, String nombre, String por) {
         EventoState s = EventoState.get(server);
         s.corazones.put(id, 0);
         server.getPlayerList().getBans().remove(new com.mojang.authlib.GameProfile(id, nombre));
@@ -635,13 +640,15 @@ public final class EventoManager {
         if (p != null) {
             com.hyrostudio.hyromenus.Lives.set(p, 1);
             if (p.isSpectator()) p.setGameMode(GameType.SURVIVAL);
-            p.sendSystemMessage(Component.literal("§6✦ El staff te ha revivido. §7Vuelves con §61 vida dorada§7: ¡no la pierdas!"));
+            p.sendSystemMessage(Component.literal("§6✦ " + (por == null ? "El staff te ha revivido" : por + " te dio una de sus vidas doradas")
+                    + ". §7Vuelves con §61 vida dorada§7: ¡no la pierdas!"));
             s.eliminados.remove(id);
         } else {
             s.eliminados.add(id);   // al entrar: survival y 1 vida
         }
         s.setDirty();
-        server.getPlayerList().broadcastSystemMessage(Component.literal("§6✦ " + nombre + " ha sido revivido §7(vuelve con 1 vida dorada)"), false);
+        server.getPlayerList().broadcastSystemMessage(Component.literal("§6✦ " + nombre + " ha sido revivido"
+                + (por == null ? "" : " por " + por + " §7(le regaló 1 vida dorada)") + " §7— vuelve con 1 vida dorada"), false);
     }
 
 
