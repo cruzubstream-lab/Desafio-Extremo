@@ -1,115 +1,153 @@
-[32m[01:05:42.536] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.172, --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
-[m[32m[01:05:42.538] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS 
-[m[32m[01:05:42.538] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure 
-[m[32m[01:05:42.614] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
-[m[32m[01:05:42.654] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/sponge-mixin-0.15.2+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
-[m[32m[01:05:42.901] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.172:server] 
-[m[32m[01:05:42.919] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.172-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-universal.jar]], reader: mod manifest] 
-[m[32m[01:05:42.925] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "desafionaves-neoforge-1.21.1-1.0.0.jar" [locator: {mods folder locator at /home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/mods}, reader: mod manifest] 
-[m[32m[01:05:43.007] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection 
-[m[32m[01:05:43.007] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.4.1.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
-[m[32m[01:05:43.007] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.172.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
-[m[32m[01:05:43.008] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+[32m[16:59:19.199] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.172, --fml.fmlVersion, 4.0.39, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
+[m[32m[16:59:19.201] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS 
+[m[32m[16:59:19.201] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.4+main.d2e20e43 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure 
+[m[32m[16:59:19.279] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
+[m[32m[16:59:19.318] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/sponge-mixin-0.15.2+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
+[m[32m[16:59:19.638] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.172:server] 
+[m[32m[16:59:19.660] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.172-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.172/neoforge-21.1.172-universal.jar]], reader: mod manifest] 
+[m[32m[16:59:19.668] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "desafionaves-neoforge-1.21.1-1.0.0.jar" [locator: {mods folder locator at /home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/mods}, reader: mod manifest] 
+[m[32m[16:59:19.746] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection 
+[m[32m[16:59:19.746] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.4.1.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:59:19.746] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.172.jar" [parent: neoforge-21.1.172-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[16:59:19.747] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
 		Desafío Extremo: Naves y Venus 1.0.0 (desafionaves)
 		Minecraft 1.21.1 (minecraft)
 		NeoForge 21.1.172 (neoforge) 
-[m[32m[01:05:43.426] [main/INFO] [mixin/]: Compatibility level set to JAVA_21 
-[m[32m[01:05:43.432] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
+[m[32m[16:59:20.204] [main/INFO] [mixin/]: Compatibility level set to JAVA_21 
+[m[32m[16:59:20.219] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
 [mWARN StatusConsoleListener Advanced terminal features are not available in this environment
-[01:05:44] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
-[01:05:48] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
-[01:05:48] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[01:05:48] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/assets/.mcassetsroot' uses unexpected schema
-[01:05:48] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/data/.mcassetsroot' uses unexpected schema
-[01:05:49] [main/INFO] [minecraft/Main]: No existing world data, creating new world
-[01:05:49] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
-[01:05:49] [main/INFO] [minecraft/RecipeManager]: Loaded 1306 recipes
-[01:05:49] [main/INFO] [minecraft/AdvancementTree]: Loaded 1399 advancements
-[01:05:50] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
-[01:05:50] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
-[01:05:50] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
-[01:05:50] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
-[01:05:50] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
-[01:05:50] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
-[01:05:50] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[01:05:50] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
-[01:05:50] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[01:05:50] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
-[01:05:50] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
-[01:05:51] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
-[01:05:51] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
-[01:05:51] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 179 ms
-[01:05:51] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.626s)! For help, type "help"
-[01:05:51] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
-[01:06:39] [Server thread/INFO] [minecraft/PlayerList]: HyroTester[/[::1]:37248] logged in with entity id 1 at (10.5, -60.0, 1.5)
-[01:06:39] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester joined the game
-[01:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set own game mode to Creative Mode]
-[01:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the time to 6000]
-[01:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gamerule doDaylightCycle is now set to: false]
-[01:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the weather to clear]
-[01:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 0.500000, -60.000000, 0.500000]
-[01:06:46] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Successfully filled 169 block(s)]
-[01:06:46] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Nave grande]
-[01:06:46] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Nave mediana]
-[01:06:46] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Nave pequeña]
-[01:06:46] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 0.500000, -57.000000, -1.500000]
-[01:06:50] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 14.500000, -55.000000, 4.500000]
-[01:06:53] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 0.500000, -60.000000, 5.500000]
-[01:06:53] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! -14.0,0.0,1.0
-[01:07:56] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 8.500000, 103.550000, 11.750000]
-[01:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Lluvia ácida activada en Venus (3 min).]
-[01:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Escorpión de azufre]
-[01:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Medusa ácida]
-[01:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Basalt Golem]
-[01:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Ash Bird]
-[01:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Sulfur Worm]
-[01:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 1 [Espada de venusita] to HyroTester]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Lluvia ácida desactivada.]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Escorpión de azufre]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Medusa ácida]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Basalt Golem]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Ash Bird]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Sulfur Worm]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:ruina_venus" at 26, 96, 19]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:nave_estrellada" at -10, 96, 21]
-[01:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:arbol_venus" at 14, 96, 7]
-[01:08:06] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 14.500000, 104.000000, 5.000000]
-[01:08:06] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 6.0,8.0,-10.0
-[01:08:10] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to -7.500000, 102.000000, 5.000000]
-[01:08:10] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! -22.0,0.0,0.0
-[01:08:13] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 8.500000, 91.500000, 8.500000]
-[01:09:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: HyroTester stopped riding Nave grande]
-[01:09:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the time to 6000]
-[01:09:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the weather to clear]
-[01:09:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:casa_leyenda" at 40, -60, 40]
-[01:09:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:santuario" at 80, -60, 40]
-[01:09:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:pagoda" at 40, -60, 90]
-[01:09:12] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:templo_oni" at 80, -60, 90]
-[01:09:13] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 59.500000, -49.000000, 62.500000]
-[01:09:13] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 59.0,6.400000095367432,50.0
-[01:09:18] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 99.500000, -54.000000, 62.500000]
-[01:09:18] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 40.0,6.0,0.0
-[01:09:23] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 59.500000, -54.000000, 112.500000]
-[01:09:27] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 99.500000, -54.000000, 112.500000]
-[01:09:27] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 40.0,6.0,0.0
-[01:09:33] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HyroTester lost connection: Disconnected
-[01:09:33] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester left the game
-[01:09:51] [Server thread/INFO] [minecraft/MinecraftServer]: There are 0 of a max of 20 players online: 
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/desafionaves:espacio
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/desafionaves:venus
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (espacio): All chunks are saved
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (venus): All chunks are saved
-[01:09:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:59:21] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[16:59:26] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.172, for MC 1.21.1
+[16:59:26] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[16:59:26] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/assets/.mcassetsroot' uses unexpected schema
+[16:59:26] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Desafio-Extremo/Desafio-Extremo/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/data/.mcassetsroot' uses unexpected schema
+[16:59:27] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[16:59:27] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[16:59:27] [main/INFO] [minecraft/RecipeManager]: Loaded 1306 recipes
+[16:59:27] [main/INFO] [minecraft/AdvancementTree]: Loaded 1399 advancements
+[16:59:28] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[16:59:28] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[16:59:28] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[16:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[16:59:28] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[16:59:28] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[16:59:28] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[16:59:28] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[16:59:28] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[16:59:28] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[16:59:28] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[16:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[16:59:28] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[16:59:29] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 194 ms
+[16:59:29] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.623s)! For help, type "help"
+[16:59:29] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[17:01:08] [Server thread/INFO] [minecraft/PlayerList]: HyroTester[/[::1]:40410] logged in with entity id 1 at (-0.5, -60.0, -8.5)
+[17:01:08] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester joined the game
+[17:01:14] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set own game mode to Creative Mode]
+[17:01:14] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the time to 6000]
+[17:01:14] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gamerule doDaylightCycle is now set to: false]
+[17:01:14] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the weather to clear]
+[17:01:14] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 0.500000, -60.000000, 0.500000]
+[17:01:16] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Successfully filled 169 block(s)]
+[17:01:16] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Nave grande]
+[17:01:16] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Nave mediana]
+[17:01:16] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Nave pequeña]
+[17:01:16] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 0.500000, -57.000000, -1.500000]
+[17:01:19] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 14.500000, -55.000000, 4.500000]
+[17:01:22] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 0.500000, -60.000000, 5.500000]
+[17:02:15] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 0.0,-10.806526110009003,0.0
+[17:02:25] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 8.500000, 177.550000, 11.750000]
+[17:02:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Lluvia ácida activada en Venus (3 min).]
+[17:02:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Escorpión de azufre]
+[17:02:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Medusa ácida]
+[17:02:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Basalt Golem]
+[17:02:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Ash Bird]
+[17:02:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Sulfur Worm]
+[17:02:28] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 1 [Espada de venusita] to HyroTester]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Lluvia ácida desactivada.]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Escorpión de azufre]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Medusa ácida]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Basalt Golem]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Ash Bird]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Killed Sulfur Worm]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:ruina_venus" at 26, 169, 15]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:nave_estrellada" at -10, 169, 17]
+[17:02:33] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:arbol_venus" at 14, 169, 3]
+[17:02:35] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 14.500000, 177.600000, 1.750000]
+[17:02:35] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 6.0,8.0,-10.0
+[17:02:38] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to -7.500000, 176.000000, 1.750000]
+[17:02:42] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 8.500000, 165.500000, 8.500000]
+[17:02:42] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 16.0,0.5,6.75
+[17:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: HyroTester stopped riding Nave grande]
+[17:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the time to 6000]
+[17:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the weather to clear]
+[17:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:casa_leyenda" at 40, -60, 40]
+[17:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:santuario" at 80, -60, 40]
+[17:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:pagoda" at 40, -60, 90]
+[17:03:41] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Placed "desafionaves:templo_oni" at 80, -60, 90]
+[17:03:42] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 59.500000, -49.000000, 62.500000]
+[17:03:46] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 99.500000, -54.000000, 62.500000]
+[17:03:51] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 59.500000, -54.000000, 112.500000]
+[17:03:55] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to 99.500000, -54.000000, 112.500000]
+[17:03:55] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 40.0,6.0,0.0
+[17:03:55] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 40.0,6.0,0.0
+[17:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Los dragones salvajes ya no aparecen solos.]
+[17:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: HyroTester ya no tiene dragón (puede adoptar otro).]
+[17:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to -39.500000, -60.000000, -39.500000]
+[17:04:00] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Set the time to 6000]
+[17:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:01] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Replaced a slot on HyroTester with [Golden Apple]]
+[17:04:03] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester has made the advancement [Best Friends Forever]
+[17:04:09] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Removed 3 item(s) from player HyroTester]
+[17:04:09] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Gave 16 [Apple] to HyroTester]
+[17:04:16] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Dragón de HyroTester → nivel 3]
+[17:04:18] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: HyroTester started riding Dragón Ígneo Nv 3]
+[17:04:24] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: HyroTester stopped riding Dragón Ígneo Nv 3]
+[17:04:24] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Dragón de HyroTester → nivel 13]
+[17:04:24] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported Dragón Ígneo Nv 13 to -39.500000, -60.000000, -36.500000]
+[17:04:24] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to -39.500000, -57.000000, -44.500000]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Summoned new Dragón]
+[17:04:26] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to -48.500000, -52.000000, -106.500000]
+[17:04:29] [Server thread/INFO] [minecraft/MinecraftServer]: [HyroTester: Teleported HyroTester to -19.500000, -55.000000, -79.500000]
+[17:04:29] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: HyroTester moved too quickly! 29.0,5.0,27.0
+[17:04:33] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: HyroTester lost connection: Disconnected
+[17:04:33] [Server thread/INFO] [minecraft/MinecraftServer]: HyroTester left the game
+[17:04:38] [Server thread/INFO] [minecraft/MinecraftServer]: There are 0 of a max of 20 players online: 
+[17:04:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[17:04:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:04:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:04:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/desafionaves:venus
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/desafionaves:espacio
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (venus): All chunks are saved
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (espacio): All chunks are saved
+[17:04:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
