@@ -16,9 +16,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Menú RPG del dragón (Shift + clic derecho, solo el dueño). Se actualiza en vivo con los datos del dragón. */
 public class DragonScreen extends Screen {
-    private static final int W = 380, H = 236;
+    private static final int W = 460, H = 236;
     private static final int FONDO = 0xF0140A0C, BORDE = 0xFF8B1A1A, ORO = 0xFFF2C21A, TEXTO = 0xFFE8DCC8, GRIS = 0xFF9A8A80;
-    private static final String[] PESTANAS = {"General", "Habilidades", "Sig. nivel", "Alimentación", "Comportamiento"};
+    private static final String[] PESTANAS = {"General", "Habilidades", "Próx. nivel", "Comida", "Acciones"};
     public static int pestana = 0;
 
     private final DragonEntity d;
@@ -47,7 +47,7 @@ public class DragonScreen extends Screen {
         int bx = x0 + 128;
         for (int i = 0; i < PESTANAS.length; i++) {
             final int idx = i;
-            int w = i == 4 ? 60 : i == 3 ? 52 : 46;
+            int w = font.width(PESTANAS[i]) + 12;
             addRenderableWidget(Button.builder(Component.literal((pestana == i ? "§6" : "§7") + PESTANAS[i]), b -> {
                 pestana = idx;
                 rebuildWidgets();

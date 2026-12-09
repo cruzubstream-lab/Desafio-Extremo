@@ -300,14 +300,14 @@ public final class AutoTestNaves {
             int[] niveles = {1, 7, 13};
             for (int a = 0; a < tipos.length; a++)
                 for (int b = 0; b < niveles.length; b++)
-                    cmd("summon desafionaves:dragon " + (-70 + a * 7) + " -60 " + (-90 + b * 9) + " {Tipo:\"" + tipos[a] + "\",Nivel:" + niveles[b] + ",NoAI:1b,Rotation:[180f,0f]}");
-            cmd("tp @s -49 -52 -107 0 18");
+                    cmd("summon desafionaves:dragon " + (-58 + a * 3) + " -60 " + (-96 + b * 5) + " {Tipo:\"" + tipos[a] + "\",Nivel:" + niveles[b] + ",NoAI:1b,Rotation:[180f,0f]}");
+            cmd("tp @s -49 -55 -106 0 22");
         });
         paso(l, "galeria", () -> true, 60, () -> {
             int n = mc().level.getEntitiesOfClass(DragonEntity.class, mc().player.getBoundingBox().inflate(60)).size();
             check(n >= 21, "Los 7 tipos en niveles 1, 7 y 13 aparecen (" + n + ")");
             foto("d09_galeria_7_tipos");
-            cmd("tp @s -20 -55 -80 90 15");
+            cmd("tp @s -36 -57 -86 90 15");
         });
         paso(l, "galeria lado", () -> true, 40, () -> foto("d10_galeria_de_lado"));
         paso(l, "fin", () -> true, 10, () -> {
