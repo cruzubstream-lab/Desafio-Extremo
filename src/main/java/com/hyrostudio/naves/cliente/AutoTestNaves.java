@@ -205,7 +205,7 @@ public final class AutoTestNaves {
                 check(mobs >= 1, "Estructura " + e[0] + ": tiene mobs (" + mobs + ")");
                 foto("16_" + e[0]);
             });
-            paso(l, "dentro " + e[0], () -> true, 10, () -> cmd("tp @s " + x + " " + ((int) mc().player.getY() - 4) + " " + z));
+            paso(l, "dentro " + e[0], () -> true, 10, () -> cmd("tp @s " + (x + 1) + " -59 " + (z + 1)));
             paso(l, "guias " + e[0], () -> true, 40, () -> {
                 long guias = mc().level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, mc().player.getBoundingBox().inflate(24, 30, 24),
                         v -> v.hasCustomName() && v.getCustomName().getString().contains("Guía")).size();
