@@ -595,6 +595,146 @@
       "dia": 7
     },
     {
+      "id": "dia1_corazon_dorado",
+      "name": "❤ Corazón dorado",
+      "description": "Mata 15 creepers y recupera 1 vida dorada",
+      "type": "kill",
+      "target": "minecraft:creeper",
+      "amount": 15,
+      "icon": "minecraft:creeper_spawn_egg",
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 1
+    },
+    {
+      "id": "dia2_corazon_dorado",
+      "name": "❤ Corazón dorado",
+      "description": "Mina 16 menas de oro y recupera 1 vida dorada",
+      "type": "mine",
+      "target": "minecraft:gold_ore",
+      "amount": 16,
+      "icon": "minecraft:raw_gold",
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 2
+    },
+    {
+      "id": "dia3_corazon_dorado",
+      "name": "❤ Corazón dorado",
+      "description": "Entrega 4 manzanas de oro y recupera 1 vida dorada",
+      "type": "collect",
+      "target": "minecraft:golden_apple",
+      "amount": 4,
+      "icon": "minecraft:golden_apple",
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 3
+    },
+    {
+      "id": "dia4_corazon_dorado",
+      "name": "❤ Corazón dorado",
+      "description": "Mata 10 endermans y recupera 1 vida dorada",
+      "type": "kill",
+      "target": "minecraft:enderman",
+      "amount": 10,
+      "icon": "minecraft:ender_pearl",
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 4
+    },
+    {
+      "id": "dia5_corazon_dorado",
+      "name": "❤ Corazón dorado",
+      "description": "Mata 8 blazes y recupera 1 vida dorada",
+      "type": "kill",
+      "target": "minecraft:blaze",
+      "amount": 8,
+      "icon": "minecraft:blaze_rod",
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 5
+    },
+    {
+      "id": "dia6_corazon_dorado",
+      "name": "❤ Corazón dorado",
+      "description": "Entrega 12 diamantes y recupera 1 vida dorada",
+      "type": "collect",
+      "target": "minecraft:diamond",
+      "amount": 12,
+      "icon": "minecraft:diamond",
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 6
+    },
+    {
+      "id": "dia7_corazon_dorado",
+      "name": "❤ Corazón dorado",
+      "description": "Mata 6 esqueletos wither y recupera 1 vida dorada",
+      "type": "kill",
+      "target": "minecraft:wither_skeleton",
+      "amount": 6,
+      "icon": "minecraft:wither_skeleton_skull",
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 2
+        }
+      ],
+      "commands": [],
+      "repeatable": false,
+      "dia": 7
+    },
+    {
       "id": "dia1_pescador",
       "name": "Pescador",
       "description": "Pesca y entrega 10 bacalaos",
@@ -973,11 +1113,12 @@
   "misiones_por_dia_v1": true,
   "misiones_por_dia_v2": true,
   "premios_xp_v1": true,
+  "misiones_corazon_v1": true,
   "misiones_extra_v1": true,
   "example_recipes_removed": true,
   "all_recipes_removed": true,
   "pvp_on": true,
-  "pvp_left": 559,
+  "pvp_left": 619,
   "lives_enabled": true,
   "missions_enabled": true,
   "pvp_auto": false,

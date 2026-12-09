@@ -502,6 +502,26 @@
       ]
     },
     {
+      "id": "g3_corazon_dorado",
+      "name": "❤ ¡Recupera 1 corazón dorado!",
+      "texto": "Entrega 8 bloques de oro al Guía de misiones",
+      "type": "collect",
+      "target": "minecraft:gold_block",
+      "amount": 8,
+      "icon": "minecraft:totem_of_undying",
+      "dia": 3,
+      "minutos": 35,
+      "corazon": false,
+      "rewards": [
+        {
+          "vida": 1
+        },
+        {
+          "xp": 3
+        }
+      ]
+    },
+    {
       "id": "g3_diamantes_del_oni",
       "name": "Diamantes del Oni",
       "type": "mine",
@@ -1303,5 +1323,6 @@
     }
   ],
   "globales_v8": true,
-  "premios_xp_v1": true
+  "premios_xp_v1": true,
+  "globales_v9": true
 }

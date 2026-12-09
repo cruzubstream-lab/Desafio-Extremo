@@ -2,7 +2,7 @@ RESULTADO: 3 FALLO(S)
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
-OK     7 generales + 49 de los días (hay 56)
+OK     7 generales + 56 de los días (hay 63)
 OK     Captura 02_misiones
 OK     140 cambios configurados: 70 malos + 70 buenos (OP ve 140)
 OK     0 cambios activos al empezar
@@ -17,10 +17,10 @@ OK     Granjero: progreso 32/32 (32)
 OK     Recompensa recibida: 3 niveles de XP
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
-OK     La lista de misiones se puede desplazar (máx 5406.0)
-OK     La rueda baja con animación (a mitad de camino: 3593)
+OK     La lista de misiones se puede desplazar (máx 6360.0)
+OK     La rueda baja con animación (a mitad de camino: 4346)
 OK     Captura 07a_desplazando
-OK     Llegó abajo del todo (5406)
+OK     Llegó abajo del todo (6360)
 OK     Captura 07b_abajo
 OK     Zombi de prueba apareció
 OK     Matar: progreso del cazador de zombies (1/10)
@@ -66,7 +66,7 @@ OK     Captura e03_hud_global_y_pvp
 OK     Captura e04_calendario_dia_1
 OK     Panel de staff abierto
 OK     Captura e05_panel_staff
-OK     Misiones globales: 71
+OK     Misiones globales: 72
 OK     Captura e06_globales
 OK     Menú de bloqueos
 OK     Captura e07_bloqueos
@@ -76,7 +76,7 @@ OK     Captura e09_pvp_off
 OK     Captura n01_gorros_navidad
 OK     El zombi se transformó en Zombi Abisal
 OK     Captura n02_zombi_abisal
-OK     Ahogo: se queda sin aire fuera del agua (aire -9)
+OK     Ahogo: se queda sin aire fuera del agua (aire 182)
 OK     Captura n03_ahogo
 OK     Mensaje de desconexión con calavera
 OK     Mensaje de conexión con corazón hardcore
