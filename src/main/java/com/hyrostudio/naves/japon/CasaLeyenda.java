@@ -93,7 +93,7 @@ public class CasaLeyenda extends Feature<NoneFeatureConfiguration> {
         b.set(6, 1, -6, Blocks.BOOKSHELF);
         b.set(5, 2, -6, Blocks.BOOKSHELF);
         b.set(6, 2, -6, Blocks.LECTERN);
-        b.set(3, 1, 6, Blocks.POTTED_AZALEA_BUSH);
+        b.set(3, 1, 6, Blocks.POTTED_AZALEA);
         // jardin delantero: toros, sendero, estanque y cerezos
         b.toro(-6, 11);
         b.toro(6, 11);
