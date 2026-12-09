@@ -31,14 +31,12 @@ public final class ModEfectos {
         public boolean applyEffectTick(LivingEntity e, int amplifier) {
             if (e.level().isClientSide) return true;
             if (e instanceof ServerPlayer p && (p.isCreative() || p.isSpectator())) return true;
-            // fuera del agua el aire sube +4 por tick: aqui se vence esa subida
-            int aire = e.getAirSupply();
-            aire -= aire > 0 ? 10 : 5;
-            if (aire <= -20) {
-                aire = 0;
-                e.hurt(e.damageSources().drown(), 2F + amplifier);
-            }
+            // Fuera del agua el aire sube +4 por tick: aqui baja 6 (neto -2/tick = las burbujas duran ~7 s).
+            // Sin burbujas: medio corazon por segundo (no te mata de golpe).
+            if (e.isEyeInFluid(net.minecraft.tags.FluidTags.WATER)) return true;   // en el agua manda el vanilla
+            int aire = Math.max(0, e.getAirSupply() - 6);
             e.setAirSupply(aire);
+            if (aire <= 0 && e.tickCount % 20 == 0) e.hurt(e.damageSources().drown(), 1F + amplifier);
             return true;
         }
     }

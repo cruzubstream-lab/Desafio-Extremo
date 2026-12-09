@@ -66,9 +66,9 @@ public final class Mutaciones {
     }
 
     static {
-        def("zombie", "Zombi Abisal", 0x18C8B4, "te ahoga 10 s", (v, m) -> v.addEffect(fx(ModEfectos.AHOGO, 200, 0)));
+        def("zombie", "Zombi Abisal", 0x18C8B4, "te ahoga 10 s", (v, m) -> { if (!v.hasEffect(ModEfectos.AHOGO)) v.addEffect(fx(ModEfectos.AHOGO, 200, 0)); });
         def("husk", "Momia de Ceniza", 0xFF7A1A, "te quema y te da hambre", (v, m) -> { v.igniteForSeconds(5); v.addEffect(fx(MobEffects.HUNGER, 200, 1)); });
-        def("drowned", "Ahogado Kappa", 0x2050FF, "te ahoga 10 s y te frena", (v, m) -> { v.addEffect(fx(ModEfectos.AHOGO, 200, 0)); v.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, 100, 1)); });
+        def("drowned", "Ahogado Kappa", 0x2050FF, "te ahoga 10 s y te frena", (v, m) -> { if (!v.hasEffect(ModEfectos.AHOGO)) v.addEffect(fx(ModEfectos.AHOGO, 200, 0)); v.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, 60, 0)); });
         def("zombie_villager", "Aldeano Maldito", 0x7CFF4D, "te marea y te debilita", (v, m) -> { v.addEffect(fx(MobEffects.CONFUSION, 200, 0)); v.addEffect(fx(MobEffects.WEAKNESS, 200, 0)); });
         def("skeleton", "Esqueleto Glacial", 0x9EE7FF, "te congela", (v, m) -> { congelar(v, 140); v.addEffect(fx(MobEffects.MOVEMENT_SLOWDOWN, 120, 2)); });
         def("stray", "Espectro de Hielo", 0xD8F6FF, "te congela y te ciega", (v, m) -> { congelar(v, 160); v.addEffect(fx(MobEffects.BLINDNESS, 50, 0)); });
