@@ -112,7 +112,7 @@ public final class AutoTest {
         });
         at(s, 10, () -> mc.setScreen(new ChangesScreen(new MainMenuScreen())));
         at(s, 60, () -> {
-            check(ClientData.changesTotal == 70, "70 cambios configurados (OP ve " + ClientData.changesTotal + ")");
+            check(ClientData.changesTotal == 140, "140 cambios configurados: 70 malos + 70 buenos (OP ve " + ClientData.changesTotal + ")");
             check(ClientData.changesActive == 0, "0 cambios activos al empezar");
             shot(mc, "03_cambios_sin_activar");
         });
@@ -516,11 +516,13 @@ public final class AutoTest {
             cmd(mc, "vidas poner HyroTester 3");
         });
         // ---- menu de vidas, mision del dragon (dia 3) y cambio bueno
-        at(s, 10, () -> com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "vidas"));
+        at(s, 10, () -> cmd(mc, "gamemode survival"));
+        at(s, 20, () -> com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "vidas"));
         at(s, 30, () -> {
             check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.VidasScreen && ClientEvento.arr("todos").size() > 0, "Menú de vidas con la lista de jugadores");
             shot(mc, "v01_vidas");
             mc.setScreen(null);
+            cmd(mc, "gamemode creative");
             cmd(mc, "evento activar 3");
         });
         at(s, 30, () -> cmd(mc, "evento global siguiente"));

@@ -369,7 +369,7 @@ public final class DifficultyManager {
         Effects fx = effects;
         double minHp = DifficultyConfig.minHearts * 2.0;
         double heartsHp = Math.max(fx.playerHearts * 2.0, minHp - 20.0);
-        setModifier(p, Attributes.MAX_HEALTH, MOD_HEARTS, Math.min(0, heartsHp), AttributeModifier.Operation.ADD_VALUE);
+        setModifier(p, Attributes.MAX_HEALTH, MOD_HEARTS, Math.min(10.0, heartsHp), AttributeModifier.Operation.ADD_VALUE);
         setModifier(p, Attributes.ARMOR, MOD_ARMOR, Math.max(-0.9, Math.min(1.0, fx.armor)), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
     }
