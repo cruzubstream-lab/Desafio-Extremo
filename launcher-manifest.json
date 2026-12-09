@@ -2,8 +2,8 @@
   "schema": 1,
   "updated": "2026-12-09",
   "launcher": {
-    "version": "1.3.5",
-    "notes": "Nuevo en Windows: modo sin conexión (jugar con solo un usuario).",
+    "version": "1.3.6",
+    "notes": "Día 3: dragones, vidas, villas japonesas y mods nuevos ya incluidos. Sigue el modo sin conexión.",
     "win": {
       "parts": [
         {
@@ -12,13 +12,13 @@
         },
         {
           "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/app/DesafioExtremo-Windows-x64.zip.part01",
-          "size": 29970035
+          "size": 29967636
         }
       ],
-      "sha256": "2e2692c851cf71b8efdc2f81570114eb48f54ba38a645a6f27eebd2e164bd58b",
-      "size": 124341875
+      "sha256": "6b3f2849634b2c5e6aba65130b81c6ac66b3da6a8cefb51cdaee1523eddd0f15",
+      "size": 124339476
     },
-    "minVersion": "1.3.5"
+    "minVersion": "1.3.6"
   },
   "mods": {
     "exact": [
