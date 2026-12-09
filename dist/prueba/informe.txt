@@ -1,10 +1,10 @@
-RESULTADO: TODO BIEN
+RESULTADO: 2 FALLO(S)
 OK     El servidor mandó los datos del menú
 OK     El jugador de prueba es OP
 OK     Captura 01_menu_principal
-OK     7 misiones generales + 28 de los días (hay 35)
+OK     7 generales + 49 de los días (hay 56)
 OK     Captura 02_misiones
-OK     70 cambios configurados (OP ve 70)
+FALLO  70 cambios configurados (OP ve 140)
 OK     0 cambios activos al empezar
 OK     Captura 03_cambios_sin_activar
 OK     Captura 04_aviso_en_pantalla
@@ -17,10 +17,10 @@ OK     Granjero: progreso 32/32 (32)
 OK     Recompensa recibida: 3 niveles de XP
 OK     El trigo se entregó (queda 0)
 OK     Todas las recetas se borraron (quedan 0)
-OK     La lista de misiones se puede desplazar (máx 3180.0)
-OK     La rueda baja con animación (a mitad de camino: 2883)
+OK     La lista de misiones se puede desplazar (máx 5406.0)
+OK     La rueda baja con animación (a mitad de camino: 4073)
 OK     Captura 07a_desplazando
-OK     Llegó abajo del todo (3180)
+OK     Llegó abajo del todo (5406)
 OK     Captura 07b_abajo
 OK     Zombi de prueba apareció
 OK     Matar: progreso del cazador de zombies (1/10)
@@ -66,7 +66,7 @@ OK     Captura e03_hud_global_y_pvp
 OK     Captura e04_calendario_dia_1
 OK     Panel de staff abierto
 OK     Captura e05_panel_staff
-OK     Misiones globales: 70
+OK     Misiones globales: 71
 OK     Captura e06_globales
 OK     Menú de bloqueos
 OK     Captura e07_bloqueos
@@ -107,6 +107,13 @@ OK     Invsee abre el inventario del jugador
 OK     Captura s11_invsee
 OK     Las misiones dan niveles de XP de premio
 OK     Revivir deja al jugador con 1 vida dorada (tiene 1)
+FALLO  Menú de vidas con la lista de jugadores
+OK     Captura v01_vidas
+OK     La primera global del día 3 es la del dragón
+OK     La del dragón dura 60 minutos (3598 s)
+OK     Captura v02_mision_dragon
+OK     Con el dragón a nivel 3 la misión se completa sola
+OK     Captura v03_cambio_bueno
 OK     Con el servidor cerrado el OP sigue dentro
 OK     Servidor marcado como CERRADO
 OK     Captura s12_servidor_cerrado

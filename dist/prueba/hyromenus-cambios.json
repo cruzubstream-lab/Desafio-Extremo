@@ -1,8 +1,8 @@
 {
   "_ayuda": "Los cambios se activan en orden (o aleatorio) cada min_minutos..max_minutos, como maximo max_por_dia por dia real (zona_horaria). Los efectos se SUMAN. Claves de efectos: mob_health, mob_damage, mob_speed, mob_follow (multiplicadores, 0.25 = +25%), player_damage, fall_damage, fire_damage, knockback, armor (negativo = menos armadura), xp (negativo = menos XP), player_hearts (corazones, negativo), tool_wear (desgaste extra), ore_loss, drop_loss, food_poison, extra_spawn (probabilidad 0-1), lightning, curse (probabilidad por minuto), hunger_drain (agotamiento por segundo), water_damage (daño cada 2 s), no_regen, no_sleep, sun_burn, mobs_fireproof, eternal_night, spider_poison, zombie_hunger, skeleton_wither, mob_fire (true/false), player_effects y mob_effects ({\"minecraft:weakness\": 0} = efecto y nivel-1).",
-  "version": 5,
+  "version": 6,
   "min_minutos": 20,
-  "max_minutos": 50,
+  "max_minutos": 35,
   "max_por_dia": 10,
   "zona_horaria": "America/New_York",
   "orden_aleatorio": false,
@@ -671,6 +671,872 @@
       "effects": {
         "eternal_night": true
       }
+    },
+    {
+      "n": 71,
+      "name": "✦ Bendición de Amaterasu",
+      "description": "Prisa I para todos.",
+      "icon": "minecraft:golden_pickaxe",
+      "effects": {
+        "player_effects": {
+          "minecraft:haste": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 72,
+      "name": "✦ Pies de Hermes",
+      "description": "Velocidad I para todos.",
+      "icon": "minecraft:feather",
+      "effects": {
+        "player_effects": {
+          "minecraft:speed": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 73,
+      "name": "✦ Ojos de búho",
+      "description": "Visión nocturna para todos.",
+      "icon": "minecraft:spider_eye",
+      "effects": {
+        "player_effects": {
+          "minecraft:night_vision": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 74,
+      "name": "✦ Suerte del gato dorado",
+      "description": "Suerte I: mejor botín al pescar y en cofres.",
+      "icon": "minecraft:rabbit_foot",
+      "effects": {
+        "player_effects": {
+          "minecraft:luck": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 75,
+      "name": "✦ Saltos de grulla",
+      "description": "Salto mejorado I para todos.",
+      "icon": "minecraft:slime_ball",
+      "effects": {
+        "player_effects": {
+          "minecraft:jump_boost": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 76,
+      "name": "✦ Piel de dragón",
+      "description": "Resistencia al fuego para todos.",
+      "icon": "minecraft:magma_cream",
+      "effects": {
+        "player_effects": {
+          "minecraft:fire_resistance": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 77,
+      "name": "✦ Pulmones de kappa",
+      "description": "Respiración acuática para todos.",
+      "icon": "minecraft:pufferfish",
+      "effects": {
+        "player_effects": {
+          "minecraft:water_breathing": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 78,
+      "name": "✦ Gracia del delfín",
+      "description": "Nadas mucho más rápido.",
+      "icon": "minecraft:heart_of_the_sea",
+      "effects": {
+        "player_effects": {
+          "minecraft:dolphins_grace": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 79,
+      "name": "✦ Escudo del monje",
+      "description": "-15% de daño recibido.",
+      "icon": "minecraft:shield",
+      "effects": {
+        "player_damage": -0.15
+      },
+      "bueno": true
+    },
+    {
+      "n": 80,
+      "name": "✦ Caída de pluma",
+      "description": "-50% de daño por caída.",
+      "icon": "minecraft:feather",
+      "effects": {
+        "fall_damage": -0.5
+      },
+      "bueno": true
+    },
+    {
+      "n": 81,
+      "name": "✦ Llamas domadas",
+      "description": "-40% de daño por fuego.",
+      "icon": "minecraft:blaze_powder",
+      "effects": {
+        "fire_damage": -0.4
+      },
+      "bueno": true
+    },
+    {
+      "n": 82,
+      "name": "✦ Monstruos débiles",
+      "description": "Los monstruos tienen -20% de vida.",
+      "icon": "minecraft:rotten_flesh",
+      "effects": {
+        "mob_health": -0.2
+      },
+      "bueno": true
+    },
+    {
+      "n": 83,
+      "name": "✦ Garras romas",
+      "description": "Los monstruos hacen -20% de daño.",
+      "icon": "minecraft:bone",
+      "effects": {
+        "mob_damage": -0.2
+      },
+      "bueno": true
+    },
+    {
+      "n": 84,
+      "name": "✦ Monstruos lentos",
+      "description": "Los monstruos van un 15% más lentos.",
+      "icon": "minecraft:cobweb",
+      "effects": {
+        "mob_speed": -0.15
+      },
+      "bueno": true
+    },
+    {
+      "n": 85,
+      "name": "✦ Armadura bendita",
+      "description": "+20% de armadura para todos.",
+      "icon": "minecraft:iron_chestplate",
+      "effects": {
+        "armor": 0.2
+      },
+      "bueno": true
+    },
+    {
+      "n": 86,
+      "name": "✦ Corazón del samurái",
+      "description": "+1 corazón de vida máxima.",
+      "icon": "minecraft:golden_apple",
+      "effects": {
+        "player_hearts": 1
+      },
+      "bueno": true
+    },
+    {
+      "n": 87,
+      "name": "✦ Fuerza del oni amigo",
+      "description": "Fuerza I para todos.",
+      "icon": "minecraft:iron_sword",
+      "effects": {
+        "player_effects": {
+          "minecraft:strength": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 88,
+      "name": "✦ Piel de piedra",
+      "description": "Resistencia I para todos.",
+      "icon": "minecraft:stone",
+      "effects": {
+        "player_effects": {
+          "minecraft:resistance": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 89,
+      "name": "✦ Héroe de la aldea",
+      "description": "Los aldeanos te hacen descuentos.",
+      "icon": "minecraft:emerald",
+      "effects": {
+        "player_effects": {
+          "minecraft:hero_of_the_village": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 90,
+      "name": "✦ Poder del conducto",
+      "description": "Respiras, ves y minas rápido bajo el agua.",
+      "icon": "minecraft:conduit",
+      "effects": {
+        "player_effects": {
+          "minecraft:conduit_power": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 91,
+      "name": "✦ Viento del este",
+      "description": "Velocidad I y salto mejorado I.",
+      "icon": "minecraft:phantom_membrane",
+      "effects": {
+        "player_effects": {
+          "minecraft:speed": 0,
+          "minecraft:jump_boost": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 92,
+      "name": "✦ Minero imperial",
+      "description": "Prisa I y visión nocturna.",
+      "icon": "minecraft:iron_pickaxe",
+      "effects": {
+        "player_effects": {
+          "minecraft:haste": 0,
+          "minecraft:night_vision": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 93,
+      "name": "✦ Sangre de tortuga",
+      "description": "-10% de daño recibido y +10% de armadura.",
+      "icon": "minecraft:turtle_helmet",
+      "effects": {
+        "player_damage": -0.1,
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 94,
+      "name": "✦ Sol de la mañana",
+      "description": "Los monstruos tienen -10% de vida y hacen -10% de daño.",
+      "icon": "minecraft:sunflower",
+      "effects": {
+        "mob_health": -0.1,
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 95,
+      "name": "✦ Bendición del bambú",
+      "description": "+1 corazón y -25% de daño por caída.",
+      "icon": "minecraft:bamboo",
+      "effects": {
+        "player_hearts": 1,
+        "fall_damage": -0.25
+      },
+      "bueno": true
+    },
+    {
+      "n": 96,
+      "name": "✦ Paz del jardín zen",
+      "description": "Los monstruos van más lentos y pegan menos.",
+      "icon": "minecraft:cherry_sapling",
+      "effects": {
+        "mob_speed": -0.1,
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 97,
+      "name": "✦ Abrazo del fénix",
+      "description": "Resistencia al fuego y -20% de daño por fuego.",
+      "icon": "minecraft:fire_charge",
+      "effects": {
+        "player_effects": {
+          "minecraft:fire_resistance": 0
+        },
+        "fire_damage": -0.2
+      },
+      "bueno": true
+    },
+    {
+      "n": 98,
+      "name": "✦ Guerrero del alba",
+      "description": "Fuerza I y +10% de armadura.",
+      "icon": "minecraft:golden_sword",
+      "effects": {
+        "player_effects": {
+          "minecraft:strength": 0
+        },
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 99,
+      "name": "✦ Escamas de ryū",
+      "description": "+15% de armadura y resistencia al fuego.",
+      "icon": "minecraft:turtle_scute",
+      "effects": {
+        "armor": 0.15,
+        "player_effects": {
+          "minecraft:fire_resistance": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 100,
+      "name": "✦ Hijo del mar",
+      "description": "Respiración acuática y gracia del delfín.",
+      "icon": "minecraft:nautilus_shell",
+      "effects": {
+        "player_effects": {
+          "minecraft:water_breathing": 0,
+          "minecraft:dolphins_grace": 0
+        }
+      },
+      "bueno": true
+    },
+    {
+      "n": 101,
+      "name": "✦ Luz de la luna llena",
+      "description": "Prisa I. -10% de daño recibido.",
+      "icon": "minecraft:golden_pickaxe",
+      "effects": {
+        "player_effects": {
+          "minecraft:haste": 0
+        },
+        "player_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 102,
+      "name": "✦ Té del maestro",
+      "description": "Velocidad I. +10% de armadura.",
+      "icon": "minecraft:sugar",
+      "effects": {
+        "player_effects": {
+          "minecraft:speed": 0
+        },
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 103,
+      "name": "✦ Incienso sagrado",
+      "description": "Visión nocturna. +1 corazón de vida máxima.",
+      "icon": "minecraft:golden_carrot",
+      "effects": {
+        "player_effects": {
+          "minecraft:night_vision": 0
+        },
+        "player_hearts": 1
+      },
+      "bueno": true
+    },
+    {
+      "n": 104,
+      "name": "✦ Amuleto omamori",
+      "description": "Suerte I. Monstruos pegan -10%.",
+      "icon": "minecraft:rabbit_foot",
+      "effects": {
+        "player_effects": {
+          "minecraft:luck": 0
+        },
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 105,
+      "name": "✦ Campanas del templo",
+      "description": "Salto mejorado I. Monstruos -10% más lentos.",
+      "icon": "minecraft:slime_ball",
+      "effects": {
+        "player_effects": {
+          "minecraft:jump_boost": 0
+        },
+        "mob_speed": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 106,
+      "name": "✦ Lluvia de pétalos",
+      "description": "Resistencia I. Monstruos con -10% de vida.",
+      "icon": "minecraft:iron_ingot",
+      "effects": {
+        "player_effects": {
+          "minecraft:resistance": 0
+        },
+        "mob_health": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 107,
+      "name": "✦ Espíritu del zorro",
+      "description": "Fuerza I. -30% de daño por caída.",
+      "icon": "minecraft:blaze_rod",
+      "effects": {
+        "player_effects": {
+          "minecraft:strength": 0
+        },
+        "fall_damage": -0.3
+      },
+      "bueno": true
+    },
+    {
+      "n": 108,
+      "name": "✦ Canto de la grulla",
+      "description": "Resistencia al fuego. -10% de daño recibido.",
+      "icon": "minecraft:magma_cream",
+      "effects": {
+        "player_effects": {
+          "minecraft:fire_resistance": 0
+        },
+        "player_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 109,
+      "name": "✦ Sake bendito",
+      "description": "Respiración acuática. +10% de armadura.",
+      "icon": "minecraft:pufferfish",
+      "effects": {
+        "player_effects": {
+          "minecraft:water_breathing": 0
+        },
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 110,
+      "name": "✦ Linterna de papel",
+      "description": "Héroe de la aldea. +1 corazón de vida máxima.",
+      "icon": "minecraft:emerald",
+      "effects": {
+        "player_effects": {
+          "minecraft:hero_of_the_village": 0
+        },
+        "player_hearts": 1
+      },
+      "bueno": true
+    },
+    {
+      "n": 111,
+      "name": "✦ Rocío de la montaña",
+      "description": "Prisa I. Monstruos pegan -10%.",
+      "icon": "minecraft:golden_pickaxe",
+      "effects": {
+        "player_effects": {
+          "minecraft:haste": 0
+        },
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 112,
+      "name": "✦ Brisa de cerezos",
+      "description": "Velocidad I. Monstruos -10% más lentos.",
+      "icon": "minecraft:sugar",
+      "effects": {
+        "player_effects": {
+          "minecraft:speed": 0
+        },
+        "mob_speed": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 113,
+      "name": "✦ Tambores taiko",
+      "description": "Visión nocturna. Monstruos con -10% de vida.",
+      "icon": "minecraft:golden_carrot",
+      "effects": {
+        "player_effects": {
+          "minecraft:night_vision": 0
+        },
+        "mob_health": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 114,
+      "name": "✦ Sello del emperador",
+      "description": "Suerte I. -30% de daño por caída.",
+      "icon": "minecraft:rabbit_foot",
+      "effects": {
+        "player_effects": {
+          "minecraft:luck": 0
+        },
+        "fall_damage": -0.3
+      },
+      "bueno": true
+    },
+    {
+      "n": 115,
+      "name": "✦ Kimono de seda",
+      "description": "Salto mejorado I. -10% de daño recibido.",
+      "icon": "minecraft:slime_ball",
+      "effects": {
+        "player_effects": {
+          "minecraft:jump_boost": 0
+        },
+        "player_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 116,
+      "name": "✦ Arroz de la cosecha",
+      "description": "Resistencia I. +10% de armadura.",
+      "icon": "minecraft:iron_ingot",
+      "effects": {
+        "player_effects": {
+          "minecraft:resistance": 0
+        },
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 117,
+      "name": "✦ Agua del manantial",
+      "description": "Fuerza I. +1 corazón de vida máxima.",
+      "icon": "minecraft:blaze_rod",
+      "effects": {
+        "player_effects": {
+          "minecraft:strength": 0
+        },
+        "player_hearts": 1
+      },
+      "bueno": true
+    },
+    {
+      "n": 118,
+      "name": "✦ Danza del león",
+      "description": "Resistencia al fuego. Monstruos pegan -10%.",
+      "icon": "minecraft:magma_cream",
+      "effects": {
+        "player_effects": {
+          "minecraft:fire_resistance": 0
+        },
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 119,
+      "name": "✦ Pluma del tengu",
+      "description": "Respiración acuática. Monstruos -10% más lentos.",
+      "icon": "minecraft:pufferfish",
+      "effects": {
+        "player_effects": {
+          "minecraft:water_breathing": 0
+        },
+        "mob_speed": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 120,
+      "name": "✦ Flor de loto",
+      "description": "Héroe de la aldea. Monstruos con -10% de vida.",
+      "icon": "minecraft:emerald",
+      "effects": {
+        "player_effects": {
+          "minecraft:hero_of_the_village": 0
+        },
+        "mob_health": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 121,
+      "name": "✦ Fuego del farol",
+      "description": "Prisa I. -30% de daño por caída.",
+      "icon": "minecraft:golden_pickaxe",
+      "effects": {
+        "player_effects": {
+          "minecraft:haste": 0
+        },
+        "fall_damage": -0.3
+      },
+      "bueno": true
+    },
+    {
+      "n": 122,
+      "name": "✦ Abanico del viento",
+      "description": "Velocidad I. -10% de daño recibido.",
+      "icon": "minecraft:sugar",
+      "effects": {
+        "player_effects": {
+          "minecraft:speed": 0
+        },
+        "player_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 123,
+      "name": "✦ Perla del dragón",
+      "description": "Visión nocturna. +10% de armadura.",
+      "icon": "minecraft:golden_carrot",
+      "effects": {
+        "player_effects": {
+          "minecraft:night_vision": 0
+        },
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 124,
+      "name": "✦ Katana pulida",
+      "description": "Suerte I. +1 corazón de vida máxima.",
+      "icon": "minecraft:rabbit_foot",
+      "effects": {
+        "player_effects": {
+          "minecraft:luck": 0
+        },
+        "player_hearts": 1
+      },
+      "bueno": true
+    },
+    {
+      "n": 125,
+      "name": "✦ Raíz de jengibre",
+      "description": "Salto mejorado I. Monstruos pegan -10%.",
+      "icon": "minecraft:slime_ball",
+      "effects": {
+        "player_effects": {
+          "minecraft:jump_boost": 0
+        },
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 126,
+      "name": "✦ Luciérnagas del río",
+      "description": "Resistencia I. Monstruos -10% más lentos.",
+      "icon": "minecraft:iron_ingot",
+      "effects": {
+        "player_effects": {
+          "minecraft:resistance": 0
+        },
+        "mob_speed": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 127,
+      "name": "✦ Escudo de bambú",
+      "description": "Fuerza I. Monstruos con -10% de vida.",
+      "icon": "minecraft:blaze_rod",
+      "effects": {
+        "player_effects": {
+          "minecraft:strength": 0
+        },
+        "mob_health": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 128,
+      "name": "✦ Arco del cazador",
+      "description": "Resistencia al fuego. -30% de daño por caída.",
+      "icon": "minecraft:magma_cream",
+      "effects": {
+        "player_effects": {
+          "minecraft:fire_resistance": 0
+        },
+        "fall_damage": -0.3
+      },
+      "bueno": true
+    },
+    {
+      "n": 129,
+      "name": "✦ Huella del monje",
+      "description": "Respiración acuática. -10% de daño recibido.",
+      "icon": "minecraft:pufferfish",
+      "effects": {
+        "player_effects": {
+          "minecraft:water_breathing": 0
+        },
+        "player_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 130,
+      "name": "✦ Estrella fugaz",
+      "description": "Héroe de la aldea. +10% de armadura.",
+      "icon": "minecraft:emerald",
+      "effects": {
+        "player_effects": {
+          "minecraft:hero_of_the_village": 0
+        },
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 131,
+      "name": "✦ Jardín de piedras",
+      "description": "Prisa I. +1 corazón de vida máxima.",
+      "icon": "minecraft:golden_pickaxe",
+      "effects": {
+        "player_effects": {
+          "minecraft:haste": 0
+        },
+        "player_hearts": 1
+      },
+      "bueno": true
+    },
+    {
+      "n": 132,
+      "name": "✦ Puente rojo",
+      "description": "Velocidad I. Monstruos pegan -10%.",
+      "icon": "minecraft:sugar",
+      "effects": {
+        "player_effects": {
+          "minecraft:speed": 0
+        },
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 133,
+      "name": "✦ Niebla del valle",
+      "description": "Visión nocturna. Monstruos -10% más lentos.",
+      "icon": "minecraft:golden_carrot",
+      "effects": {
+        "player_effects": {
+          "minecraft:night_vision": 0
+        },
+        "mob_speed": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 134,
+      "name": "✦ Koi dorado",
+      "description": "Suerte I. Monstruos con -10% de vida.",
+      "icon": "minecraft:rabbit_foot",
+      "effects": {
+        "player_effects": {
+          "minecraft:luck": 0
+        },
+        "mob_health": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 135,
+      "name": "✦ Origami mágico",
+      "description": "Salto mejorado I. -30% de daño por caída.",
+      "icon": "minecraft:slime_ball",
+      "effects": {
+        "player_effects": {
+          "minecraft:jump_boost": 0
+        },
+        "fall_damage": -0.3
+      },
+      "bueno": true
+    },
+    {
+      "n": 136,
+      "name": "✦ Pergamino antiguo",
+      "description": "Resistencia I. -10% de daño recibido.",
+      "icon": "minecraft:iron_ingot",
+      "effects": {
+        "player_effects": {
+          "minecraft:resistance": 0
+        },
+        "player_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 137,
+      "name": "✦ Té de jazmín",
+      "description": "Fuerza I. +10% de armadura.",
+      "icon": "minecraft:blaze_rod",
+      "effects": {
+        "player_effects": {
+          "minecraft:strength": 0
+        },
+        "armor": 0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 138,
+      "name": "✦ Montaña sagrada",
+      "description": "Resistencia al fuego. +1 corazón de vida máxima.",
+      "icon": "minecraft:magma_cream",
+      "effects": {
+        "player_effects": {
+          "minecraft:fire_resistance": 0
+        },
+        "player_hearts": 1
+      },
+      "bueno": true
+    },
+    {
+      "n": 139,
+      "name": "✦ Faro del puerto",
+      "description": "Respiración acuática. Monstruos pegan -10%.",
+      "icon": "minecraft:pufferfish",
+      "effects": {
+        "player_effects": {
+          "minecraft:water_breathing": 0
+        },
+        "mob_damage": -0.1
+      },
+      "bueno": true
+    },
+    {
+      "n": 140,
+      "name": "✦ Último amanecer",
+      "description": "Héroe de la aldea. Monstruos -10% más lentos.",
+      "icon": "minecraft:emerald",
+      "effects": {
+        "player_effects": {
+          "minecraft:hero_of_the_village": 0
+        },
+        "mob_speed": -0.1
+      },
+      "bueno": true
     }
   ]
 }

@@ -172,7 +172,7 @@
       "amount": 96,
       "icon": "minecraft:oak_log",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -188,7 +188,7 @@
       "amount": 4,
       "icon": "minecraft:iron_pickaxe",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -204,7 +204,7 @@
       "amount": 15,
       "icon": "minecraft:rotten_flesh",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -220,7 +220,7 @@
       "amount": 36,
       "icon": "minecraft:coal",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -236,7 +236,7 @@
       "amount": 48,
       "icon": "minecraft:wheat",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -252,7 +252,7 @@
       "amount": 18,
       "icon": "minecraft:bone",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -268,7 +268,7 @@
       "amount": 192,
       "icon": "minecraft:cobblestone",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -284,7 +284,7 @@
       "amount": 24,
       "icon": "minecraft:white_wool",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -300,7 +300,7 @@
       "amount": 18,
       "icon": "minecraft:string",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -316,7 +316,7 @@
       "amount": 4,
       "icon": "minecraft:blast_furnace",
       "dia": 1,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -332,7 +332,7 @@
       "amount": 48,
       "icon": "minecraft:raw_iron",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -348,7 +348,7 @@
       "amount": 6,
       "icon": "minecraft:shield",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -364,7 +364,7 @@
       "amount": 15,
       "icon": "minecraft:gunpowder",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -380,7 +380,7 @@
       "amount": 30,
       "icon": "minecraft:leather",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -396,7 +396,7 @@
       "amount": 60,
       "icon": "minecraft:raw_copper",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -412,7 +412,7 @@
       "amount": 4,
       "icon": "minecraft:glass_bottle",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -428,7 +428,7 @@
       "amount": 192,
       "icon": "minecraft:arrow",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -444,7 +444,7 @@
       "amount": 30,
       "icon": "minecraft:raw_gold",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -460,7 +460,7 @@
       "amount": 12,
       "icon": "minecraft:trident",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -476,11 +476,28 @@
       "amount": 36,
       "icon": "minecraft:cod",
       "dia": 2,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
           "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "g3_dragon_nivel3",
+      "name": "¡Adopta a tu dragón y evoluciónalo hasta el nivel 3!",
+      "texto": "Adopta un dragón y súbelo a nivel 3",
+      "type": "etiqueta",
+      "target": "dragon_nivel3",
+      "amount": 1,
+      "icon": "desafionaves:huevo_dragon",
+      "dia": 3,
+      "minutos": 60,
+      "corazon": true,
+      "rewards": [
+        {
+          "xp": 5
         }
       ]
     },
@@ -492,7 +509,7 @@
       "amount": 8,
       "icon": "minecraft:diamond",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -508,7 +525,7 @@
       "amount": 2,
       "icon": "minecraft:diamond_chestplate",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -524,7 +541,7 @@
       "amount": 6,
       "icon": "minecraft:ender_pearl",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -540,7 +557,7 @@
       "amount": 24,
       "icon": "minecraft:lapis_lazuli",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -556,7 +573,7 @@
       "amount": 18,
       "icon": "minecraft:apple",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -572,7 +589,7 @@
       "amount": 6,
       "icon": "minecraft:crossbow",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -588,7 +605,7 @@
       "amount": 12,
       "icon": "minecraft:bookshelf",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -604,7 +621,7 @@
       "amount": 30,
       "icon": "minecraft:redstone",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -620,7 +637,7 @@
       "amount": 18,
       "icon": "minecraft:slime_ball",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -636,7 +653,7 @@
       "amount": 4,
       "icon": "minecraft:anvil",
       "dia": 3,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -652,7 +669,7 @@
       "amount": 12,
       "icon": "desafionaves:combustible",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -668,7 +685,7 @@
       "amount": 18,
       "icon": "desafionaves:venusita",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -684,7 +701,7 @@
       "amount": 15,
       "icon": "desafionaves:huevo_escorpion",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -700,7 +717,7 @@
       "amount": 6,
       "icon": "desafionaves:huevo_medusa",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -716,7 +733,7 @@
       "amount": 18,
       "icon": "desafionaves:fruta_ignea",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -732,7 +749,7 @@
       "amount": 72,
       "icon": "desafionaves:tronco_venus",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -748,7 +765,7 @@
       "amount": 2,
       "icon": "desafionaves:casco_espacial",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -764,7 +781,7 @@
       "amount": 24,
       "icon": "desafionaves:plataforma",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -780,7 +797,7 @@
       "amount": 24,
       "icon": "minecraft:sand",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -796,7 +813,7 @@
       "amount": 30,
       "icon": "minecraft:emerald",
       "dia": 4,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -812,7 +829,7 @@
       "amount": 30,
       "icon": "minecraft:obsidian",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -828,7 +845,7 @@
       "amount": 8,
       "icon": "minecraft:blaze_rod",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -844,7 +861,7 @@
       "amount": 72,
       "icon": "minecraft:quartz",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -860,7 +877,7 @@
       "amount": 4,
       "icon": "minecraft:ghast_tear",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -876,7 +893,7 @@
       "amount": 6,
       "icon": "minecraft:wither_skeleton_skull",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -892,7 +909,7 @@
       "amount": 48,
       "icon": "minecraft:nether_wart",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -908,7 +925,7 @@
       "amount": 18,
       "icon": "minecraft:gold_ingot",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -924,7 +941,7 @@
       "amount": 4,
       "icon": "minecraft:brewing_stand",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -940,7 +957,7 @@
       "amount": 72,
       "icon": "minecraft:crimson_stem",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -956,7 +973,7 @@
       "amount": 18,
       "icon": "minecraft:magma_cream",
       "dia": 5,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -972,7 +989,7 @@
       "amount": 12,
       "icon": "minecraft:ender_eye",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -988,7 +1005,7 @@
       "amount": 16,
       "icon": "minecraft:ender_pearl",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1004,7 +1021,7 @@
       "amount": 4,
       "icon": "minecraft:diamond_leggings",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1020,7 +1037,7 @@
       "amount": 4,
       "icon": "minecraft:emerald_block",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1036,7 +1053,7 @@
       "amount": 8,
       "icon": "minecraft:prismarine_shard",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1052,7 +1069,7 @@
       "amount": 16,
       "icon": "minecraft:deepslate_diamond_ore",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1068,7 +1085,7 @@
       "amount": 4,
       "icon": "minecraft:saddle",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1084,7 +1101,7 @@
       "amount": 8,
       "icon": "minecraft:golden_apple",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1100,7 +1117,7 @@
       "amount": 8,
       "icon": "minecraft:phantom_membrane",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1116,7 +1133,7 @@
       "amount": 256,
       "icon": "minecraft:spectral_arrow",
       "dia": 6,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1132,7 +1149,7 @@
       "amount": 1,
       "icon": "minecraft:beacon",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1148,7 +1165,7 @@
       "amount": 40,
       "icon": "minecraft:creeper_head",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1164,7 +1181,7 @@
       "amount": 16,
       "icon": "minecraft:wither_skeleton_skull",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1180,7 +1197,7 @@
       "amount": 32,
       "icon": "minecraft:diamond",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1196,7 +1213,7 @@
       "amount": 72,
       "icon": "desafionaves:bloque_venusita",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1212,7 +1229,7 @@
       "amount": 8,
       "icon": "minecraft:iron_axe",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1228,7 +1245,7 @@
       "amount": 256,
       "icon": "minecraft:cobbled_deepslate",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1244,7 +1261,7 @@
       "amount": 8,
       "icon": "minecraft:gold_block",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1260,7 +1277,7 @@
       "amount": 24,
       "icon": "minecraft:ender_eye",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1276,7 +1293,7 @@
       "amount": 8,
       "icon": "minecraft:diamond_sword",
       "dia": 7,
-      "minutos": 15,
+      "minutos": 20,
       "corazon": true,
       "rewards": [
         {
@@ -1285,5 +1302,6 @@
       ]
     }
   ],
+  "globales_v8": true,
   "premios_xp_v1": true
 }
