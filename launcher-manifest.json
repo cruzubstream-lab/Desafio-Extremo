@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "launcher": {
     "version": "1.3.5",
     "notes": "Nuevo en Windows: modo sin conexión (jugar con solo un usuario).",
@@ -175,11 +175,11 @@
         "server": true
       },
       {
-        "filename": "hyromenus-neoforge-1.21.1-1.3.2.jar",
-        "sha1": "8ad55393c0c23c7677430cef1ac3a435fba54a44",
-        "size": 975835,
+        "filename": "hyromenus-neoforge-1.21.1-1.3.3.jar",
+        "sha1": "d04e8eb48cc7213764ff7d701228f67ea7cc3147",
+        "size": 1060502,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.3.2.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyromenus-neoforge-1.21.1-1.3.3.jar"
       },
       {
         "filename": "FarmersDelight-1.21.1-1.3.4.jar",
@@ -194,18 +194,18 @@
         "server": true
       },
       {
-        "filename": "desafionaves-neoforge-1.21.1-1.0.1.jar",
-        "sha1": "534e26a09b4e30cb3e11906383d09724042ec1f8",
-        "size": 1039788,
+        "filename": "desafionaves-neoforge-1.21.1-1.0.2.jar",
+        "sha1": "bef8208ae6377742e76da32b1366ff55ddef74b8",
+        "size": 1481075,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/desafionaves-neoforge-1.21.1-1.0.1.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/desafionaves-neoforge-1.21.1-1.0.2.jar"
       },
       {
-        "filename": "hyroteams-neoforge-1.21.1-1.1.2.jar",
-        "sha1": "2d5428d15c23e7f85a50fdf45185e0a1d570aab6",
+        "filename": "hyroteams-neoforge-1.21.1-1.1.3.jar",
+        "sha1": "5360969f8bcc76a385c4a56b5aa23fff4cab8d04",
         "size": 61858,
         "server": true,
-        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyroteams-neoforge-1.21.1-1.1.2.jar"
+        "url": "https://raw.githubusercontent.com/cruzubstream-lab/desafio-extremo/launcher-updates/mods/hyroteams-neoforge-1.21.1-1.1.3.jar"
       },
       {
         "filename": "SmoothPlayerAnimations_Neoforge_1.21.1_2.1.0.jar",
