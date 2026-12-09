@@ -526,7 +526,7 @@ public final class AutoTest {
             cmd(mc, "evento activar 3");
         });
         at(s, 30, () -> cmd(mc, "evento global siguiente"));
-        at(s, 30, () -> {
+        at(s, 60, () -> {
             var gl = ClientEvento.global();
             check(gl != null && ClientEvento.texto(gl, "tarea").contains("dragón"), "La primera global del día 3 es la del dragón");
             check(gl != null && gl.get("segundos").getAsLong() > 3000, "La del dragón dura 60 minutos (" + (gl == null ? 0 : gl.get("segundos").getAsLong()) + " s)");

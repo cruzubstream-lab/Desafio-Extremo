@@ -28,7 +28,7 @@ public final class ClientEvento {
     public static void recibir(String json) {
         JsonObject o = JsonParser.parseString(json).getAsJsonObject();
         // las listas grandes solo llegan al abrir un menu: se conservan las anteriores
-        for (String k : new String[]{"dias", "globales", "desbloqueos", "hechas", "proximaGlobal", "pvpCambio", "diaAlcanzado", "staff"}) {
+        for (String k : new String[]{"dias", "globales", "desbloqueos", "hechas", "proximaGlobal", "pvpCambio", "diaAlcanzado", "staff", "todos", "mis_vidas"}) {
             if (!o.has(k) && datos.has(k)) o.add(k, datos.get(k));
         }
         datos = o;
