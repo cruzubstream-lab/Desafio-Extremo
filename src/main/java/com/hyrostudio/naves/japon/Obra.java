@@ -132,4 +132,66 @@ final class Obra {
                     }
                 }
     }
+
+    // ------------------------------------------------------------------ habitantes
+    private <T extends net.minecraft.world.entity.Mob> T poner(net.minecraft.world.entity.EntityType<T> tipo, int x, int y, int z) {
+        try {
+            T m = tipo.create(l.getLevel());
+            if (m == null) return null;
+            BlockPos q = p(x, y, z);
+            m.moveTo(q.getX() + 0.5, q.getY(), q.getZ() + 0.5, r.nextFloat() * 360F, 0F);
+            m.finalizeSpawn(l, l.getCurrentDifficultyAt(q), net.minecraft.world.entity.MobSpawnType.STRUCTURE, null);
+            m.setPersistenceRequired();
+            return m;
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    /** Guía de misiones de hyromenus (se le entregan las misiones globales). Uno por casa. */
+    void guia(int x, int y, int z) {
+        var v = poner(net.minecraft.world.entity.EntityType.VILLAGER, x, y, z);
+        if (v == null) return;
+        v.setVillagerData(v.getVillagerData().setType(net.minecraft.world.entity.npc.VillagerType.TAIGA)
+                .setProfession(net.minecraft.world.entity.npc.VillagerProfession.LIBRARIAN).setLevel(5));
+        v.setCustomName(net.minecraft.network.chat.Component.literal("§6§lGuía de misiones"));
+        v.setCustomNameVisible(true);
+        v.setNoAi(true);
+        v.setInvulnerable(true);
+        v.setSilent(true);
+        v.addTag("hyro_guia_misiones");
+        l.addFreshEntityWithPassengers(v);
+    }
+
+    /** Aldeano normal de la villa. */
+    void aldeano(int x, int y, int z) {
+        var v = poner(net.minecraft.world.entity.EntityType.VILLAGER, x, y, z);
+        if (v == null) return;
+        v.setVillagerData(v.getVillagerData().setType(net.minecraft.world.entity.npc.VillagerType.TAIGA));
+        l.addFreshEntityWithPassengers(v);
+    }
+
+    /** Ronin: guerrero no-muerto con katana de hierro (no ataca a los aldeanos). */
+    void ronin(int x, int y, int z) {
+        var m = poner(net.minecraft.world.entity.EntityType.SKELETON, x, y, z);
+        if (m == null) return;
+        m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+        m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHAINMAIL_HELMET));
+        m.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0.05F);
+        m.setDropChance(net.minecraft.world.entity.EquipmentSlot.HEAD, 0.05F);
+        m.reassessWeaponGoal();
+        m.setCustomName(net.minecraft.network.chat.Component.literal("§cRōnin"));
+        l.addFreshEntityWithPassengers(m);
+    }
+
+    /** Arquero oni (esqueleto con arco). */
+    void arquero(int x, int y, int z) {
+        var m = poner(net.minecraft.world.entity.EntityType.SKELETON, x, y, z);
+        if (m == null) return;
+        m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOW));
+        m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CARVED_PUMPKIN));
+        m.setDropChance(net.minecraft.world.entity.EquipmentSlot.HEAD, 0F);
+        m.setCustomName(net.minecraft.network.chat.Component.literal("§4Arquero oni"));
+        l.addFreshEntityWithPassengers(m);
+    }
 }

@@ -74,6 +74,10 @@ public class Pagoda extends Feature<NoneFeatureConfiguration> {
         b.cofre(-1, 14, -1, "pagoda_cima", Direction.EAST);
         b.toro(-5, 6);
         b.toro(5, 6);
+        b.guia(2, 2, 2);
+        b.ronin(-3, 0, 7);
+        b.arquero(1, 8, -1);
+        b.ronin(-1, 14, 0);
         return true;
     }
 }

@@ -5,7 +5,8 @@
     "desafionaves:casa_leyenda",
     "desafionaves:santuario",
     "desafionaves:pagoda",
-    "desafionaves:templo_oni"
+    "desafionaves:templo_oni",
+    "desafionaves:villa_japonesa"
   ],
   "step": "surface_structures"
 }

@@ -183,7 +183,7 @@ public final class AutoTestNaves {
         });
         paso(l, "foto vuelta", () -> true, 20, () -> foto("15_de_vuelta_en_la_tierra"));
         // ---- estructuras japonesas
-        String[][] est = {{"casa_leyenda", "40", "40"}, {"santuario", "80", "40"}, {"pagoda", "40", "90"}, {"templo_oni", "80", "90"}};
+        String[][] est = {{"casa_leyenda", "40", "40"}, {"santuario", "80", "40"}, {"pagoda", "40", "90"}, {"templo_oni", "80", "90"}, {"villa_japonesa", "130", "60"}};
         paso(l, "salir de la nave", () -> true, 10, () -> {
             mc().options.setCameraType(CameraType.FIRST_PERSON);
             cmd("ride @s dismount");
@@ -201,6 +201,11 @@ public final class AutoTestNaves {
                     if (mc().level.getBlockState(q).is(net.minecraft.world.level.block.Blocks.CHEST)) { cofre = true; break; }
                 }
                 check(cofre, "Estructura " + e[0] + " generada con cofre de botín");
+                long guias = mc().level.getEntitiesOfClass(net.minecraft.world.entity.npc.Villager.class, new net.minecraft.world.phys.AABB(c).inflate(25),
+                        v -> v.hasCustomName() && v.getCustomName().getString().contains("Guía")).size();
+                check(guias >= (e[0].equals("villa_japonesa") ? 4 : 1), "Estructura " + e[0] + ": guía de misiones dentro (" + guias + ")");
+                long mobs = mc().level.getEntitiesOfClass(net.minecraft.world.entity.monster.AbstractSkeleton.class, new net.minecraft.world.phys.AABB(c).inflate(25)).size();
+                check(mobs >= 1, "Estructura " + e[0] + ": tiene mobs (" + mobs + ")");
                 foto("16_" + e[0]);
             });
         }
@@ -218,18 +223,19 @@ public final class AutoTestNaves {
         });
         paso(l, "dragon salvaje", () -> true, 20, () -> {
             cmd("summon desafionaves:dragon -40 -60 -37 {Tipo:\"fuego\",Nivel:1,Rotation:[180f,0f]}");
-            cmd("item replace entity @s weapon.mainhand with golden_apple 3");
+            cmd("item replace entity @s weapon.mainhand with bone 6");
         });
-        for (int i = 1; i <= 3; i++) {
+        for (int i = 1; i <= 8; i++) {
             final int n = i;
-            paso(l, "manzana " + i, () -> dragon() != null, 15, () -> {
+            if (i == 7) paso(l, "manzanas en la mano", () -> true, 5, () -> cmd("item replace entity @s weapon.mainhand with golden_apple 2"));
+            paso(l, "adopcion " + i, () -> dragon() != null, 12, () -> {
                 mc().gameMode.interact(mc().player, dragon(), InteractionHand.MAIN_HAND);
                 if (n == 1) check(!dragon().isTame(), "El dragón salvaje no tiene dueño");
             });
         }
         paso(l, "adoptado", () -> true, 30, () -> {
             DragonEntity d = dragon();
-            check(d != null && d.isTame() && d.isOwnedBy(mc().player), "Con 3 manzanas de oro se adopta el dragón");
+            check(d != null && d.isTame() && d.isOwnedBy(mc().player), "Con 6 huesos y 2 manzanas de oro se adopta el dragón");
             check(d != null && d.nivel() == 1, "Empieza en nivel 1");
             foto("d01_dragon_adoptado_nivel1");
         });

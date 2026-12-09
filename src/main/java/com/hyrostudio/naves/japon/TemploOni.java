@@ -61,6 +61,10 @@ public class TemploOni extends Feature<NoneFeatureConfiguration> {
         b.set(2, -5, -2, Blocks.SOUL_LANTERN);
         b.cofre(0, -5, -2, "cripta_oni", Direction.SOUTH);
         b.set(-2, -5, 1, Blocks.COBWEB);
+        b.guia(2, 1, 1);
+        b.ronin(-3, 1, 3);
+        b.arquero(3, 1, -2);
+        b.arquero(-1, -5, 0);
         return true;
     }
 }

@@ -54,7 +54,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 /**
- * Dragón mascota: se adopta con 3 manzanas de oro, sube hasta el nivel 13 comiendo lo que pide,
+ * Dragón mascota: se adopta con 6 huesos y 2 manzanas de oro, sube hasta el nivel 13 comiendo lo que pide,
  * da efectos infinitos a su dueño mientras está cerca, se monta (2 jugadores) y vuela desde el nivel 2.
  */
 public class DragonEntity extends TamableAnimal {
@@ -71,6 +71,8 @@ public class DragonEntity extends TamableAnimal {
     private static final EntityDataAccessor<Integer> PEDIDO = SynchedEntityData.defineId(DragonEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ENTREGADO = SynchedEntityData.defineId(DragonEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MANZANAS = SynchedEntityData.defineId(DragonEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> HUESOS = SynchedEntityData.defineId(DragonEntity.class, EntityDataSerializers.INT);
+    public static final int HUESOS_ADOPTAR = 6, MANZANAS_ADOPTAR = 2;
     private static final EntityDataAccessor<Boolean> PASAJEROS = SynchedEntityData.defineId(DragonEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<String> NOMBRE = SynchedEntityData.defineId(DragonEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> DUENO = SynchedEntityData.defineId(DragonEntity.class, EntityDataSerializers.STRING);
@@ -104,6 +106,7 @@ public class DragonEntity extends TamableAnimal {
         b.define(PEDIDO, 0);
         b.define(ENTREGADO, 0);
         b.define(MANZANAS, 0);
+        b.define(HUESOS, 0);
         b.define(PASAJEROS, true);
         b.define(NOMBRE, "");
         b.define(DUENO, "");
@@ -132,6 +135,10 @@ public class DragonEntity extends TamableAnimal {
     public int pedidoIndice() { return entityData.get(PEDIDO); }
     public int entregado() { return entityData.get(ENTREGADO); }
     public int manzanas() { return entityData.get(MANZANAS); }
+    public int huesos() { return entityData.get(HUESOS); }
+    private String progresoAdopcion() {
+        return "§f" + huesos() + "/" + HUESOS_ADOPTAR + " huesos §7· §e" + manzanas() + "/" + MANZANAS_ADOPTAR + " manzanas de oro";
+    }
     public boolean aceptaPasajeros() { return entityData.get(PASAJEROS); }
     public String duenoNombre() { return entityData.get(DUENO); }
     public String nombre() {
@@ -175,6 +182,7 @@ public class DragonEntity extends TamableAnimal {
         t.putInt("Pedido", pedidoIndice());
         t.putInt("Entregado", entregado());
         t.putInt("Manzanas", manzanas());
+        t.putInt("Huesos", huesos());
         t.putBoolean("Pasajeros", aceptaPasajeros());
         t.putString("Nombre", entityData.get(NOMBRE));
         t.putString("Dueno", duenoNombre());
@@ -193,6 +201,7 @@ public class DragonEntity extends TamableAnimal {
         entityData.set(PEDIDO, t.getInt("Pedido"));
         entityData.set(ENTREGADO, t.getInt("Entregado"));
         entityData.set(MANZANAS, t.getInt("Manzanas"));
+        entityData.set(HUESOS, t.getInt("Huesos"));
         entityData.set(PASAJEROS, !t.contains("Pasajeros") || t.getBoolean("Pasajeros"));
         entityData.set(NOMBRE, t.getString("Nombre"));
         entityData.set(DUENO, t.getString("Dueno"));
@@ -302,9 +311,11 @@ public class DragonEntity extends TamableAnimal {
         ItemStack st = player.getItemInHand(hand);
         boolean cliente = level().isClientSide;
         if (!isTame()) {
-            if (!st.is(Items.GOLDEN_APPLE)) {
+            boolean hueso = st.is(Items.BONE), manzana = st.is(Items.GOLDEN_APPLE);
+            if ((!hueso && !manzana) || (hueso && huesos() >= HUESOS_ADOPTAR && (adoptante == null || adoptante.equals(player.getUUID())))
+                    || (manzana && manzanas() >= MANZANAS_ADOPTAR && (adoptante == null || adoptante.equals(player.getUUID())))) {
                 if (!cliente && hand == InteractionHand.MAIN_HAND)
-                    player.sendSystemMessage(Component.literal("§6" + tipo().raza + " §7salvaje: dale §e3 manzanas de oro §7para adoptarlo §8(" + manzanas() + "/3)"));
+                    player.sendSystemMessage(Component.literal("§6" + tipo().raza + " §7salvaje: para adoptarlo dale §f6 huesos §7y §e2 manzanas de oro§7. §8(" + progresoAdopcion() + "§8)"));
                 return InteractionResult.sidedSuccess(cliente);
             }
             if (cliente) return InteractionResult.SUCCESS;
@@ -313,16 +324,18 @@ public class DragonEntity extends TamableAnimal {
                 sp.sendSystemMessage(Component.literal("§cYa tienes un dragón. Solo puedes tener uno."));
                 return InteractionResult.CONSUME;
             }
-            if (adoptante == null || !adoptante.equals(sp.getUUID())) {
+            if (adoptante == null || !adoptante.equals(sp.getUUID())) {   // otro jugador empieza de cero
                 adoptante = sp.getUUID();
                 entityData.set(MANZANAS, 0);
+                entityData.set(HUESOS, 0);
             }
             if (!sp.getAbilities().instabuild) st.shrink(1);
-            entityData.set(MANZANAS, manzanas() + 1);
+            if (hueso) entityData.set(HUESOS, huesos() + 1);
+            else entityData.set(MANZANAS, manzanas() + 1);
             ((ServerLevel) level()).sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight(), getZ(), 4, 0.4, 0.3, 0.4, 0);
             playSound(SoundEvents.GENERIC_EAT, 1F, 1.2F);
-            if (manzanas() >= 3) adoptar(sp);
-            else sp.sendSystemMessage(Component.literal("§6● " + manzanas() + "/3 §7manzanas de oro"));
+            if (huesos() >= HUESOS_ADOPTAR && manzanas() >= MANZANAS_ADOPTAR) adoptar(sp);
+            else sp.sendSystemMessage(Component.literal("§6● §7Adopción: " + progresoAdopcion()));
             return InteractionResult.CONSUME;
         }
         boolean dueno = isOwnedBy(player);
@@ -370,7 +383,8 @@ public class DragonEntity extends TamableAnimal {
         setOrderedToSit(false);
         entityData.set(DUENO, p.getGameProfile().getName());
         entityData.set(HAMBRE, HAMBRE_MAX);
-        entityData.set(MANZANAS, 3);
+        entityData.set(MANZANAS, MANZANAS_ADOPTAR);
+        entityData.set(HUESOS, HUESOS_ADOPTAR);
         adoptante = null;
         DragonState st = DragonState.get(p.server);
         st.registrar(p.getUUID(), getUUID());

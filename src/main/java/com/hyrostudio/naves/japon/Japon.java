@@ -20,6 +20,7 @@ public final class Japon {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CASA = FEATURES.register("casa_leyenda", () -> new CasaLeyenda(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SANTUARIO = FEATURES.register("santuario", () -> new Santuario(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> PAGODA = FEATURES.register("pagoda", () -> new Pagoda(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> VILLA = FEATURES.register("villa_japonesa", () -> new VillaJaponesa(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> TEMPLO = FEATURES.register("templo_oni", () -> new TemploOni(NoneFeatureConfiguration.CODEC));
 
     public static void registrar(IEventBus bus) {

@@ -62,6 +62,9 @@ public class Santuario extends Feature<NoneFeatureConfiguration> {
         b.farolColgante(2, 4, -4);
         b.cerezo(-5, 2);
         b.cerezo(5, -1);
+        b.guia(-1, 2, -4);
+        b.ronin(-5, 0, 5);
+        b.ronin(5, 0, 5);
         return true;
     }
 }
