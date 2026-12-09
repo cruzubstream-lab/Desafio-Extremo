@@ -54,6 +54,14 @@ public final class ClienteNaves {
             e.registerEntityRenderer(Venus.GOLEM.get(), c -> new MobVoxelRenderer<>(c, "golem", 1.0F, 0F, false));
             e.registerEntityRenderer(Venus.AVE.get(), c -> new MobVoxelRenderer<>(c, "ave", 1.0F, 0F, true));
             e.registerEntityRenderer(Venus.GUSANO.get(), c -> new MobVoxelRenderer<>(c, "gusano", 1.0F, 0F, false));
+            e.registerEntityRenderer(com.hyrostudio.naves.dragon.Dragones.DRAGON.get(), DragonRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
+            com.hyrostudio.naves.dragon.DragonEntity.ABRIR_MENU = DragonScreen::abrir;
+            com.hyrostudio.naves.dragon.DragonEntity.SUBIR = () -> Minecraft.getInstance().options.keyJump.isDown();
+            com.hyrostudio.naves.dragon.DragonEntity.BAJAR = () -> Minecraft.getInstance().options.keySprint.isDown();
         }
 
         @SubscribeEvent

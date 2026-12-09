@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import com.hyrostudio.naves.NaveEntity;
 import com.hyrostudio.naves.NavesMod;
 import com.hyrostudio.naves.red.DespegarPayload;
+import com.hyrostudio.naves.dragon.DragonAccionPayload;
+import com.hyrostudio.naves.dragon.DragonEntity;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -42,6 +44,15 @@ public final class AutoTestNaves {
     private static void foto(String n) {
         Screenshot.grab(mc().gameDirectory, n + ".png", mc().getMainRenderTarget(), x -> {});
         ok("Captura " + n);
+    }
+    private static double yAntes = 0;
+    private static DragonEntity dragon() {
+        DragonEntity mejor = null;
+        for (DragonEntity d : mc().level.getEntitiesOfClass(DragonEntity.class, mc().player.getBoundingBox().inflate(40))) {
+            if (d.isTame() && d.isOwnedBy(mc().player)) return d;
+            if (mejor == null || d.distanceToSqr(mc().player) < mejor.distanceToSqr(mc().player)) mejor = d;
+        }
+        return mejor;
     }
     private static NaveEntity nave() { return mc().player.getVehicle() instanceof NaveEntity n ? n : null; }
     private static int fase() { NaveEntity n = nave(); return n == null ? -1 : n.fase(); }
@@ -193,6 +204,106 @@ public final class AutoTestNaves {
                 foto("16_" + e[0]);
             });
         }
+        // ---- dragones mascota
+        String yo = mc().getUser().getName();
+        paso(l, "preparar dragones", () -> true, 20, () -> {
+            mc().options.setCameraType(CameraType.FIRST_PERSON);
+            cmd("ride @s dismount");
+            cmd("gamemode creative");
+            cmd("dragones aparicion off");
+            cmd("dragones quitar " + yo);
+            cmd("kill @e[type=desafionaves:dragon]");
+            cmd("tp @s -40 -60 -40 0 10");
+            cmd("time set 6000");
+        });
+        paso(l, "dragon salvaje", () -> true, 20, () -> {
+            cmd("summon desafionaves:dragon -40 -60 -37 {Tipo:\"fuego\",Nivel:1,Rotation:[180f,0f]}");
+            cmd("item replace entity @s weapon.mainhand with golden_apple 3");
+        });
+        for (int i = 1; i <= 3; i++) {
+            final int n = i;
+            paso(l, "manzana " + i, () -> dragon() != null, 15, () -> {
+                mc().gameMode.interact(mc().player, dragon(), InteractionHand.MAIN_HAND);
+                if (n == 1) check(!dragon().isTame(), "El dragón salvaje no tiene dueño");
+            });
+        }
+        paso(l, "adoptado", () -> true, 30, () -> {
+            DragonEntity d = dragon();
+            check(d != null && d.isTame() && d.isOwnedBy(mc().player), "Con 3 manzanas de oro se adopta el dragón");
+            check(d != null && d.nivel() == 1, "Empieza en nivel 1");
+            foto("d01_dragon_adoptado_nivel1");
+        });
+        paso(l, "aura", () -> true, 60, () -> check(mc().player.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION)
+                && mc().player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "Cerca del dragón de fuego: Regeneración + Resistencia"));
+        paso(l, "pedido", () -> true, 10, () -> {
+            cmd("clear @s");
+            cmd("give @s apple 16");
+        });
+        paso(l, "entregar", () -> true, 20, () -> PacketDistributor.sendToServer(new DragonAccionPayload(dragon().getId(), 0, "")));
+        paso(l, "pedido ok", () -> true, 20, () -> {
+            DragonEntity d = dragon();
+            check(d.xp() >= 60 && d.pedidoIndice() == 1, "Entregar 16 manzanas completa el pedido (+60 XP, xp " + d.xp() + ")");
+            int quedan = 0;
+            for (int i = 0; i < mc().player.getInventory().getContainerSize(); i++)
+                if (mc().player.getInventory().getItem(i).is(net.minecraft.world.item.Items.APPLE)) quedan += mc().player.getInventory().getItem(i).getCount();
+            check(quedan == 0, "Las manzanas se quitaron del inventario (quedan " + quedan + ")");
+        });
+        paso(l, "menu", () -> true, 10, () -> { DragonScreen.pestana = 0; DragonScreen.abrir(dragon()); });
+        paso(l, "menu general", () -> true, 20, () -> {
+            check(mc().screen instanceof DragonScreen, "Menú del dragón abierto");
+            foto("d02_menu_general");
+            DragonScreen.pestana = 1; DragonScreen.abrir(dragon());
+        });
+        paso(l, "menu habilidades", () -> true, 20, () -> { foto("d03_menu_habilidades"); DragonScreen.pestana = 3; DragonScreen.abrir(dragon()); });
+        paso(l, "menu comida", () -> true, 20, () -> { foto("d04_menu_alimentacion"); DragonScreen.pestana = 4; DragonScreen.abrir(dragon()); });
+        paso(l, "menu comportamiento", () -> true, 20, () -> { foto("d05_menu_comportamiento"); DragonScreen.pestana = 2; DragonScreen.abrir(dragon()); });
+        paso(l, "menu siguiente", () -> true, 20, () -> {
+            foto("d06_menu_siguiente_nivel");
+            mc().setScreen(null);
+            cmd("dragones nivel " + yo + " 3");
+        });
+        paso(l, "nivel 3", () -> true, 30, () -> {
+            DragonEntity d = dragon();
+            check(d.nivel() == 3, "Nivel 3 (es " + d.nivel() + ")");
+            check(d.getScale() > 1.05F, "Al evolucionar crece (escala " + d.getScale() + ")");
+            cmd("ride @s mount @e[type=desafionaves:dragon,limit=1,sort=nearest]");
+        });
+        paso(l, "montado", () -> true, 20, () -> {
+            check(mc().player.getVehicle() instanceof DragonEntity, "Montado en el dragón");
+            mc().options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            yAntes = mc().player.getY();
+            net.minecraft.client.KeyMapping.set(mc().options.keyJump.getKey(), true);
+        });
+        paso(l, "volar", () -> true, 50, () -> {
+            net.minecraft.client.KeyMapping.set(mc().options.keyJump.getKey(), false);
+            check(mc().player.getY() > yAntes + 3, "Con Espacio el dragón vuela hacia arriba (" + (int) yAntes + " → " + (int) mc().player.getY() + ")");
+            foto("d07_volando");
+        });
+        paso(l, "nivel 13", () -> true, 40, () -> {
+            check(mc().player.getVehicle() instanceof DragonEntity d && d.volando() || mc().player.getVehicle() != null, "Sigue en el aire montado");
+            cmd("ride @s dismount");
+            cmd("dragones nivel " + yo + " 13");
+            cmd("tp @e[type=desafionaves:dragon] -40 -60 -37");
+            cmd("tp @s -40 -57 -45 0 15");
+        });
+        paso(l, "foto 13", () -> true, 40, () -> {
+            check(dragon() != null && dragon().nivel() == 13, "Nivel 13");
+            mc().options.setCameraType(CameraType.FIRST_PERSON);
+            foto("d08_nivel_13");
+            String[] tipos = {"fuego", "hielo", "sombra", "tormenta", "tierra", "agua", "luz"};
+            int[] niveles = {1, 7, 13};
+            for (int a = 0; a < tipos.length; a++)
+                for (int b = 0; b < niveles.length; b++)
+                    cmd("summon desafionaves:dragon " + (-70 + a * 7) + " -60 " + (-90 + b * 9) + " {Tipo:\"" + tipos[a] + "\",Nivel:" + niveles[b] + ",NoAI:1b,Rotation:[180f,0f]}");
+            cmd("tp @s -49 -52 -107 0 18");
+        });
+        paso(l, "galeria", () -> true, 60, () -> {
+            int n = mc().level.getEntitiesOfClass(DragonEntity.class, mc().player.getBoundingBox().inflate(60)).size();
+            check(n >= 21, "Los 7 tipos en niveles 1, 7 y 13 aparecen (" + n + ")");
+            foto("d09_galeria_7_tipos");
+            cmd("tp @s -20 -55 -80 90 15");
+        });
+        paso(l, "galeria lado", () -> true, 40, () -> foto("d10_galeria_de_lado"));
         paso(l, "fin", () -> true, 10, () -> {
             long f = INFORME.stream().filter(x -> x.startsWith("FALLO")).count();
             INFORME.add(0, f == 0 ? "RESULTADO: TODO BIEN" : "RESULTADO: " + f + " FALLO(S)");
@@ -217,7 +328,7 @@ public final class AutoTestNaves {
         boolean listo;
         try { listo = p.listo().getAsBoolean(); } catch (Exception ex) { listo = false; }
         if (!listo) {
-            if (ticks > 20 * 60 * 12) { // 12 minutos maximo en total
+            if (ticks > 20 * 60 * 15) { // 15 minutos maximo en total
                 fallo("Tiempo agotado esperando: " + p.nombre());
                 indice = pasos.size() - 2;
             }

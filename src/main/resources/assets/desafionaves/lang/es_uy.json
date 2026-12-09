@@ -37,5 +37,7 @@
   "item.desafionaves.huevo_gusano": "Huevo de gusano de azufre",
   "entity.desafionaves.golem_basalto": "Gólem de basalto",
   "entity.desafionaves.ave_ceniza": "Ave de ceniza",
-  "entity.desafionaves.gusano_azufre": "Gusano de azufre"
+  "entity.desafionaves.gusano_azufre": "Gusano de azufre",
+  "entity.desafionaves.dragon": "Dragón",
+  "item.desafionaves.huevo_dragon": "Huevo de dragón"
 }

@@ -72,6 +72,7 @@ public class NavesMod {
                         out.accept(COMBUSTIBLE.get());
                         out.accept(PLATAFORMA_ITEM.get());
                         for (var item : com.hyrostudio.naves.venus.Venus.ITEMS.getEntries()) out.accept(item.get());
+                        out.accept(com.hyrostudio.naves.dragon.Dragones.HUEVO.get());
                     }).build());
 
     private static DeferredHolder<EntityType<?>, EntityType<NaveEntity>> nave(String name, Tipo tipo) {
@@ -107,5 +108,6 @@ public class NavesMod {
         TABS.register(modBus);
         com.hyrostudio.naves.venus.Venus.registrar(modBus);
         com.hyrostudio.naves.japon.Japon.registrar(modBus);
+        com.hyrostudio.naves.dragon.Dragones.registrar(modBus);
     }
 }
