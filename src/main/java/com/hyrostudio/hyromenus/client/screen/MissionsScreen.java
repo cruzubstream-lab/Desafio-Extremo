@@ -131,11 +131,11 @@ public class MissionsScreen extends HyroScreen {
         String desc = m.description().isEmpty()
                 ? typeName(m.type()) + " " + m.amount() + "x " + targetName(m.target())
                 : m.description();
-        drawWrapped(g, desc, art.cx(), iy + Math.round(size) + 2, art.w() - 8, small, C_SUB, 2);
-
         // barra de progreso
         int bw = Math.round(art.w() * 0.84f), bh = Math.max(6, Math.round(art.h() * 0.11f));
         int bx = art.cx() - bw / 2, by = art.y() + art.h() - bh - Math.max(2, art.h() / 20);
+        int dy = iy + Math.round(size) + 2;
+        drawWrappedFit(g, desc, art.cx(), dy, art.w() - 8, small, C_SUB, by - dy - 1);
         drawBox(g, new Rect(bx, by, bw, bh), C_BORDER_DARK, 0xFF0D1114);
         int fillW = Math.round((bw - 2) * Math.min(1f, m.progress() / (float) m.amount()));
         g.fill(bx + 1, by + 1, bx + 1 + fillW, by + bh - 1, m.complete() ? 0xFF2FBF5A : 0xFF1AA9B0);
@@ -158,7 +158,7 @@ public class MissionsScreen extends HyroScreen {
         if (!m.rewards().isEmpty()) {
             lines.add(Component.literal("§6Recompensa:"));
             for (ItemStack s : m.rewards()) {
-                if (s.getItem() != Items.AIR) lines.add(Component.literal("§e  " + s.getCount() + "x " + s.getHoverName().getString()));
+                if (s.getItem() != Items.AIR) lines.add(Component.literal("§e  " + (s.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME) ? "" : s.getCount() + "x ") + s.getHoverName().getString()));
             }
         }
         if (m.repeatable()) lines.add(Component.literal("§dRepetible"));

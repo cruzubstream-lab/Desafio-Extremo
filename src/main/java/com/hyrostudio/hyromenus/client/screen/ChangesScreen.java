@@ -54,8 +54,9 @@ public class ChangesScreen extends HyroScreen {
             float size = art.h() * 0.42f;
             int iy = art.y() + Math.round(art.h() * 0.16f);
             drawItem(g, c.icon(), art.cx() - Math.round(size / 2), iy, size);
-            drawWrapped(g, c.description(), art.cx(), iy + Math.round(size) + 3, art.w() - 8, small,
-                    c.active() ? C_SUB : C_GRAY, 3);
+            int dy = iy + Math.round(size) + 3;
+            drawWrappedFit(g, c.description(), art.cx(), dy, art.w() - 8, small,
+                    c.active() ? C_SUB : C_GRAY, art.y() + art.h() - 2 - dy);
             drawLabel(g, r, c.name(), c.active() ? (hovered ? C_CYAN : C_TEXT) : C_GRAY);
         } else {
             drawCentered(g, "?", art.cx(), art.cy(), Math.max(2f, art.h() / 25f), C_GRAY);

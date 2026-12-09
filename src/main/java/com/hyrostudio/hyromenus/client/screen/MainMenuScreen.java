@@ -93,7 +93,7 @@ public class MainMenuScreen extends HyroScreen {
 
     @Override protected String info() {
         if (waitingKey) return "Pulsa cualquier tecla...  (ESC = cancelar)";
-        return "Tecla del menú: " + ClientEvents.OPEN_MENU.getTranslatedKeyMessage().getString() + "  (clic para cambiar)";
+        return "Tecla: " + ClientEvents.OPEN_MENU.getTranslatedKeyMessage().getString() + " (clic para cambiar)";
     }
 
     @Override protected boolean isInfoClickable() { return true; }
@@ -146,7 +146,7 @@ public class MainMenuScreen extends HyroScreen {
     @Override
     protected void drawLabel(GuiGraphics g, Rect r, String text, int color) {
         float s = labelScale(r);
-        drawCentered(g, text, r.cx(), r.y() + Math.round(r.h() * 0.90f), s, color);
+        drawCenteredFit(g, text, r.cx(), r.y() + Math.round(r.h() * 0.90f), s, Math.round(r.w() * 0.88f), color);
     }
 
     private String stat(int i) {
@@ -156,14 +156,17 @@ public class MainMenuScreen extends HyroScreen {
                 if (!ClientData.missionsEnabled) yield "Desactivadas";
                 long ready = ClientData.MISSIONS.stream().filter(m -> m.complete() && !m.claimed()).count();
                 long done = ClientData.MISSIONS.stream().filter(ClientData.Mission::claimed).count();
-                yield ready > 0 ? "¡" + ready + " por reclamar!" : done + "/" + ClientData.MISSIONS.size() + " completadas";
+                yield ready > 0 ? "¡" + ready + " listas!" : done + "/" + ClientData.MISSIONS.size() + " hechas";
             }
             case 1 -> ClientData.changesActive + " activos";
             case 2 -> {
                 int dia = com.hyrostudio.hyromenus.client.ClientEvento.num("dia", 0);
                 yield dia > 0 ? "Día " + dia + " de 7" : "Los 7 días";
             }
-            default -> "Te quedan " + com.hyrostudio.hyromenus.client.ClientEvento.num("vidas", 3);
+            default -> {
+                int v = com.hyrostudio.hyromenus.client.ClientEvento.num("vidas", 3);
+                yield v + (v == 1 ? " vida" : " vidas");
+            }
         };
     }
 
@@ -180,7 +183,7 @@ public class MainMenuScreen extends HyroScreen {
         String st = stat(i);
         int color = i == 0 && st.startsWith("¡") ? C_GREEN : i == 1 ? C_RED : i >= 2 ? 0xFFFFC21A : C_SUB;
         float ss = Math.max(0.75f, Math.min(1.6f, art.w() / 130f));
-        drawCentered(g, fit(st, (int) (art.w() / ss)), art.cx(), art.y() + art.h() - Math.round(art.h() * 0.1f), ss, color);
+        drawCenteredFit(g, st, art.cx(), art.y() + art.h() - Math.round(art.h() * 0.1f), ss, Math.round(art.w() * 0.92f), color);
         drawLabel(g, r, NAMES[i], hovered ? C_CYAN : C_TEXT);
     }
 

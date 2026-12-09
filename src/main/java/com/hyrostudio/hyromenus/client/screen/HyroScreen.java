@@ -323,7 +323,9 @@ public abstract class HyroScreen extends Screen {
 
     protected void drawLabel(GuiGraphics g, Rect r, String text, int color) {
         float s = labelScale(r);
-        drawCentered(g, fit(text, (int) ((r.w() - 6) / s)), r.cx(), r.y() + Math.round(r.h() * 0.88f), s, color);
+        int w = font.width(text), max = r.w() - 6;
+        if (w > 0 && w * s > max) s = Math.max(s * 0.55f, max / (float) w);
+        drawCentered(g, fit(text, (int) (max / s)), r.cx(), r.y() + Math.round(r.h() * 0.88f), s, color);
     }
 
     protected void drawBox(GuiGraphics g, Rect r, int border, int fill) {
@@ -336,6 +338,13 @@ public abstract class HyroScreen extends Screen {
         return font.plainSubstrByWidth(text, Math.max(0, maxWidth - font.width("..."))) + "...";
     }
 
+    /** Centrado que se encoge para no pasar de maxWidth. */
+    protected void drawCenteredFit(GuiGraphics g, String text, int cx, int cy, float scale, int maxWidth, int color) {
+        int w = font.width(text);
+        if (w > 0 && w * scale > maxWidth) scale = maxWidth / (float) w;
+        drawCentered(g, text, cx, cy, scale, color);
+    }
+
     protected void drawCentered(GuiGraphics g, String text, int cx, int cy, float scale, int color) {
         g.pose().pushPose();
         g.pose().translate(cx, cy - 4 * scale, 200);
@@ -345,6 +354,9 @@ public abstract class HyroScreen extends Screen {
     }
 
     protected void drawLeft(GuiGraphics g, String text, int x, int cy, float scale, int color, int maxWidth) {
+        // si no cabe, primero se encoge (hasta el 55%) y solo despues se recorta
+        int w = font.width(text);
+        if (w * scale > maxWidth && w > 0) scale = Math.max(scale * 0.55f, maxWidth / (float) w);
         String t = fit(text, (int) (maxWidth / scale));
         g.pose().pushPose();
         g.pose().translate(x, cy - 4 * scale, 200);
@@ -354,6 +366,19 @@ public abstract class HyroScreen extends Screen {
     }
 
     /** Texto partido en varias lineas, centrado. Devuelve la altura usada. */
+    /** Texto partido que cabe en un alto maximo: encoge la letra (hasta 0.45) antes de cortar lineas. */
+    protected int drawWrappedFit(GuiGraphics g, String text, int cx, int y, int maxWidth, float scale, int color, int maxHeight) {
+        if (maxHeight <= 0) return 0;
+        float s = scale;
+        while (s > 0.45f) {
+            int n = font.split(Component.literal(text), (int) (maxWidth / s)).size();
+            if (n * Math.round(10 * s) <= maxHeight) break;
+            s -= 0.05f;
+        }
+        int lh = Math.max(1, Math.round(10 * s));
+        return drawWrapped(g, text, cx, y, maxWidth, s, color, Math.max(1, maxHeight / lh));
+    }
+
     protected int drawWrapped(GuiGraphics g, String text, int cx, int y, int maxWidth, float scale, int color, int maxLines) {
         var lines = font.split(Component.literal(text), (int) (maxWidth / scale));
         int lh = Math.round(10 * scale);
