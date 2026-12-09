@@ -505,7 +505,11 @@ public final class EventoManager {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         EventoState s = EventoState.get(p.server);
         var vs = com.hyrostudio.hyromenus.VidasState.get(p.server);
-        if (vs.reinicio.getOrDefault(p.getUUID(), 0) != s.reinicio) {   // el evento se reinicio: vidas llenas (una sola vez)
+        if (!vs.reinicio.containsKey(p.getUUID())) {
+            // primera vez con el guardado nuevo: se respetan las vidas que ya tenia (no se rellenan)
+            vs.reinicio.put(p.getUUID(), s.reinicio);
+            vs.setDirty();
+        } else if (vs.reinicio.get(p.getUUID()) != s.reinicio) {   // el evento se reinicio: vidas llenas (una sola vez)
             vs.reinicio.put(p.getUUID(), s.reinicio);
             vs.setDirty();
             if (!p.hasPermissions(2) || !p.isCreative()) {
