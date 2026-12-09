@@ -231,11 +231,15 @@ public final class DifficultyManager {
     }
 
     private static Integer pickNext(DifficultyState state) {
-        List<Integer> remaining = new ArrayList<>();
+        // alternados: 1º malo, 2º bueno, 3º malo... (5 malos y 5 buenos al dia)
+        boolean quiereBueno = state.today % 2 == 1;
+        List<Integer> remaining = new ArrayList<>(), otros = new ArrayList<>();
         for (JsonObject c : DifficultyConfig.CHANGES) {
             int n = c.get("n").getAsInt();
-            if (!state.active.contains(n)) remaining.add(n);
+            if (state.active.contains(n)) continue;
+            (DifficultyConfig.esBueno(c) == quiereBueno ? remaining : otros).add(n);
         }
+        if (remaining.isEmpty()) remaining = otros;
         if (remaining.isEmpty()) return null;
         return DifficultyConfig.randomOrder ? remaining.get(RNG.nextInt(remaining.size())) : remaining.get(0);
     }
@@ -258,6 +262,21 @@ public final class DifficultyManager {
     private static void announce(MinecraftServer server, JsonObject change, DifficultyState state) {
         String name = change.get("name").getAsString();
         String desc = change.has("description") ? change.get("description").getAsString() : "";
+        if (DifficultyConfig.esBueno(change)) {
+            server.getPlayerList().broadcastSystemMessage(Component.literal(
+                    "§8§m                                        §r\n"
+                            + "§a§l✦ NUEVO CAMBIO BUENO ✦\n"
+                            + "§2§l" + name + "\n"
+                            + "§7" + desc + "\n"
+                            + "§8§m                                        "), false);
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 60, 20));
+                p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("§a" + name)));
+                p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("§7" + desc)));
+                p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 0.8F, 1.2F);
+            }
+            return;
+        }
         server.getPlayerList().broadcastSystemMessage(Component.literal(
                 "§8§m                                        §r\n"
                         + "§4§l⚠ NUEVO CAMBIO DE DIFICULTAD ⚠\n"
@@ -297,8 +316,8 @@ public final class DifficultyManager {
 
     private static void applyMob(Mob mob, boolean fresh) {
         Effects fx = effects;
-        setModifier(mob, Attributes.MAX_HEALTH, MOD_HEALTH, fx.mobHealth, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        setModifier(mob, Attributes.MOVEMENT_SPEED, MOD_SPEED, fx.mobSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        setModifier(mob, Attributes.MAX_HEALTH, MOD_HEALTH, Math.max(-0.7, fx.mobHealth), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        setModifier(mob, Attributes.MOVEMENT_SPEED, MOD_SPEED, Math.max(-0.5, fx.mobSpeed), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         setModifier(mob, Attributes.FOLLOW_RANGE, MOD_FOLLOW, fx.mobFollow, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         if (fresh) mob.setHealth(mob.getMaxHealth());
         for (Map.Entry<String, Integer> en : fx.mobEffects.entrySet()) {
@@ -351,7 +370,7 @@ public final class DifficultyManager {
         double minHp = DifficultyConfig.minHearts * 2.0;
         double heartsHp = Math.max(fx.playerHearts * 2.0, minHp - 20.0);
         setModifier(p, Attributes.MAX_HEALTH, MOD_HEARTS, Math.min(0, heartsHp), AttributeModifier.Operation.ADD_VALUE);
-        setModifier(p, Attributes.ARMOR, MOD_ARMOR, Math.max(-0.9, Math.min(0, fx.armor)), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        setModifier(p, Attributes.ARMOR, MOD_ARMOR, Math.max(-0.9, Math.min(1.0, fx.armor)), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
     }
 
@@ -413,13 +432,13 @@ public final class DifficultyManager {
         if (!(event.getEntity() instanceof ServerPlayer p) || exempt(p)) return;
         Effects fx = effects;
         DamageSource src = event.getSource();
-        double mult = 1.0 + Math.max(0, fx.playerDamage);
-        if (src.is(DamageTypeTags.IS_FALL)) mult *= 1.0 + Math.max(0, fx.fallDamage);
-        if (src.is(DamageTypeTags.IS_FIRE)) mult *= 1.0 + Math.max(0, fx.fireDamage);
+        double mult = 1.0 + Math.max(-0.7, fx.playerDamage);
+        if (src.is(DamageTypeTags.IS_FALL)) mult *= 1.0 + Math.max(-0.9, fx.fallDamage);
+        if (src.is(DamageTypeTags.IS_FIRE)) mult *= 1.0 + Math.max(-0.9, fx.fireDamage);
 
         Entity attacker = src.getEntity();
         if (attacker instanceof Mob mob && isAffectedMob(mob)) {
-            mult *= 1.0 + Math.max(0, fx.mobDamage);
+            mult *= 1.0 + Math.max(-0.7, fx.mobDamage);
             if (fx.spiderPoison && attacker instanceof Spider) p.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
             if (fx.zombieHunger && attacker instanceof Zombie) p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 1));
             if (fx.skeletonWither && attacker instanceof AbstractSkeleton && src.getDirectEntity() instanceof AbstractArrow) {

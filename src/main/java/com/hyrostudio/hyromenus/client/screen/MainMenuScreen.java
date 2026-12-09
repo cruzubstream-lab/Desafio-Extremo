@@ -16,12 +16,13 @@ import java.util.List;
 
 /** Menu principal (tecla G): Misiones y Cambios de dificultad (las recetas se quitaron en la 1.2.0). */
 public class MainMenuScreen extends HyroScreen {
-    private static final String[] NAMES = {"Misiones", "Cambios", "Calendario"};
+    private static final String[] NAMES = {"Misiones", "Cambios", "Calendario", "Vidas"};
     /** Iconos dibujados por HyroStudio (textures/gui/icon_*.png, 256x256). */
     private static final ResourceLocation[] ICONS = {
             ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_misiones.png"),
             ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_cambios.png"),
-            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_calendario.png")};
+            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_calendario.png"),
+            ResourceLocation.fromNamespaceAndPath(HyroMenus.MODID, "textures/gui/icon_vidas.png")};
 
     public MainMenuScreen() {
         super(Component.literal("Menú"), null);
@@ -120,13 +121,13 @@ public class MainMenuScreen extends HyroScreen {
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
-    @Override protected int itemCount() { return 3; }
+    @Override protected int itemCount() { return 4; }
     @Override protected boolean paged() { return false; }
 
     @Override
     protected Rect cardRect(int slot) {
         // tres tarjetas: misiones, cambios y calendario
-        int[][] x = {{200, 600}, {630, 1030}, {1060, 1460}};
+        int[][] x = {{160, 460}, {480, 780}, {800, 1100}, {1120, 1420}};
         return rect(x[slot][0], 260, x[slot][1], 820);
     }
 
@@ -158,10 +159,11 @@ public class MainMenuScreen extends HyroScreen {
                 yield ready > 0 ? "¡" + ready + " por reclamar!" : done + "/" + ClientData.MISSIONS.size() + " completadas";
             }
             case 1 -> ClientData.changesActive + " activos";
-            default -> {
+            case 2 -> {
                 int dia = com.hyrostudio.hyromenus.client.ClientEvento.num("dia", 0);
                 yield dia > 0 ? "Día " + dia + " de 7" : "Los 7 días";
             }
+            default -> "Te quedan " + com.hyrostudio.hyromenus.client.ClientEvento.num("vidas", 3);
         };
     }
 
@@ -176,7 +178,7 @@ public class MainMenuScreen extends HyroScreen {
         g.blit(ICONS[i], ix, iy, size, size, 0, 0, 256, 256, 256, 256);
         RenderSystem.disableBlend();
         String st = stat(i);
-        int color = i == 0 && st.startsWith("¡") ? C_GREEN : i == 1 ? C_RED : i == 2 ? 0xFFFFC21A : C_SUB;
+        int color = i == 0 && st.startsWith("¡") ? C_GREEN : i == 1 ? C_RED : i >= 2 ? 0xFFFFC21A : C_SUB;
         float ss = Math.max(0.75f, Math.min(1.6f, art.w() / 130f));
         drawCentered(g, fit(st, (int) (art.w() / ss)), art.cx(), art.y() + art.h() - Math.round(art.h() * 0.1f), ss, color);
         drawLabel(g, r, NAMES[i], hovered ? C_CYAN : C_TEXT);
@@ -187,7 +189,8 @@ public class MainMenuScreen extends HyroScreen {
         switch (i) {
             case 0 -> lines.add(Component.literal(ClientData.missionsEnabled ? "Completa misiones y gana recompensas" : "§cLas misiones están desactivadas"));
             case 1 -> lines.add(Component.literal("§cCambios de dificultad activos"));
-            default -> lines.add(Component.literal("§6Calendario del evento: los 7 días"));
+            case 2 -> lines.add(Component.literal("§6Calendario del evento: los 7 días"));
+            default -> lines.add(Component.literal("§6Vidas de todos: quién sigue vivo y quién está eliminado"));
         }
     }
 
@@ -196,7 +199,8 @@ public class MainMenuScreen extends HyroScreen {
         switch (i) {
             case 0 -> minecraft.setScreen(new MissionsScreen(this));
             case 1 -> minecraft.setScreen(new ChangesScreen(this));
-            default -> send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "calendario");
+            case 2 -> send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "calendario");
+            default -> send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "vidas");
         }
     }
 

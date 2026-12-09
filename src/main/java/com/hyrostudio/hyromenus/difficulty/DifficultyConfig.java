@@ -23,11 +23,11 @@ public final class DifficultyConfig {
     private DifficultyConfig() {}
 
     /** Sube este numero cuando cambien los cambios por defecto: las configs viejas se regeneran. */
-    private static final int VERSION = 5;
+    private static final int VERSION = 6;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
     public static int minMinutes = 20;
-    public static int maxMinutes = 50;
+    public static int maxMinutes = 35;
     public static int maxPerDay = 10;
     public static String timezone = "America/New_York";
     public static boolean randomOrder = false;
@@ -54,7 +54,7 @@ public final class DifficultyConfig {
                 root = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
             }
             minMinutes = Math.max(1, num(root, "min_minutos", 20));
-            maxMinutes = Math.max(minMinutes, num(root, "max_minutos", 50));
+            maxMinutes = Math.max(minMinutes, num(root, "max_minutos", 35));
             maxPerDay = Math.max(1, num(root, "max_por_dia", 10));
             timezone = root.has("zona_horaria") ? root.get("zona_horaria").getAsString() : "America/New_York";
             randomOrder = root.has("orden_aleatorio") && root.get("orden_aleatorio").getAsBoolean();
@@ -124,7 +124,7 @@ public final class DifficultyConfig {
                 + "player_effects y mob_effects ({\"minecraft:weakness\": 0} = efecto y nivel-1).");
         r.addProperty("version", VERSION);
         r.addProperty("min_minutos", 20);
-        r.addProperty("max_minutos", 50);
+        r.addProperty("max_minutos", 35);
         r.addProperty("max_por_dia", 10);
         r.addProperty("zona_horaria", "America/New_York");
         r.addProperty("orden_aleatorio", false);
@@ -209,7 +209,87 @@ public final class DifficultyConfig {
         c.add(ch("Sangre Fría IV", "Los monstruos tienen el doble de vida.", "minecraft:wither_skeleton_skull", "mob_health", 1.0));
         c.add(ch("Garras Afiladas V", "Los monstruos hacen +75% de daño y tienen Fuerza III.", "minecraft:diamond_sword", "mob_damage", 0.75, "mob_effects", "minecraft:strength:2"));
         c.add(ch("Noche Eterna", "El sol no vuelve a salir.", "minecraft:clock", "eternal_night", true));
+        // ---- 70 cambios BUENOS (salen 5 buenos y 5 malos al dia, alternados)
+        c.add(bueno(ch("✦ Bendición de Amaterasu", "Prisa I para todos.", "minecraft:golden_pickaxe", "player_effects", "minecraft:haste:0")));
+        c.add(bueno(ch("✦ Pies de Hermes", "Velocidad I para todos.", "minecraft:feather", "player_effects", "minecraft:speed:0")));
+        c.add(bueno(ch("✦ Ojos de búho", "Visión nocturna para todos.", "minecraft:spider_eye", "player_effects", "minecraft:night_vision:0")));
+        c.add(bueno(ch("✦ Suerte del gato dorado", "Suerte I: mejor botín al pescar y en cofres.", "minecraft:rabbit_foot", "player_effects", "minecraft:luck:0")));
+        c.add(bueno(ch("✦ Saltos de grulla", "Salto mejorado I para todos.", "minecraft:slime_ball", "player_effects", "minecraft:jump_boost:0")));
+        c.add(bueno(ch("✦ Piel de dragón", "Resistencia al fuego para todos.", "minecraft:magma_cream", "player_effects", "minecraft:fire_resistance:0")));
+        c.add(bueno(ch("✦ Pulmones de kappa", "Respiración acuática para todos.", "minecraft:pufferfish", "player_effects", "minecraft:water_breathing:0")));
+        c.add(bueno(ch("✦ Gracia del delfín", "Nadas mucho más rápido.", "minecraft:heart_of_the_sea", "player_effects", "minecraft:dolphins_grace:0")));
+        c.add(bueno(ch("✦ Escudo del monje", "-15% de daño recibido.", "minecraft:shield", "player_damage", -0.15)));
+        c.add(bueno(ch("✦ Caída de pluma", "-50% de daño por caída.", "minecraft:feather", "fall_damage", -0.5)));
+        c.add(bueno(ch("✦ Llamas domadas", "-40% de daño por fuego.", "minecraft:blaze_powder", "fire_damage", -0.4)));
+        c.add(bueno(ch("✦ Monstruos débiles", "Los monstruos tienen -20% de vida.", "minecraft:rotten_flesh", "mob_health", -0.2)));
+        c.add(bueno(ch("✦ Garras romas", "Los monstruos hacen -20% de daño.", "minecraft:bone", "mob_damage", -0.2)));
+        c.add(bueno(ch("✦ Monstruos lentos", "Los monstruos van un 15% más lentos.", "minecraft:cobweb", "mob_speed", -0.15)));
+        c.add(bueno(ch("✦ Armadura bendita", "+20% de armadura para todos.", "minecraft:iron_chestplate", "armor", 0.2)));
+        c.add(bueno(ch("✦ Corazón del samurái", "+1 corazón de vida máxima.", "minecraft:golden_apple", "player_hearts", 1)));
+        c.add(bueno(ch("✦ Fuerza del oni amigo", "Fuerza I para todos.", "minecraft:iron_sword", "player_effects", "minecraft:strength:0")));
+        c.add(bueno(ch("✦ Piel de piedra", "Resistencia I para todos.", "minecraft:stone", "player_effects", "minecraft:resistance:0")));
+        c.add(bueno(ch("✦ Héroe de la aldea", "Los aldeanos te hacen descuentos.", "minecraft:emerald", "player_effects", "minecraft:hero_of_the_village:0")));
+        c.add(bueno(ch("✦ Poder del conducto", "Respiras, ves y minas rápido bajo el agua.", "minecraft:conduit", "player_effects", "minecraft:conduit_power:0")));
+        c.add(bueno(ch("✦ Viento del este", "Velocidad I y salto mejorado I.", "minecraft:phantom_membrane", "player_effects", "minecraft:speed:0", "player_effects", "minecraft:jump_boost:0")));
+        c.add(bueno(ch("✦ Minero imperial", "Prisa I y visión nocturna.", "minecraft:iron_pickaxe", "player_effects", "minecraft:haste:0", "player_effects", "minecraft:night_vision:0")));
+        c.add(bueno(ch("✦ Sangre de tortuga", "-10% de daño recibido y +10% de armadura.", "minecraft:turtle_helmet", "player_damage", -0.1, "armor", 0.1)));
+        c.add(bueno(ch("✦ Sol de la mañana", "Los monstruos tienen -10% de vida y hacen -10% de daño.", "minecraft:sunflower", "mob_health", -0.1, "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Bendición del bambú", "+1 corazón y -25% de daño por caída.", "minecraft:bamboo", "player_hearts", 1, "fall_damage", -0.25)));
+        c.add(bueno(ch("✦ Paz del jardín zen", "Los monstruos van más lentos y pegan menos.", "minecraft:cherry_sapling", "mob_speed", -0.1, "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Abrazo del fénix", "Resistencia al fuego y -20% de daño por fuego.", "minecraft:fire_charge", "player_effects", "minecraft:fire_resistance:0", "fire_damage", -0.2)));
+        c.add(bueno(ch("✦ Guerrero del alba", "Fuerza I y +10% de armadura.", "minecraft:golden_sword", "player_effects", "minecraft:strength:0", "armor", 0.1)));
+        c.add(bueno(ch("✦ Escamas de ryū", "+15% de armadura y resistencia al fuego.", "minecraft:turtle_scute", "armor", 0.15, "player_effects", "minecraft:fire_resistance:0")));
+        c.add(bueno(ch("✦ Hijo del mar", "Respiración acuática y gracia del delfín.", "minecraft:nautilus_shell", "player_effects", "minecraft:water_breathing:0", "player_effects", "minecraft:dolphins_grace:0")));
+        c.add(bueno(ch("✦ Luz de la luna llena", "Prisa I. -10% de daño recibido.", "minecraft:golden_pickaxe", "player_effects", "minecraft:haste:0", "player_damage", -0.1)));
+        c.add(bueno(ch("✦ Té del maestro", "Velocidad I. +10% de armadura.", "minecraft:sugar", "player_effects", "minecraft:speed:0", "armor", 0.1)));
+        c.add(bueno(ch("✦ Incienso sagrado", "Visión nocturna. +1 corazón de vida máxima.", "minecraft:golden_carrot", "player_effects", "minecraft:night_vision:0", "player_hearts", 1)));
+        c.add(bueno(ch("✦ Amuleto omamori", "Suerte I. Monstruos pegan -10%.", "minecraft:rabbit_foot", "player_effects", "minecraft:luck:0", "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Campanas del templo", "Salto mejorado I. Monstruos -10% más lentos.", "minecraft:slime_ball", "player_effects", "minecraft:jump_boost:0", "mob_speed", -0.1)));
+        c.add(bueno(ch("✦ Lluvia de pétalos", "Resistencia I. Monstruos con -10% de vida.", "minecraft:iron_ingot", "player_effects", "minecraft:resistance:0", "mob_health", -0.1)));
+        c.add(bueno(ch("✦ Espíritu del zorro", "Fuerza I. -30% de daño por caída.", "minecraft:blaze_rod", "player_effects", "minecraft:strength:0", "fall_damage", -0.3)));
+        c.add(bueno(ch("✦ Canto de la grulla", "Resistencia al fuego. -10% de daño recibido.", "minecraft:magma_cream", "player_effects", "minecraft:fire_resistance:0", "player_damage", -0.1)));
+        c.add(bueno(ch("✦ Sake bendito", "Respiración acuática. +10% de armadura.", "minecraft:pufferfish", "player_effects", "minecraft:water_breathing:0", "armor", 0.1)));
+        c.add(bueno(ch("✦ Linterna de papel", "Héroe de la aldea. +1 corazón de vida máxima.", "minecraft:emerald", "player_effects", "minecraft:hero_of_the_village:0", "player_hearts", 1)));
+        c.add(bueno(ch("✦ Rocío de la montaña", "Prisa I. Monstruos pegan -10%.", "minecraft:golden_pickaxe", "player_effects", "minecraft:haste:0", "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Brisa de cerezos", "Velocidad I. Monstruos -10% más lentos.", "minecraft:sugar", "player_effects", "minecraft:speed:0", "mob_speed", -0.1)));
+        c.add(bueno(ch("✦ Tambores taiko", "Visión nocturna. Monstruos con -10% de vida.", "minecraft:golden_carrot", "player_effects", "minecraft:night_vision:0", "mob_health", -0.1)));
+        c.add(bueno(ch("✦ Sello del emperador", "Suerte I. -30% de daño por caída.", "minecraft:rabbit_foot", "player_effects", "minecraft:luck:0", "fall_damage", -0.3)));
+        c.add(bueno(ch("✦ Kimono de seda", "Salto mejorado I. -10% de daño recibido.", "minecraft:slime_ball", "player_effects", "minecraft:jump_boost:0", "player_damage", -0.1)));
+        c.add(bueno(ch("✦ Arroz de la cosecha", "Resistencia I. +10% de armadura.", "minecraft:iron_ingot", "player_effects", "minecraft:resistance:0", "armor", 0.1)));
+        c.add(bueno(ch("✦ Agua del manantial", "Fuerza I. +1 corazón de vida máxima.", "minecraft:blaze_rod", "player_effects", "minecraft:strength:0", "player_hearts", 1)));
+        c.add(bueno(ch("✦ Danza del león", "Resistencia al fuego. Monstruos pegan -10%.", "minecraft:magma_cream", "player_effects", "minecraft:fire_resistance:0", "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Pluma del tengu", "Respiración acuática. Monstruos -10% más lentos.", "minecraft:pufferfish", "player_effects", "minecraft:water_breathing:0", "mob_speed", -0.1)));
+        c.add(bueno(ch("✦ Flor de loto", "Héroe de la aldea. Monstruos con -10% de vida.", "minecraft:emerald", "player_effects", "minecraft:hero_of_the_village:0", "mob_health", -0.1)));
+        c.add(bueno(ch("✦ Fuego del farol", "Prisa I. -30% de daño por caída.", "minecraft:golden_pickaxe", "player_effects", "minecraft:haste:0", "fall_damage", -0.3)));
+        c.add(bueno(ch("✦ Abanico del viento", "Velocidad I. -10% de daño recibido.", "minecraft:sugar", "player_effects", "minecraft:speed:0", "player_damage", -0.1)));
+        c.add(bueno(ch("✦ Perla del dragón", "Visión nocturna. +10% de armadura.", "minecraft:golden_carrot", "player_effects", "minecraft:night_vision:0", "armor", 0.1)));
+        c.add(bueno(ch("✦ Katana pulida", "Suerte I. +1 corazón de vida máxima.", "minecraft:rabbit_foot", "player_effects", "minecraft:luck:0", "player_hearts", 1)));
+        c.add(bueno(ch("✦ Raíz de jengibre", "Salto mejorado I. Monstruos pegan -10%.", "minecraft:slime_ball", "player_effects", "minecraft:jump_boost:0", "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Luciérnagas del río", "Resistencia I. Monstruos -10% más lentos.", "minecraft:iron_ingot", "player_effects", "minecraft:resistance:0", "mob_speed", -0.1)));
+        c.add(bueno(ch("✦ Escudo de bambú", "Fuerza I. Monstruos con -10% de vida.", "minecraft:blaze_rod", "player_effects", "minecraft:strength:0", "mob_health", -0.1)));
+        c.add(bueno(ch("✦ Arco del cazador", "Resistencia al fuego. -30% de daño por caída.", "minecraft:magma_cream", "player_effects", "minecraft:fire_resistance:0", "fall_damage", -0.3)));
+        c.add(bueno(ch("✦ Huella del monje", "Respiración acuática. -10% de daño recibido.", "minecraft:pufferfish", "player_effects", "minecraft:water_breathing:0", "player_damage", -0.1)));
+        c.add(bueno(ch("✦ Estrella fugaz", "Héroe de la aldea. +10% de armadura.", "minecraft:emerald", "player_effects", "minecraft:hero_of_the_village:0", "armor", 0.1)));
+        c.add(bueno(ch("✦ Jardín de piedras", "Prisa I. +1 corazón de vida máxima.", "minecraft:golden_pickaxe", "player_effects", "minecraft:haste:0", "player_hearts", 1)));
+        c.add(bueno(ch("✦ Puente rojo", "Velocidad I. Monstruos pegan -10%.", "minecraft:sugar", "player_effects", "minecraft:speed:0", "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Niebla del valle", "Visión nocturna. Monstruos -10% más lentos.", "minecraft:golden_carrot", "player_effects", "minecraft:night_vision:0", "mob_speed", -0.1)));
+        c.add(bueno(ch("✦ Koi dorado", "Suerte I. Monstruos con -10% de vida.", "minecraft:rabbit_foot", "player_effects", "minecraft:luck:0", "mob_health", -0.1)));
+        c.add(bueno(ch("✦ Origami mágico", "Salto mejorado I. -30% de daño por caída.", "minecraft:slime_ball", "player_effects", "minecraft:jump_boost:0", "fall_damage", -0.3)));
+        c.add(bueno(ch("✦ Pergamino antiguo", "Resistencia I. -10% de daño recibido.", "minecraft:iron_ingot", "player_effects", "minecraft:resistance:0", "player_damage", -0.1)));
+        c.add(bueno(ch("✦ Té de jazmín", "Fuerza I. +10% de armadura.", "minecraft:blaze_rod", "player_effects", "minecraft:strength:0", "armor", 0.1)));
+        c.add(bueno(ch("✦ Montaña sagrada", "Resistencia al fuego. +1 corazón de vida máxima.", "minecraft:magma_cream", "player_effects", "minecraft:fire_resistance:0", "player_hearts", 1)));
+        c.add(bueno(ch("✦ Faro del puerto", "Respiración acuática. Monstruos pegan -10%.", "minecraft:pufferfish", "player_effects", "minecraft:water_breathing:0", "mob_damage", -0.1)));
+        c.add(bueno(ch("✦ Último amanecer", "Héroe de la aldea. Monstruos -10% más lentos.", "minecraft:emerald", "player_effects", "minecraft:hero_of_the_village:0", "mob_speed", -0.1)));
         r.add("cambios", c);
         return r;
+    }
+
+    private static JsonObject bueno(JsonObject o) {
+        o.addProperty("bueno", true);
+        return o;
+    }
+
+    public static boolean esBueno(JsonObject o) {
+        return o.has("bueno") && o.get("bueno").getAsBoolean();
     }
 }

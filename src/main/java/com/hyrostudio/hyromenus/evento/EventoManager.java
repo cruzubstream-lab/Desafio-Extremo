@@ -176,6 +176,12 @@ public final class EventoManager {
             if (ahora() >= s.proximaGlobalEn) iniciarSiguienteGlobal(server, s);
             return;
         }
+        // mision por etiqueta (la pone otro mod, p. ej. "dragon_nivel3" al evolucionar el dragon a nivel 3)
+        if ("etiqueta".equals(ServerLogic.str(g, "type", ""))) {
+            String tag = ServerLogic.str(g, "target", "");
+            for (ServerPlayer p : server.getPlayerList().getPlayers())
+                if (p.getTags().contains(tag) && !s.globalCompletada.contains(p.getUUID())) sumar(p, "etiqueta", t -> true, 1);
+        }
         if (ahora() >= s.globalFin) {
             terminarGlobal(server, s, g);
             return;
@@ -265,6 +271,7 @@ public final class EventoManager {
 
     /** Texto de la tarea. Los nombres van como traducibles: cada jugador los ve en su idioma (español). */
     static net.minecraft.network.chat.MutableComponent tarea(JsonObject g) {
+        if (g.has("texto")) return Component.literal(g.get("texto").getAsString());
         String tipo = ServerLogic.str(g, "type", "");
         String verbo = switch (tipo) {
             case "kill" -> "Mata";

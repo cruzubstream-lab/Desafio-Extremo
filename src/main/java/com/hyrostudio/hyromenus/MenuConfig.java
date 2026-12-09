@@ -70,6 +70,11 @@ public final class MenuConfig {
                 root.addProperty("premios_xp_v1", true);
                 save();
             }
+            if (!root.has("misiones_extra_v1")) {
+                for (JsonElement e : misionesExtra()) missions().add(e);
+                root.addProperty("misiones_extra_v1", true);
+                save();
+            }
             String msg = missions().size() + " misiones y " + recipes().size() + " recetas cargadas.";
             HyroMenus.LOGGER.info("[HyroMenus] {}", msg);
             return msg;
@@ -228,6 +233,33 @@ public final class MenuConfig {
         a.add(dia(newMission("dia7_exterminador", "Exterminador", "Mata 50 mobs de cualquier tipo", "kill", "*", 50, "minecraft:iron_sword", stacks(stack("minecraft:enchanted_golden_apple", 1)), false), 7));
         a.add(dia(newMission("dia7_endermen", "Endermen", "Mata 15 endermen", "kill", "minecraft:enderman", 15, "minecraft:enderman_spawn_egg", stacks(stack("minecraft:ender_eye", 4)), false), 7));
         a.add(dia(newMission("dia7_tesoro_final", "Tesoro final", "Entrega 16 diamantes", "collect", "minecraft:diamond", 16, "minecraft:diamond", stacks(stack("minecraft:enchanted_golden_apple", 1)), false), 7));
+        return a;
+    }
+
+    /** 3 misiones diarias mas para cada dia (premio en XP). */
+    static JsonArray misionesExtra() {
+        JsonArray a = new JsonArray();
+        a.add(dia(newMission("dia1_pescador", "Pescador", "Pesca y entrega 10 bacalaos", "collect", "minecraft:cod", 10, "minecraft:cod", premioXp(3), false), 1));
+        a.add(dia(newMission("dia1_antorchas", "Antorchas", "Craftea 64 antorchas", "craft", "minecraft:torch", 64, "minecraft:torch", premioXp(3), false), 1));
+        a.add(dia(newMission("dia1_esqueletos", "Esqueletos", "Mata 10 esqueletos", "kill", "minecraft:skeleton", 10, "minecraft:skeleton_spawn_egg", premioXp(3), false), 1));
+        a.add(dia(newMission("dia2_panadero", "Panadero", "Craftea 32 panes", "craft", "minecraft:bread", 32, "minecraft:bread", premioXp(3), false), 2));
+        a.add(dia(newMission("dia2_lana", "Lana", "Entrega 32 de lana blanca", "collect", "minecraft:white_wool", 32, "minecraft:white_wool", premioXp(3), false), 2));
+        a.add(dia(newMission("dia2_cobre", "Cobre", "Mina 32 menas de cobre", "mine", "minecraft:copper_ore", 32, "minecraft:raw_copper", premioXp(3), false), 2));
+        a.add(dia(newMission("dia3_manzanas_para_el_dragon", "Manzanas para el dragón", "Entrega 16 manzanas", "collect", "minecraft:apple", 16, "minecraft:apple", premioXp(4), false), 3));
+        a.add(dia(newMission("dia3_redstone", "Redstone", "Mina 24 menas de redstone", "mine", "minecraft:redstone_ore", 24, "minecraft:redstone", premioXp(4), false), 3));
+        a.add(dia(newMission("dia3_zombis", "Zombis", "Mata 20 zombis", "kill", "minecraft:zombie", 20, "minecraft:zombie_spawn_egg", premioXp(4), false), 3));
+        a.add(dia(newMission("dia4_cristal", "Cristal", "Craftea 32 bloques de cristal", "craft", "minecraft:glass", 32, "minecraft:glass", premioXp(4), false), 4));
+        a.add(dia(newMission("dia4_brujas", "Brujas", "Mata 3 brujas", "kill", "minecraft:witch", 3, "minecraft:witch_spawn_egg", premioXp(4), false), 4));
+        a.add(dia(newMission("dia4_lapislazuli", "Lapislázuli", "Mina 16 menas de lapislázuli", "mine", "minecraft:lapis_ore", 16, "minecraft:lapis_lazuli", premioXp(4), false), 4));
+        a.add(dia(newMission("dia5_basalto", "Basalto", "Mina 64 de basalto", "mine", "minecraft:basalt", 64, "minecraft:basalt", premioXp(5), false), 5));
+        a.add(dia(newMission("dia5_piglins", "Piglins", "Mata 10 piglins zombificados", "kill", "minecraft:zombified_piglin", 10, "minecraft:zombified_piglin_spawn_egg", premioXp(5), false), 5));
+        a.add(dia(newMission("dia5_verrugas", "Verrugas", "Entrega 32 verrugas del Nether", "collect", "minecraft:nether_wart", 32, "minecraft:nether_wart", premioXp(5), false), 5));
+        a.add(dia(newMission("dia6_pociones", "Pociones", "Craftea 4 soportes de pociones", "craft", "minecraft:brewing_stand", 4, "minecraft:brewing_stand", premioXp(5), false), 6));
+        a.add(dia(newMission("dia6_magma", "Magma", "Mata 10 cubos de magma", "kill", "minecraft:magma_cube", 10, "minecraft:magma_cube_spawn_egg", premioXp(5), false), 6));
+        a.add(dia(newMission("dia6_esmeraldas", "Esmeraldas", "Entrega 16 esmeraldas", "collect", "minecraft:emerald", 16, "minecraft:emerald", premioXp(5), false), 6));
+        a.add(dia(newMission("dia7_aranas_de_cueva", "Arañas de cueva", "Mata 15 arañas de cueva", "kill", "minecraft:cave_spider", 15, "minecraft:cave_spider_spawn_egg", premioXp(6), false), 7));
+        a.add(dia(newMission("dia7_diamantes_de_leyenda", "Diamantes de leyenda", "Mina 10 menas de diamante de pizarra profunda", "mine", "minecraft:deepslate_diamond_ore", 10, "minecraft:diamond", premioXp(6), false), 7));
+        a.add(dia(newMission("dia7_banquete_final", "Banquete final", "Entrega 32 filetes cocinados", "collect", "minecraft:cooked_beef", 32, "minecraft:cooked_beef", premioXp(6), false), 7));
         return a;
     }
 

@@ -32,7 +32,7 @@ public final class EventoAcciones {
         }
         MinecraftServer server = p.server;
         if (accion == ABRIR) {
-            if (!"calendario".equals(dato) && !p.hasPermissions(2)) dato = "calendario";
+            if (!"calendario".equals(dato) && !"vidas".equals(dato) && !p.hasPermissions(2)) dato = "calendario";
             EventoSync.enviar(p, dato);
             return;
         }

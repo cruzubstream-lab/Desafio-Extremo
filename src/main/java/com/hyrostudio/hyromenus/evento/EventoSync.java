@@ -12,6 +12,35 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class EventoSync {
     private EventoSync() {}
 
+    /** Todos los jugadores conocidos con sus vidas doradas (conectados o no). */
+    static JsonArray listaVidas(MinecraftServer server) {
+        var vs = com.hyrostudio.hyromenus.VidasState.get(server);
+        var ss = com.hyrostudio.hyromenus.staff.StaffState.get(server);
+        java.util.Map<java.util.UUID, String> nombres = new java.util.HashMap<>(ss.nombres);
+        for (ServerPlayer x : server.getPlayerList().getPlayers()) nombres.put(x.getUUID(), x.getGameProfile().getName());
+        java.util.Set<java.util.UUID> ids = new java.util.HashSet<>(vs.vidas.keySet());
+        for (ServerPlayer x : server.getPlayerList().getPlayers()) ids.add(x.getUUID());
+        java.util.List<JsonObject> l = new java.util.ArrayList<>();
+        for (java.util.UUID id : ids) {
+            ServerPlayer x = server.getPlayerList().getPlayer(id);
+            if (x != null && x.hasPermissions(2) && x.isCreative()) continue;   // el staff en creativo no juega
+            JsonObject j = new JsonObject();
+            String n = nombres.getOrDefault(id, id.toString().substring(0, 8));
+            int v = x != null ? com.hyrostudio.hyromenus.Lives.get(x) : vs.vidas.getOrDefault(id, com.hyrostudio.hyromenus.Lives.initial());
+            boolean baneado = server.getPlayerList().getBans().isBanned(new com.mojang.authlib.GameProfile(id, n));
+            j.addProperty("n", n);
+            j.addProperty("vidas", v);
+            j.addProperty("en_linea", x != null);
+            j.addProperty("eliminado", v <= 0 || baneado);
+            l.add(j);
+        }
+        l.sort(java.util.Comparator.comparing((JsonObject j) -> j.get("eliminado").getAsBoolean()).thenComparing(j -> -j.get("vidas").getAsInt())
+                .thenComparing(j -> j.get("n").getAsString().toLowerCase()));
+        JsonArray a = new JsonArray();
+        l.forEach(a::add);
+        return a;
+    }
+
     public static void todos(MinecraftServer server) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) enviar(p, null);
     }
@@ -45,6 +74,7 @@ public final class EventoSync {
         }
         if (abrir != null) {
             o.addProperty("abrir", abrir);
+            if (abrir.equals("vidas")) o.add("todos", listaVidas(p.server));
             o.add("dias", EventoConfig.dias().deepCopy());
             if (op) {
                 o.add("globales", EventoConfig.globales().deepCopy());

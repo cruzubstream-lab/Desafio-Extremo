@@ -74,6 +74,25 @@ public final class EventoConfig {
                 root.addProperty("premios_xp_v1", true);
                 Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
             }
+            if (!root.has("globales_v8")) {   // +5 min a todas y la del dragon del dia 3 (60 min)
+                JsonArray gs = root.getAsJsonArray("misiones_globales");
+                int pos = -1;
+                for (int i = 0; i < gs.size(); i++) {
+                    JsonObject m = gs.get(i).getAsJsonObject();
+                    if (!m.has("type") || !"etiqueta".equals(m.get("type").getAsString()))
+                        m.addProperty("minutos", (m.has("minutos") ? m.get("minutos").getAsInt() : 15) + 5);
+                    if (pos < 0 && m.has("dia") && m.get("dia").getAsInt() == 3) pos = i;
+                }
+                JsonArray nuevo = new JsonArray();
+                for (int i = 0; i < gs.size(); i++) {
+                    if (i == pos) nuevo.add(misionDragon());
+                    nuevo.add(gs.get(i));
+                }
+                if (pos < 0) nuevo.add(misionDragon());
+                root.add("misiones_globales", nuevo);
+                root.addProperty("globales_v8", true);
+                Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
+            }
             return globales().size() + " misiones globales y " + desbloqueos().size() + " desbloqueos cargados.";
         } catch (Exception e) {
             HyroMenus.LOGGER.error("[Evento] error en hyromenus-evento.json", e);
@@ -119,6 +138,23 @@ public final class EventoConfig {
         return o;
     }
 
+    /** Mision global del dia 3: adoptar un dragon y evolucionarlo a nivel 3 en 60 minutos. */
+    static JsonObject misionDragon() {
+        JsonObject o = new JsonObject();
+        o.addProperty("id", "g3_dragon_nivel3");
+        o.addProperty("name", "¡Adopta a tu dragón y evoluciónalo hasta el nivel 3!");
+        o.addProperty("texto", "Adopta un dragón y súbelo a nivel 3");
+        o.addProperty("type", "etiqueta");
+        o.addProperty("target", "dragon_nivel3");
+        o.addProperty("amount", 1);
+        o.addProperty("icon", "desafionaves:huevo_dragon");
+        o.addProperty("dia", 3);
+        o.addProperty("minutos", 60);
+        o.addProperty("corazon", true);
+        o.add("rewards", com.hyrostudio.hyromenus.MenuConfig.premioXp(8));
+        return o;
+    }
+
     private static JsonObject global(int dia, String nombre, String tipo, String objetivo, int cantidad, String icono, JsonObject... premios) {
         JsonObject o = new JsonObject();
         o.addProperty("id", "g" + dia + "_" + nombre.toLowerCase().replaceAll("[^a-z0-9]+", "_"));
@@ -128,7 +164,7 @@ public final class EventoConfig {
         o.addProperty("amount", cantidad);
         o.addProperty("icon", icono);
         o.addProperty("dia", dia);
-        o.addProperty("minutos", 15);
+        o.addProperty("minutos", 20);
         o.addProperty("corazon", true);
         JsonArray r = new JsonArray();
         for (JsonObject p : premios) r.add(p);
@@ -279,7 +315,14 @@ public final class EventoConfig {
         g.add(global(7, "Ofrenda dorada", "collect", D + "gold_block", 8, D + "gold_block", st(D + "enchanted_golden_apple", 1)));
         g.add(global(7, "Sombras del End", "kill", D + "enderman", 24, D + "ender_eye", st(D + "dragon_breath", 4)));
         g.add(global(7, "La leyenda", "craft", D + "diamond_sword", 8, D + "diamond_sword", st(D + "enchanted_golden_apple", 1)));
-        r.add("misiones_globales", g);
+        JsonArray g2 = new JsonArray();
+        boolean puesto = false;
+        for (var e : g) {
+            if (!puesto && e.getAsJsonObject().get("dia").getAsInt() == 3) { g2.add(misionDragon()); puesto = true; }
+            g2.add(e);
+        }
+        r.add("misiones_globales", g2);
+        r.addProperty("globales_v8", true);
         return r;
     }
 }

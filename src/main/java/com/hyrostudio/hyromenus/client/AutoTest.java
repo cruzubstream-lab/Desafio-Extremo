@@ -107,7 +107,7 @@ public final class AutoTest {
         });
         at(s, 10, () -> mc.setScreen(new MissionsScreen(new MainMenuScreen())));
         at(s, 60, () -> {
-            check(ClientData.MISSIONS.size() == 35, "7 misiones generales + 28 de los días (hay " + ClientData.MISSIONS.size() + ")");
+            check(ClientData.MISSIONS.size() == 56, "7 generales + 49 de los días (hay " + ClientData.MISSIONS.size() + ")");
             shot(mc, "02_misiones");
         });
         at(s, 10, () -> mc.setScreen(new ChangesScreen(new MainMenuScreen())));
@@ -514,6 +514,33 @@ public final class AutoTest {
         at(s, 40, () -> {
             check(ClientEvento.num("vidas", -1) == 1, "Revivir deja al jugador con 1 vida dorada (tiene " + ClientEvento.num("vidas", -1) + ")");
             cmd(mc, "vidas poner HyroTester 3");
+        });
+        // ---- menu de vidas, mision del dragon (dia 3) y cambio bueno
+        at(s, 10, () -> com.hyrostudio.hyromenus.client.screen.HyroScreen.send(com.hyrostudio.hyromenus.evento.EventoAcciones.ABRIR, "vidas"));
+        at(s, 30, () -> {
+            check(mc.screen instanceof com.hyrostudio.hyromenus.client.screen.VidasScreen && ClientEvento.arr("todos").size() > 0, "Menú de vidas con la lista de jugadores");
+            shot(mc, "v01_vidas");
+            mc.setScreen(null);
+            cmd(mc, "evento activar 3");
+        });
+        at(s, 30, () -> cmd(mc, "evento global siguiente"));
+        at(s, 30, () -> {
+            var gl = ClientEvento.global();
+            check(gl != null && ClientEvento.texto(gl, "tarea").contains("dragón"), "La primera global del día 3 es la del dragón");
+            check(gl != null && gl.get("segundos").getAsLong() > 3000, "La del dragón dura 60 minutos (" + (gl == null ? 0 : gl.get("segundos").getAsLong()) + " s)");
+            shot(mc, "v02_mision_dragon");
+            cmd(mc, "tag HyroTester add dragon_nivel3");
+        });
+        at(s, 40, () -> {
+            var gl = ClientEvento.global();
+            check(gl != null && gl.get("completada").getAsBoolean(), "Con el dragón a nivel 3 la misión se completa sola");
+            cmd(mc, "tag HyroTester remove dragon_nivel3");
+            cmd(mc, "evento global cancelar");
+            cmd(mc, "cambios activar 71");
+        });
+        at(s, 30, () -> {
+            shot(mc, "v03_cambio_bueno");
+            cmd(mc, "evento desactivar");
         });
         // ---- servidor cerrado: solo OP
         at(s, 10, () -> cmd(mc, "servidor cerrar"));

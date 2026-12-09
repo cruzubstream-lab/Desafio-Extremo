@@ -41,6 +41,10 @@ public final class ClientEvento {
                     else mc.setScreen(new com.hyrostudio.hyromenus.client.screen.StaffHubScreen());
                 }
                 case "bloqueos" -> mc.setScreen(new BloqueosScreen());
+                case "vidas" -> {
+                    if (mc.screen instanceof com.hyrostudio.hyromenus.client.screen.VidasScreen r) r.refrescar();
+                    else mc.setScreen(new com.hyrostudio.hyromenus.client.screen.VidasScreen());
+                }
                 case "globales" -> mc.setScreen(new GlobalesScreen(new StaffScreen()));
                 default -> mc.setScreen(new CalendarioScreen());
             }
